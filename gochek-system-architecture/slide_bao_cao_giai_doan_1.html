@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Sơ Kết Dự Án</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #efefef;
+      --text: #111111;
+      --text-secondary: #555555;
+      --text-muted: #888888;
+      --border: #d4d4d4;
+      --border-strong: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* SLIDES VIEWPORT */
+    .slides-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 34px 56px 76px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* SLIDE HEADER */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 12px;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .slide-step {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .slide-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* SLIDE BODY */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 15px;
+      min-height: 0;
+      padding: 8px 0;
+    }
+
+    /* COVER SLIDE */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 34px 48px;
+      background: var(--bg-subtle);
+      gap: 18px;
+      position: relative;
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border-strong);
+      padding: 6px 16px;
+      border-radius: 99px;
+      width: fit-content;
+      background: #fff;
+    }
+
+    .cover-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    .cover-main-title {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+      max-width: 1040px;
+    }
+
+    .cover-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 980px;
+      line-height: 1.5;
+    }
+
+    /* FLOW BAR */
+    .context-flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .context-pill {
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .context-pill.highlight {
+      border: 1.5px solid var(--border-strong);
+      background: var(--text);
+      color: #fff;
+    }
+
+    .context-arrow {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* GRIDS & MINIMAL BOXES */
+    .boxes-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .boxes-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .boxes-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .boxes-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 13px;
+    }
+
+    .min-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      position: relative;
+    }
+
+    .min-box:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .min-box.dark-accent {
+      border: 2px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .min-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .min-box-code {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .min-box-open {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .min-box:hover .min-box-open,
+    .milestone-banner:hover .min-box-open {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .min-box-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .min-box-kpi {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .min-box-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.44;
+    }
+
+    .min-box.compact {
+      padding: 13px 15px;
+      gap: 7px;
+    }
+
+    .min-box.compact .min-box-title {
+      font-size: 15px;
+    }
+
+    .min-box.compact .min-box-sub {
+      font-size: 12.8px;
+      line-height: 1.38;
+    }
+
+    /* MINI TAG PILLS INSIDE CARDS */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mini-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-pill.solid {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .mini-pill.dashed {
+      background: #ffffff;
+      border-style: dashed;
+      color: var(--text-secondary);
+    }
+
+    /* TAKEAWAY / MILESTONE BANNER */
+    .milestone-banner {
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .milestone-banner:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       SLIDE 2: INTERACTIVE 4-LAYER ARCHITECTURE MIND MAP + ZOOM/PAN
+       ===================================================================== */
+    .mindmap-viewport {
+      flex: 1;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .mindmap-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .mindmap-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 20px 26px;
+      min-width: max-content;
+      transform-origin: 0 0;
+    }
+
+    .zoom-toolbar {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .zoom-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .zoom-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    #archSvgOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .arch-layer-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      padding-right: 16px;
+      border-right: 1.5px dashed #cccccc;
+    }
+
+    .arch-layer-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .arch-layer-col.gate-divider {
+      border-right: 2px solid #111111;
+      padding-right: 16px;
+    }
+
+    .arch-layer-col.gate-divider .layer-group-frame {
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .layer-col-header {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 2px;
+    }
+
+    .layer-group-frame {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .layer-group-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .mm-node-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .arch-node {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      min-width: 180px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+
+    .arch-node:hover {
+      background: var(--bg-hover);
+    }
+
+    .arch-node.expanded {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .arch-node-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .arch-node-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .arch-node.expanded .arch-node-sub {
+      color: #cccccc;
+    }
+
+    .arch-node-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .arch-node.expanded .arch-node-badge {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .mm-children-col {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .mm-children-col.open {
+      display: flex;
+      animation: sproutIn 0.18s ease;
+    }
+
+    .mm-child-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mm-child-box {
+      background: #ffffff;
+      border: 1.3px solid #555555;
+      border-radius: 7px;
+      padding: 7px 11px;
+      min-width: 225px;
+      max-width: 300px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .mm-child-box:hover {
+      border-color: #000000;
+      background: var(--bg-hover);
+    }
+
+    .mm-child-text {
+      font-size: 12.2px;
+      font-weight: 600;
+      line-height: 1.32;
+    }
+
+    .mm-child-action {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes sproutIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* STACK LOGOS */
+    .stack-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .arch-node.expanded .stack-logo {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .stack-logo.lg {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .stack-logo svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .stack-logo.lg svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .stack-logo-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .node-left-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-with-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* FLOATING BOTTOM CONTROLS */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 99px;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border);
+    }
+
+    .nav-btn.current-tab {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .nav-indicator {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 99px;
+      background: var(--text);
+    }
+
+    /* POPUP MODAL */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .popup-overlay.open {
+      display: flex;
+      animation: fadePopup 0.18s ease;
+    }
+
+    .popup-card {
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 1000px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      user-select: text;
+    }
+
+    .popup-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .popup-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .popup-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .popup-close {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .popup-close:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .popup-summary {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--border-strong);
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .popup-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .popup-bullet-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 15px;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .popup-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .popup-table th,
+    .popup-table td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    .popup-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    @keyframes fadePopup {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="slides-container">
+
+    <!-- =================================================================
+         SLIDE 01: TRANG BÌA — BÁO CÁO SƠ KẾT DỰ ÁN
+         ================================================================= -->
+    <section class="slide active" data-index="0">
+      <div class="cover-center">
+        <div class="cover-top-bar">
+          <span class="cover-tag">BÁO CÁO SƠ KẾT • 14/11 → 27/11/2026</span>
+          <span class="cover-meta">Đối chiếu Kế hoạch 4 tuần &amp; Kiến trúc 4 lớp</span>
+        </div>
+
+        <h1 class="cover-main-title">
+          Báo Cáo Sơ Kết Dự Án
+        </h1>
+
+        <p class="cover-sub">
+          Hoàn thiện <strong>Hạ tầng n8n</strong>, <strong>Kho dữ liệu tập trung (Postgres)</strong>, <strong>Cổng phân quyền (MCP Portal)</strong> và <strong>App GoChek Inbox</strong> để 4 khối phòng ban kết nối trực tiếp, tự chủ xây dựng báo cáo &amp; phân tích ở Lớp 4.
+        </p>
+
+        <div class="boxes-grid-4" style="margin-top: 6px;">
+          <div class="min-box compact" onclick="openInfoPopup('cover_sources')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • NGUỒN DỮ LIỆU</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">4 / 4 Nền Tảng</div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop,shopee,tiktok_biz,facebook">TikTok Shop · Shopee · TTB · FB</div>
+            <div class="min-box-sub">2 shop TikTok Shop, 2 shop Shopee, TikTok Business &amp; Facebook Ads.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_warehouse')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • KHO DỮ LIỆU</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">411 Bảng · 19.711 Cột</div>
+            <div class="min-box-title" data-stack-logos="postgres,n8n">Postgres &amp; ~130 Workflow</div>
+            <div class="min-box-sub">12 schema trên <code>gochek_warehouse</code>; lưu đủ trường API + dữ liệu gốc.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_mcp')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • CỔNG MCP PORTAL</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">33 Mẫu MCP</div>
+            <div class="min-box-title" data-stack-logos="mcp,claude">29 Đọc + 4 Gửi Tin CSKH</div>
+            <div class="min-box-sub">Cổng <code>mcp-portal</code> tự phục vụ; mỗi nhân sự một khoá Bearer riêng.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_apps')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • APP VẬN HÀNH CSKH</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">GoChek Inbox</div>
+            <div class="min-box-title" data-stack-logos="inbox,claude">Hộp Thư CSKH 4 Shop</div>
+            <div class="min-box-sub">Hộp thư chung 4 shop tích hợp Agent gợi ý trả lời từ 59.584 tin nhắn thật.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 02: SƠ ĐỒ KIẾN TRÚC 4 LỚP (PHÂN NHỎ 14 KHỐI ĐỘC LẬP)
+         ================================================================= -->
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 02 / 10 — KIẾN TRÚC 4 LỚP CHI TIẾT (14 KHỐI ĐỘC LẬP)</div>
+          <h2 class="slide-title">Sơ Đồ Hệ Thống Đã Triển Khai — Cổng MCP Portal Ngăn Cách Lớp 3 &amp; Lớp 4</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="popup-close" onclick="expandAllTreeNodes()">+ Bung toàn bộ</button>
+          <button class="popup-close" onclick="collapseAllTreeNodes()">− Thu gọn</button>
+          <button class="popup-close" onclick="resetZoomAndPan()">Đặt lại khung nhìn</button>
+        </div>
+      </div>
+
+      <div class="slide-body" style="padding: 8px 0;">
+        <div class="mindmap-viewport" id="mmViewport">
+          <div class="mindmap-canvas" id="mmCanvas">
+            <svg id="archSvgOverlay" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <!-- CỘT 1: LỚP 1 — 4 NỀN TẢNG RIÊNG BIỆT -->
+            <div class="arch-layer-col" id="col-l1">
+              <div class="layer-col-header">LỚP 01 • 4 ĐẦU API NỀN TẢNG</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">4 NGUỒN DỮ LIỆU ĐỘC LẬP</div>
+                <div id="mount-l1_tts"></div>
+                <div id="mount-l1_spe"></div>
+                <div id="mount-l1_ttb"></div>
+                <div id="mount-l1_fb"></div>
+              </div>
+            </div>
+
+            <!-- CỘT 2: LỚP 2 — 2 CỤM ĐIỀU PHỐI n8n -->
+            <div class="arch-layer-col" id="col-l2">
+              <div class="layer-col-header">LỚP 02 • ĐIỀU PHỐI n8n</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">CỤM DATA &amp; CỤM MCP</div>
+                <div id="mount-l2_data"></div>
+                <div id="mount-l2_mcp"></div>
+              </div>
+            </div>
+
+            <!-- CỘT 3: LỚP 3 — KHO DATA & CỔNG GỬI SAU CỤM MCP-N8N -->
+            <div class="arch-layer-col" id="col-l3">
+              <div class="layer-col-header">LỚP 03 • KHO DATA &amp; CỔNG GỬI</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">POSTGRES &amp; CỔNG GỬI / HẬU MÃI</div>
+                <div id="mount-l3_pg"></div>
+                <div id="mount-l3_gate"></div>
+              </div>
+            </div>
+
+            <!-- CỘT 4: NGĂN CÁCH LỚP 3 & LỚP 4 — CỔNG MCP PORTAL -->
+            <div class="arch-layer-col gate-divider" id="col-l34">
+              <div class="layer-col-header">NGĂN CÁCH LỚP 3 ↔ LỚP 4</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">CỔNG PHÂN QUYỀN TẬP TRUNG</div>
+                <div id="mount-l34_portal"></div>
+              </div>
+            </div>
+
+            <!-- CỘT 5: LỚP 4 — 4 KHỐI PHÒNG BAN RIÊNG BIỆT -->
+            <div class="arch-layer-col" id="col-l4">
+              <div class="layer-col-header">LỚP 04 • 4 PHÒNG BAN TỰ CHỦ</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">KHAI THÁC BÁO CÁO &amp; AGENT</div>
+                <div id="mount-l4_cskh"></div>
+                <div id="mount-l4_mkt"></div>
+                <div id="mount-l4_kt"></div>
+                <div id="mount-l4_brand"></div>
+              </div>
+            </div>
+
+            <!-- CỘT 6: ỨNG DỤNG SAU KHỐI CSKH -->
+            <div class="arch-layer-col" id="col-l4-app" style="justify-content: flex-start; padding-top: 10px;">
+              <div class="layer-col-header">ỨNG DỤNG SAU KHỐI CSKH</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">HỘP THƯ ĐA KÊNH</div>
+                <div id="mount-l4_inbox"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zoom-toolbar">
+            <button class="zoom-btn" onclick="stepZoom(-0.15)" title="Thu nhỏ">−</button>
+            <span class="zoom-label" id="zoomLabel">100%</span>
+            <button class="zoom-btn" onclick="stepZoom(0.15)" title="Phóng to">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 03: ĐỐI CHIẾU KẾ HOẠCH 4 TUẦN & 3 ĐIỂM CỐT LÕI
+         ================================================================= -->
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 03 / 10 — ĐỐI CHIẾU KẾ HOẠCH 4 TUẦN</div>
+          <h2 class="slide-title">3 Kết Luận Cốt Lõi &amp; Mức Độ Hoàn Thành Hạ Tầng Tuần 1–4</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem đối chiếu chi tiết</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight">Tuần 1 Hạ tầng &amp; Kết nối: Xong</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">Kho Data &amp; MCP Đọc: Phủ sâu API mở</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">Cổng Phân Quyền MCP Portal: Xong</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill">Lớp 4: Phòng ban đã kết nối khai thác</span>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="min-box dark-accent" onclick="openInfoPopup('core_depth')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐIỂM 01 • DỮ LIỆU &amp; MCP ĐỌC</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="postgres,mcp">Phủ Gần Tối Đa API Đọc Mở Được</div>
+            <div class="min-box-sub">Lấy gần như toàn bộ API đọc mà 4 nền tảng cho phép, kéo lịch sử dài nhiều năm, có từ điển cột và đã đối soát chéo nội bộ từng nguồn.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">411 bảng · 19.711 cột</span>
+              <span class="mini-pill">29 MCP chỉ đọc</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('core_roles')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐIỂM 02 • PHÂN VAI VẬN HÀNH</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="n8n,claude">Phân Vai Rõ Giữa Dự Án &amp; Phòng Ban</div>
+            <div class="min-box-sub">Dự án đảm nhận Lớp 1–3 (hạ tầng, dữ liệu, công cụ). Các phòng ban đã kết nối MCP tự làm Lớp 4; riêng CSKH có thêm app GoChek Inbox dùng chung.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Lớp 1–3: Dự án lo</span>
+              <span class="mini-pill">Lớp 4: Phòng ban tự build</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('core_gaps')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐIỂM 03 • CHUYỂN ĐỔI &amp; PHẦN CÒN THIẾU</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,facebook,disk">Kho Postgres &amp; Dữ Liệu Còn Thiếu</div>
+            <div class="min-box-sub">Lưu ở Postgres thay vì Google Sheets. Phần còn thiếu: TikTok organic/video (Brand), Messenger/Fanpage (Meta), kho chứng từ (Kế toán), MCP ghi &amp; cảnh báo.</div>
+            <div class="pill-row">
+              <span class="mini-pill">Thay Sheets → Postgres</span>
+              <span class="mini-pill dashed">Thiếu: Organic · Meta · Bill · Ghi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-2">
+          <div class="min-box compact" onclick="openInfoPopup('plan_infra_done')">
+            <div class="min-box-top">
+              <span class="min-box-code">HẠ TẦNG &amp; PHÂN QUYỀN ĐÃ CHẠY THẬT</span>
+              <span class="min-box-open">Checklist +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="apple,orbstack,cloudflare,n8n">Mac mini 24/7 · 2 Cụm n8n · Cloudflare · Tự Làm Mới Token</div>
+            <div class="min-box-sub"><code>data-n8n</code> &amp; <code>mcp-n8n</code>, webhook thật TikTok Shop &amp; Shopee, luồng xác thực tự làm mới token ổn định, cổng <code>mcp-portal</code> cấp khoá theo từng nhân sự.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('plan_diffs')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐIỀU CHỈNH SO VỚI KẾ HOẠCH TUẦN 1–4 GỐC</span>
+              <span class="min-box-open">Đối chiếu +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="postgres,sheets">Đổi Kho Lưu Trữ · Chưa Có Phiếu Khảo Sát &amp; Master SKU</div>
+            <div class="min-box-sub">Postgres thay Google Sheets; chưa có phiếu khảo sát phòng ban gửi về và chưa lập bảng mã sản phẩm chuẩn (phòng ban tự ghép theo SKU khi làm báo cáo); sao lưu mới đạt một phần.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 04: KHO DỮ LIỆU THEO 4 NGUỒN (411 BẢNG · 19.711 CỘT)
+         ================================================================= -->
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 04 / 10 — KHO DỮ LIỆU POSTGRES GOCHEK_WAREHOUSE</div>
+          <h2 class="slide-title">Dữ Liệu Đã Gom Về Theo 4 Nguồn (411 Bảng · 19.711 Cột · 12 Schema)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng nguồn để xem đủ nhóm bảng, mốc lịch sử &amp; độ tươi</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="boxes-grid-2">
+          <div class="min-box" onclick="openInfoPopup('src_tts')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • TIKTOK SHOP (2 SHOP) · ~70 WORKFLOW</span>
+              <span class="min-box-open">Bảng chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop,postgres" data-logo-size="lg">GOCHEK (71 bảng) &amp; Mall Store (68 bảng)</div>
+            <div class="min-box-sub">Đơn hàng, hoàn/huỷ từ 01/01/2026 (webhook tức thời + quét đêm); sản phẩm/tồn kho (2h); tài chính 160 cột phí + giao dịch từng đơn; affiliate; khuyến mãi; analytics shop/SP/live từng phút (~19/05); CSKH từ 22/08.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đơn/Hoàn/CSKH: Tức thời</span>
+              <span class="mini-pill">Tài chính theo đơn</span>
+              <span class="mini-pill">Live từng phút</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('src_spe')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • SHOPEE (2 SHOP) · ~40 WORKFLOW</span>
+              <span class="min-box-open">Bảng chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="shopee,postgres" data-logo-size="lg">Store (59 bảng) &amp; Chính Hãng (59 bảng)</div>
+            <div class="min-box-sub">Đơn, hoàn trả, quyết toán (~130 cột phí), ví, thu nhập &amp; file báo cáo tháng từ 2022; chat từ 10–11/2024; đánh giá (1.000 mới nhất/SP); khuyến mãi; vận chuyển 90 ngày; quảng cáo 6 tháng (24/05); sức khoẻ shop &amp; giá/tồn ngày.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Lịch sử đơn &amp; tiền từ 2022</span>
+              <span class="mini-pill">Đơn/Chat: Push tức thời</span>
+              <span class="mini-pill">Ads 6 tháng</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('src_ttb')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • TIKTOK BUSINESS · 20 WORKFLOW</span>
+              <span class="min-box-open">Bảng chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,postgres" data-logo-size="lg">Schema tiktok_business (101 bảng)</div>
+            <div class="min-box-sub">01 Cấu trúc Ads; 02 Smart+; 03 GMV Max &amp; cửa hàng; 04 Báo cáo (45 bảng, ~480 chỉ số 4 cấp ngày/giờ, đối tượng, GMV Max, sáng tạo từ 01/10); 05 Tài chính &amp; hoá đơn từ 12/2023; 06 Tra cứu; 07 Bài đăng/Video; 08 Bình luận 365 ngày.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">45 bảng · ~480 chỉ số</span>
+              <span class="mini-pill">Tài chính từ 12/2023</span>
+              <span class="mini-pill">Bình luận 365 ngày</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('src_fb')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • FACEBOOK ADS · 6 WORKFLOW</span>
+              <span class="min-box-open">Bảng chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="facebook,postgres" data-logo-size="lg">Schema fb_ads_gochek (37 bảng)</div>
+            <div class="min-box-sub">Cấu trúc 4 cấp (tài khoản → chiến dịch → nhóm → quảng cáo → nội dung/ảnh/video/tệp); Insights 4 cấp theo ngày, tuần/tháng, toàn kỳ, từng hành động; phân tách tuổi-giới, vị trí, thiết bị, vùng &amp; 16 kiểu mở rộng; từng lần trừ tiền (từ 11/09, trễ ≤1h).</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Độ tươi ≤ 1 giờ</span>
+              <span class="mini-pill">16 kiểu phân tách</span>
+              <span class="mini-pill">Từng lần trừ tiền</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 05: MỨC PHỦ API ĐỌC & ĐỘ TIN CẬY DỮ LIỆU
+         ================================================================= -->
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 05 / 10 — MỨC PHỦ API ĐỌC &amp; ĐỘ TIN CẬY DỮ LIỆU</div>
+          <h2 class="slide-title">Tỷ Lệ Phủ API Đọc Theo Từng Nguồn (Chỉ Dùng API Đọc, Trừ Cổng Gửi CSKH)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng nguồn để xem chi tiết từng nhóm API</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="boxes-grid-4">
+          <div class="min-box" onclick="openInfoPopup('api_tts')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • TIKTOK SHOP</span>
+              <span class="min-box-open">19 nhóm +</span>
+            </div>
+            <div class="min-box-kpi">48 / 135 Đang Chạy</div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop">60 Đã Dựng Theo Checklist</div>
+            <div class="min-box-sub">Gồm 48 đang chạy tự động (trừ 7 phòng live bị từ chối &amp; 5 video tạm dừng). Khoảng 57 API phụ (tra cứu đăng SP, affiliate phụ) chưa cần dựng.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đủ lõi bán hàng &amp; CSKH</span>
+              <span class="mini-pill dashed">Không có API đánh giá</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('api_spe')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • SHOPEE</span>
+              <span class="min-box-open">32 module +</span>
+            </div>
+            <div class="min-box-kpi">60 API Đang Chạy</div>
+            <div class="min-box-title" data-stack-logos="shopee">58/464 Tài Liệu + 2 Chat</div>
+            <div class="min-box-sub">Đã lấy hết API đọc mở cho app hiện tại (còn 9 API phụ có thể thêm). 101 không áp dụng VN, 55 bị chặn (AMS, Video, Live, GMV Max shop), 54 không cần lưu.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Khớp báo cáo T10 từng đồng</span>
+              <span class="mini-pill dashed">9 API có thể bổ sung</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('api_ttb')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • TIKTOK BUSINESS</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-kpi">58 / 277 Đang Chạy</div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz">Đủ 8 Nhóm Ads &amp; Tài Chính</div>
+            <div class="min-box-sub">Khoảng 60 API ngoài phạm vi / Catalog thiếu quyền. ~150 chưa lấy chủ yếu là kênh organic (25), công cụ tra khi tạo ads (~45), TikTok One (20).</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">4 cấp &amp; BC khớp 100%</span>
+              <span class="mini-pill dashed">Chưa lấy kênh organic</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('api_fb')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • FACEBOOK</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-kpi">Ads: Đủ (37 Bảng)</div>
+            <div class="min-box-title" data-stack-logos="facebook">Insights + Cấu Trúc + Bill</div>
+            <div class="min-box-sub">Chi tiêu 4 cấp khớp nhau từng ngày &amp; khớp tổng toàn kỳ. 4 nhóm chưa mở (Messenger, Fanpage, Lead, Catalog) đang chờ xác minh BM &amp; App Review.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">4 cấp khớp tuyệt đối</span>
+              <span class="mini-pill dashed">Chờ Meta App Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone-banner" onclick="openInfoPopup('data_trust_notes')">
+          <div class="title-with-logo">
+            <span data-stack-logos="postgres,mcp"></span>
+            <div>
+              <div class="min-box-code">ĐỘ TIN CẬY &amp; NGUYÊN TẮC ĐỌC SỐ LIỆU</div>
+              <div style="font-size:15px; font-weight:800;">
+                Đã đối soát nội bộ từng nguồn (đơn vs sao kê, 4 cấp ads vs chi phí BC) · Chưa đối chiếu với giao diện Seller Center / Ads Manager · Số chốt lấy cách hôm nay ≥ 3 ngày.
+              </div>
+            </div>
+          </div>
+          <span class="min-box-open">Lưu ý số liệu +</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 06: NHẤN MẠNH — CỔNG CẤP QUYỀN MCP (mcp-portal)
+         ================================================================= -->
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 06 / 10 — TRỌNG TÂM HẠ TẦNG PHÂN QUYỀN</div>
+          <h2 class="slide-title">Cổng Cấp Quyền MCP Tự Phục Vụ (<code>mcp-portal.gochek.com.vn</code>)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem cơ chế phân quyền &amp; bảo mật</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight">1. Nhân sự đăng nhập Google</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">2. Chọn MCP cần dùng theo bộ phận</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">3. Quản trị duyệt trên web</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill">4. Tự nhân bản MCP &amp; cấp Bearer token riêng</span>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="min-box dark-accent" onclick="openInfoPopup('portal_catalog')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • KHO 33 MẪU MCP CHUẨN HOÁ</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="mcp,postgres">29 Mẫu Chỉ Đọc + 4 Mẫu Gửi Tin</div>
+            <div class="min-box-sub">Mỗi tool là một câu <code>SELECT</code> cố định có tham số, kèm từ điển cột để AI hiểu dữ liệu. 4 mẫu gửi tin CSKH gắn cờ <code>admin_only</code>; chặn tuyệt đối bảng bí mật (<code>shop_auth</code>, <code>shop_config</code>, <code>auth_config</code>).</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">TTS 9+2 · SPE 8+2</span>
+              <span class="mini-pill">TTB 8 · FB 4</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('portal_security')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • PHÂN QUYỀN TỪNG CÁ NHÂN</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="cloudflare,orbstack,n8n">Tách Riêng Thư Mục &amp; Khoá Cá Nhân</div>
+            <div class="min-box-sub">Chạy Docker qua Cloudflare Tunnel; mỗi nhân sự được cấp 1 thư mục trên <code>mcp-n8n</code>, 1 Bearer token 256-bit riêng (mã hoá AES-256-GCM) và 1 MCP kiểm tra trạng thái quyền. Hỗ trợ tạm khoá hoặc thu hồi từng người tức thì.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Bearer riêng từng người</span>
+              <span class="mini-pill">Thu hồi / khoá trên web</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('portal_usage')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • CÀI ĐẶT NHANH &amp; TRUY VẾT</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="claude,mcp">Cài 1 Lần Vào Claude · Nhật Ký Tool</div>
+            <div class="min-box-sub">Cổng xuất sẵn file hướng dẫn <code>.md</code> / <code>.mcp.json</code> để nhân sự gửi thẳng cho agent Claude tự cài theo project (<code>--scope local</code>). Trang <strong>Nhật ký dùng MCP</strong> ghi nhận từng lượt gọi tool và tham số thực tế.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Tải cấu hình 1 chạm</span>
+              <span class="mini-pill">Theo dõi nhật ký dùng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone-banner" onclick="openInfoPopup('portal_milestone')">
+          <div class="title-with-logo">
+            <span data-stack-logos="mcp,n8n,claude"></span>
+            <div>
+              <div class="min-box-code">GIÁ TRỊ CỦA CỔNG MCP PORTAL</div>
+              <div style="font-size:15px; font-weight:800;">
+                Hiện thực hoá hoàn chỉnh mục tiêu phân quyền truy cập dữ liệu của Tuần 4 — quản lý tập trung việc cấp mới, cập nhật bản mẫu và thu hồi quyền hoàn toàn trên giao diện web.
+              </div>
+            </div>
+          </div>
+          <span class="min-box-open">Vòng đời cấp quyền +</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 07: NHẤN MẠNH — APP GOCHEK INBOX (HỘP THƯ CSKH 4 SHOP)
+         ================================================================= -->
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 07 / 10 — TRỌNG TÂM ỨNG DỤNG VẬN HÀNH CSKH</div>
+          <h2 class="slide-title">App GoChek Inbox — Hộp Thư Đa Kênh 4 Shop &amp; Agent Gợi Ý Trả Lời</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem luồng nhận, gợi ý &amp; gửi tin</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight">Webhook 4 Shop (data-n8n)</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">Hộp thư chung GoChek Inbox</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">Agent CSKH gợi ý (MCP đọc + FAQ)</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill">Nhân viên duyệt → Cổng gửi riêng</span>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="min-box dark-accent" onclick="openInfoPopup('inbox_app')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • HỘP THƯ CHUNG 4 SHOP KIỂU PANCAKE</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="inbox,tiktok_shop,shopee">Gom 2 TikTok Shop + 2 Shopee</div>
+            <div class="min-box-sub">Quản lý hội thoại tập trung với phân quyền thành viên, tự chia việc xoay vòng, trạng thái đã xem / ai trả lời, gắn thẻ phân loại, mẫu trả lời nhanh, tự động bù tin sót mỗi 2 phút. Facebook đã sẵn đường nhận chờ Meta duyệt.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">4 shop cùng 1 giao diện</span>
+              <span class="mini-pill">Chia việc &amp; bù tin 2 phút</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('inbox_agent')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • AGENT GỢI Ý &amp; SỔ TAY 59.584 TIN</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="claude,postgres">Gợi Ý Đúng Giọng &amp; Chính Sách Shop</div>
+            <div class="min-box-sub">Agent CSKH chạy tách biệt qua HTTP, nối MCP chỉ đọc để tra nhanh đơn hàng/vận đơn và gợi ý câu trả lời dựa trên sổ tay/FAQ biên soạn từ <strong>59.584 tin nhắn thật</strong>. Nhân viên kiểm duyệt trước khi bấm gửi.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">FAQ từ 59.584 tin thật</span>
+              <span class="mini-pill">Chỉ gợi ý · Người duyệt</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('inbox_gateway')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • CỔNG GỬI TÁCH TOKEN &amp; HẬU MÃI</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="mcp,n8n">Gửi Thật Chữ, Ảnh, Video, Thẻ SP</div>
+            <div class="min-box-sub">App không giữ token sàn: mọi thao tác gửi đi qua cổng riêng cho từng shop trên <code>data-n8n</code> và ghi nhật ký vào schema <code>inbox_send</code>. Đã bật gửi thật đủ 4 shop; tab <strong>Hoàn/Huỷ</strong> &amp; <strong>Đánh giá</strong> đã viết xong code, đang tắt chờ bật thử.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">App không giữ token sàn</span>
+              <span class="mini-pill dashed">Hoàn/Đánh giá: Chờ bật thử</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone-banner" onclick="openInfoPopup('inbox_milestone')">
+          <div class="title-with-logo">
+            <span data-stack-logos="inbox,tiktok_shop,shopee,claude"></span>
+            <div>
+              <div class="min-box-code">Ý NGHĨA CỦA GOCHEK INBOX TRONG BÁO CÁO SƠ KẾT</div>
+              <div style="font-size:15px; font-weight:800;">
+                Mở rộng từ yêu cầu webhook chat cơ bản: xây thành công hộp thư CSKH vận hành thực tế cho 4 shop (~1.845 hội thoại mở) và tách biệt an toàn toàn bộ token sàn.
+              </div>
+            </div>
+          </div>
+          <span class="min-box-open">Kiến trúc tách lớp +</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 08: MỨC ĐỘ ĐÁP ỨNG THEO 4 KHỐI PHÒNG BAN
+         ================================================================= -->
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 08 / 10 — ĐỐI CHIẾU THEO 4 KHỐI PHÒNG BAN</div>
+          <h2 class="slide-title">Dữ Liệu &amp; Công Cụ Đã Sẵn Sàng Để Các Phòng Ban Tự Làm Lớp 4</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem đầy đủ việc tự làm được &amp; phần còn thiếu</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="boxes-grid-2">
+          <div class="min-box dark-accent" onclick="openInfoPopup('dept_cskh')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • KHỐI CSKH</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="inbox,tiktok_shop,shopee">GoChek Inbox 4 Shop + MCP Đơn</div>
+            <div class="min-box-sub">Tin nhắn tức thời, thời gian phản hồi, hoàn trả, đánh giá Shopee; app chung có Agent gợi ý, gửi thật chữ/ảnh/video/thẻ SP. Tự chấm điểm hội thoại &amp; thống kê hoàn.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đã có: App Inbox + MCP</span>
+              <span class="mini-pill dashed">Thiếu: Messenger · Bảo hành</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('dept_mkt')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • KHỐI MARKETING</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,facebook,mcp">Ads 3 Kênh + Live + GMV Max + Affiliate</div>
+            <div class="min-box-sub">Dữ liệu chi phí &amp; hiệu quả đa kênh (TikTok, Facebook, Shopee), live TikTok Shop từng phút, đơn/mẫu/nhà sáng tạo affiliate. Tự lập báo cáo đa kênh &amp; ca live.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đã có: Đủ dữ liệu đọc</span>
+              <span class="mini-pill dashed">Thiếu: Tool ghi chiến dịch</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('dept_ketoan')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • KHỐI KẾ TOÁN</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="postgres,mcp,disk">Doanh Thu · 130–160 Cột Phí · Ví · Hoá Đơn</div>
+            <div class="min-box-sub">Đơn, phí sàn đến từng đơn, tiền về ví, file thu nhập tháng Shopee, chi phí/hoá đơn TTB &amp; trừ tiền FB. Tự đối soát doanh thu – phí &amp; ghép giá vốn tính lãi lỗ.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đã có: Tài chính sàn &amp; Ads</span>
+              <span class="mini-pill dashed">Thiếu: Kho bill &amp; đọc bill</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('dept_brand')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • KHỐI BRAND</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,mcp">Sáng Tạo · Bài Đăng Quảng Cáo · Bình Luận Ads</div>
+            <div class="min-box-sub">Báo cáo sáng tạo, bài đăng/video chạy quảng cáo &amp; bình luận quảng cáo trên TikTok Business. Đo được hiệu quả video quảng cáo; dữ liệu kênh organic đang là khoảng trống chính.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">Đã có: Video &amp; bình luận Ads</span>
+              <span class="mini-pill dashed">Thiếu: Kênh organic · Giữ chân/s · Lời thoại</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 09: PHẦN CHƯA LÀM, HẠN CHẾ & 4 VIỆC CẦN QUYẾT ĐỊNH
+         ================================================================= -->
+    <section class="slide" data-index="8">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 09 / 10 — KHOẢNG TRỐNG, HẠN CHẾ &amp; QUYẾT ĐỊNH</div>
+          <h2 class="slide-title">Phần Chưa Làm Ở Lớp 1–3, Giới Hạn Nền Tảng &amp; 4 Việc Chờ Duyệt</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem chi tiết đầy đủ</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="boxes-grid-2">
+          <div class="min-box" onclick="openInfoPopup('gap_layer13')">
+            <div class="min-box-top">
+              <span class="min-box-code">CHƯA LÀM Ở LỚP 1–3 (SO VỚI KẾ HOẠCH &amp; KIẾN TRÚC)</span>
+              <span class="min-box-open">Danh sách +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="mcp,n8n,disk">Dữ Liệu Còn Thiếu · Công Cụ Ghi · Cảnh Báo Tự Động</div>
+            <div class="min-box-sub">Kho chứng từ &amp; đọc bill (Kế toán); Kênh TikTok organic &amp; video (Brand); Messenger/Fanpage (Meta); MCP thực thi ghi (Ads, Shop, Content); Cảnh báo lỗi tự động; Nhóm 06–08 TTB chưa vào MCP.</div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('limits_platform_sys')">
+            <div class="min-box-top">
+              <span class="min-box-code">HẠN CHẾ TỪ NỀN TẢNG &amp; HỆ THỐNG</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop,shopee,facebook">Cửa Sổ Lưu Trữ · Định Nghĩa Số · Tải n8n</div>
+            <div class="min-box-sub">TikTok giữ analytics SP/live 180 ngày, CSKH 90 ngày; Shopee giữ Ads 6 tháng; bảng đơn nhiều hơn analytics 2–10%; số chốt cách ≥ 3 ngày; n8n dễ dừng lượt nặng; chưa so số trực tiếp với giao diện sàn/Ads Manager.</div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-4">
+          <div class="min-box compact dark-accent" onclick="openInfoPopup('act_meta')">
+            <div class="min-box-top">
+              <span class="min-box-code">QUYẾT ĐỊNH 01 • META</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="facebook">Xác Minh BM &amp; App Review</div>
+            <div class="min-box-sub">Quản trị viên Meta xác minh BM, điền thông tin công ty &amp; nộp duyệt mở Messenger, Fanpage, Lead, Catalog.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('act_shopee_push')">
+            <div class="min-box-top">
+              <span class="min-box-code">QUYẾT ĐỊNH 02 • SHOPEE</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="shopee">Bật Return Updates Push</div>
+            <div class="min-box-sub">Bật trong Shopee Console để nhận hoàn trả tức thời (hiện quét định kỳ trễ tối đa 10 phút).</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('act_tiktok_perm')">
+            <div class="min-box-top">
+              <span class="min-box-code">QUYẾT ĐỊNH 03 • TIKTOK</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop">Cấp Quyền Kho &amp; Gỡ Quyền Ghi</div>
+            <div class="min-box-sub">Cấp quyền kho cho app GOCHEK (<code>warehouses</code> đang rỗng) và gỡ 4 quyền ghi thừa của app Mall.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('act_shopee_expand')">
+            <div class="min-box-top">
+              <span class="min-box-code">QUYẾT ĐỊNH 04 • MỞ RỘNG</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="shopee">App AMS/Video/Live &amp; Shop #3</div>
+            <div class="min-box-sub">Chốt tạo thêm app Shopee loại Affiliate/Video/Live và có nối thêm shop thứ 3 (<code>1253884050</code>) hay không.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 10: ĐỀ XUẤT LỘ TRÌNH TIẾP THEO (8 ƯU TIÊN)
+         ================================================================= -->
+    <section class="slide" data-index="9">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 10 / 10 — ĐỀ XUẤT LỘ TRÌNH TIẾP THEO</div>
+          <h2 class="slide-title">8 Ưu Tiên Triển Khai Tiếp Theo (Giữ Đúng Phân Vai Lớp 1–3 &amp; Lớp 4)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng đợt để xem đầu việc chi tiết</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight">Ưu tiên 1–2: Cảnh Báo &amp; Chốt Số Giao Diện</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill highlight">Ưu tiên 3–5: Bù Data Brand · CSKH · Kế Toán</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill">Ưu tiên 6–7: API Phụ &amp; Hỗ Trợ Lớp 4</span>
+          <span class="context-arrow">⟶</span>
+          <span class="context-pill">Ưu tiên 8: Công Cụ Ghi Có Phê Duyệt</span>
+        </div>
+
+        <div class="boxes-grid-4">
+          <div class="min-box dark-accent" onclick="openInfoPopup('next_batch1')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐỢT 1 • ƯU TIÊN #1 – #2</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="zalo,postgres">Giám Sát Sáng &amp; Chốt Số Chính Thức</div>
+            <div class="min-box-sub">1. Cảnh báo tự động mỗi sáng qua Zalo khi workflow lỗi, bảng trễ hoặc token lỗi.<br/>2. So số 1 lần với giao diện Seller Center / Ads Manager để chốt độ tin cậy.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">#1 Cảnh báo Zalo</span>
+              <span class="mini-pill">#2 Đối chiếu giao diện</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('next_batch2')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐỢT 2 • ƯU TIÊN #3 – #4</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,inbox,facebook">Bù Dữ Liệu Brand &amp; CSKH</div>
+            <div class="min-box-sub">3. Cho Brand: kéo kênh TikTok organic, bật lại hoặc thay thế analytics video.<br/>4. Cho CSKH: nối Messenger khi Meta duyệt; bật thử Hoàn/Huỷ &amp; Đánh giá trong Inbox.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">#3 Kênh organic</span>
+              <span class="mini-pill">#4 Messenger + Inbox v2</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('next_batch3')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐỢT 3 • ƯU TIÊN #5 – #6</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="disk,shopee,tiktok_biz">Kế Toán &amp; Bổ Sung API Thiếu</div>
+            <div class="min-box-sub">5. Cho Kế toán: dựng kho lưu bill/chứng từ + công cụ đọc bill &amp; đối soát tự động.<br/>6. Bổ sung 9 API Shopee, nhóm TTB đang hoãn &amp; lịch sử báo cáo trước 01/10.</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">#5 Kho bill &amp; đọc bill</span>
+              <span class="mini-pill">#6 API phụ &amp; lịch sử</span>
+            </div>
+          </div>
+
+          <div class="min-box" onclick="openInfoPopup('next_batch4')">
+            <div class="min-box-top">
+              <span class="min-box-code">ĐỢT 4 • ƯU TIÊN #7 – #8</span>
+              <span class="min-box-open">Chi tiết +</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="mcp,claude">Hỗ Trợ Lớp 4 &amp; Quyền Ghi Ads</div>
+            <div class="min-box-sub">7. Đưa nhóm 06–08 TTB vào MCP, thêm tool theo yêu cầu phòng ban &amp; hướng dẫn từ điển dữ liệu.<br/>8. Công cụ ghi có giới hạn an toàn cho Ads (khi được duyệt mở quyền ghi).</div>
+            <div class="pill-row">
+              <span class="mini-pill solid">#7 Mở rộng MCP</span>
+              <span class="mini-pill dashed">#8 Ghi Ads (khi duyệt)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="milestone-banner" onclick="openInfoPopup('next_principle')">
+          <div class="title-with-logo">
+            <span data-stack-logos="apple,n8n,postgres,mcp,claude"></span>
+            <div>
+              <div class="min-box-code">NGUYÊN TẮC XUYÊN SUỐT GIAI ĐOẠN TIẾP THEO</div>
+              <div style="font-size:15.5px; font-weight:800;">
+                Giữ vững phân vai: Dự án mở rộng Lớp 1–3 (Dữ liệu, Công cụ an toàn, Giám sát) · Phòng ban tự chủ xây dựng Lớp 4 (Báo cáo, Phân tích &amp; Agent nghiệp vụ).
+              </div>
+            </div>
+          </div>
+          <span class="min-box-open">Tổng kết +</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <div class="nav-cluster">
+      <button class="nav-btn" data-nav="0" onclick="goToSlide(0)">Tổng Quan</button>
+      <button class="nav-btn" data-nav="1" onclick="goToSlide(1)">Kiến Trúc</button>
+      <button class="nav-btn" data-nav="2" onclick="goToSlide(2)">Kế Hoạch</button>
+      <button class="nav-btn" data-nav="3" onclick="goToSlide(3)">Kho Data</button>
+      <button class="nav-btn" data-nav="4" onclick="goToSlide(4)">Phủ API</button>
+      <button class="nav-btn" data-nav="5" onclick="goToSlide(5)">MCP Portal</button>
+      <button class="nav-btn" data-nav="6" onclick="goToSlide(6)">GoChek Inbox</button>
+      <button class="nav-btn" data-nav="7" onclick="goToSlide(7)">4 Phòng Ban</button>
+      <button class="nav-btn" data-nav="8" onclick="goToSlide(8)">Còn Thiếu</button>
+      <button class="nav-btn" data-nav="9" onclick="goToSlide(9)">Tiếp Theo</button>
+      <button class="nav-btn" onclick="toggleFullScreen()">Toàn màn hình</button>
+    </div>
+
+    <div class="nav-cluster">
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+
+    <div class="nav-cluster">
+      <button class="nav-btn" onclick="prevSlide()">← Trước</button>
+      <span class="nav-indicator" id="slideCounter">01 / 10</span>
+      <button class="nav-btn" onclick="nextSlide()">Tiếp →</button>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL POPUP MODAL -->
+  <div class="popup-overlay" id="popupOverlay" onclick="if(event.target===this) closePopup()">
+    <div class="popup-card">
+      <div class="popup-top">
+        <div>
+          <div class="popup-tag" id="popupTag">CHI TIẾT BÁO CÁO</div>
+          <h3 class="popup-title" id="popupTitle">Tiêu đề</h3>
+        </div>
+        <button class="popup-close" onclick="closePopup()">Đóng (Esc)</button>
+      </div>
+      <div id="popupBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BỘ ICON SVG ĐỒNG BỘ VỚI HỆ THỐNG SLIDE DỰ ÁN
+    // =========================================================================
+    const STACK_LOGOS = {
+      apple: {
+        name: "Mac mini (macOS)",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="7" width="17" height="10" rx="3" stroke="#FFFFFF" stroke-width="1.7"/>
+          <circle cx="17" cy="12" r="1.1" fill="#25F4EE"/>
+          <path d="M8 17h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      orbstack: {
+        name: "Docker / OrbStack",
+        bg: "#2563EB",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.5L19.5 7.8v8.4L12 20.5 4.5 16.2V7.8L12 3.5z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3.2" fill="#FFFFFF"/>
+        </svg>`
+      },
+      n8n: {
+        name: "n8n Automation",
+        bg: "#EA4B71",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <circle cx="5.5" cy="12" r="2.3" fill="#FFFFFF"/>
+          <circle cx="11.8" cy="12" r="2.3" fill="#FFFFFF"/>
+          <circle cx="18.2" cy="7.5" r="2.3" fill="#FFFFFF"/>
+          <circle cx="18.2" cy="16.5" r="2.3" fill="#FFFFFF"/>
+          <path d="M7.5 12h2.3M13.6 10.8l2.9-2.1M13.6 13.2l2.9 2.1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      cloudflare: {
+        name: "Cloudflare Tunnel",
+        bg: "#F38020",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M6.5 17.5h11a3.5 3.5 0 0 0 .4-6.97A5.5 5.5 0 0 0 7.3 9.2 4 4 0 0 0 6.5 17.5z" fill="#FFFFFF"/>
+        </svg>`
+      },
+      sheets: {
+        name: "Google Sheets / Tài liệu",
+        bg: "#0F9D58",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="3.5" width="14" height="17" rx="2" stroke="#FFFFFF" stroke-width="1.6"/>
+          <path d="M5 9h14M5 13.5h14M10.5 9v11.5" stroke="#FFFFFF" stroke-width="1.6"/>
+        </svg>`
+      },
+      postgres: {
+        name: "PostgreSQL Warehouse",
+        bg: "#336791",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <ellipse cx="12" cy="6.5" rx="6.5" ry="2.8" stroke="#FFFFFF" stroke-width="1.7"/>
+          <path d="M5.5 6.5v5.5c0 1.55 2.9 2.8 6.5 2.8s6.5-1.25 6.5-2.8V6.5" stroke="#FFFFFF" stroke-width="1.7"/>
+          <path d="M5.5 12v5.5c0 1.55 2.9 2.8 6.5 2.8s6.5-1.25 6.5-2.8V12" stroke="#FFFFFF" stroke-width="1.7"/>
+        </svg>`
+      },
+      disk: {
+        name: "Kho Lưu File / Bill",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="5" width="16" height="14" rx="2.5" stroke="#FFFFFF" stroke-width="1.7"/>
+          <path d="M4 14h16" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="16.5" cy="16.5" r="1.2" fill="#4ADE80"/>
+        </svg>`
+      },
+      mcp: {
+        name: "MCP & Cổng Phân Quyền",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <rect x="8.5" y="8.5" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="1.7"/>
+          <path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      claude: {
+        name: "Claude / AI Agent",
+        bg: "#D97757",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.2v17.6M3.2 12h17.6M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.3" fill="#D97757" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>`
+      },
+      python: {
+        name: "Bộ Sinh Workflow Python",
+        bg: "#1E293B",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M11.8 4c-3.2 0-3 1.4-3 1.4v1.8h3.1v.6H7.2S5 7.6 5 10.9c0 3.3 1.9 3.2 1.9 3.2h1.1v-1.6s-.1-1.9 1.9-1.9h3.2s1.8 0 1.8-1.7V5.8S15.2 4 11.8 4z" fill="#38BDF8"/>
+          <path d="M12.2 20c3.2 0 3-1.4 3-1.4v-1.8h-3.1v-.6h4.7s2.2.2 2.2-3.1c0-3.3-1.9-3.2-1.9-3.2h-1.1v1.6s.1 1.9-1.9 1.9H10.9s-1.8 0-1.8 1.7v3.1S8.8 20 12.2 20z" fill="#FACC15"/>
+        </svg>`
+      },
+      tiktok_biz: {
+        name: "TikTok Business",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#25F4EE" transform="translate(-0.7, -0.5)"/>
+          <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FE2C55" transform="translate(0.7, 0.5)"/>
+          <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FFFFFF"/>
+        </svg>`
+      },
+      tiktok_shop: {
+        name: "TikTok Shop",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M5.5 7.5h13l-1.1 12.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 7.5z" stroke="#FFFFFF" stroke-width="1.7" fill="#18181B"/>
+          <path d="M9 7.5V6a3 3 0 0 1 6 0v1.5" stroke="#25F4EE" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M14.2 10.5c.3 1 1.1 1.6 2.1 1.7v1.5c-.8 0-1.5-.3-2.1-.7v3.3c0 1.7-1.4 3.1-3.1 3.1s-3.1-1.4-3.1-3.1 1.4-3.1 3.1-3.1c.2 0 .4 0 .6.1v1.6c-.2-.1-.4-.1-.6-.1-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5 1.5-.7 1.5-1.5v-5.8h1.6z" fill="#FE2C55"/>
+        </svg>`
+      },
+      shopee: {
+        name: "Shopee",
+        bg: "#EE4D2D",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 7.5h14l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H7.9a1.8 1.8 0 0 1-1.8-1.6L5 7.5z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M8.8 7.5V6a3.2 3.2 0 0 1 6.4 0v1.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M14.3 11.6c-.4-.5-1.2-.8-2.2-.8-1.3 0-2.2.6-2.2 1.5 0 .9.8 1.3 2.3 1.7 1.5.4 2.4.9 2.4 2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.4-2.8-1.1" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>`
+      },
+      facebook: {
+        name: "Facebook",
+        bg: "#1877F2",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z" fill="#FFFFFF"/>
+        </svg>`
+      },
+      inbox: {
+        name: "GoChek Inbox (CSKH)",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V6.5z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      zalo: {
+        name: "Zalo Bot",
+        bg: "#0068FF",
+        svg: `<svg viewBox="0 0 24 24" fill="none">
+          <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v8a2.5 2.5 0 0 1-2.5 2.5H9.8L6 20v-3H7.5A2.5 2.5 0 0 1 5 14.5v-8z" fill="#FFFFFF"/>
+          <path d="M9 8.2h6L9 13.8h6" stroke="#0068FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      }
+    };
+
+    function renderStackLogos(keys, sizeClass = "") {
+      const list = Array.isArray(keys) ? keys : String(keys || "").split(",").map(s => s.trim()).filter(Boolean);
+      if (!list.length) return "";
+      const items = list.map(k => {
+        const item = STACK_LOGOS[k];
+        if (!item) return "";
+        return `<span class="stack-logo ${sizeClass}" style="background:${item.bg};" title="${item.name}">${item.svg}</span>`;
+      }).join("");
+      return `<span class="stack-logo-group">${items}</span>`;
+    }
+
+    function hydrateStaticLogos() {
+      document.querySelectorAll("[data-stack-logos]").forEach(el => {
+        if (el.dataset.logoHydrated === "1") return;
+        const keys = el.getAttribute("data-stack-logos");
+        const size = el.getAttribute("data-logo-size") || "";
+        const text = el.innerHTML;
+        el.classList.add("title-with-logo");
+        el.innerHTML = `${renderStackLogos(keys, size)}<span>${text}</span>`;
+        el.dataset.logoHydrated = "1";
+      });
+    }
+
+    // =========================================================================
+    // 2. DỮ LIỆU POPUP CHI TIẾT
+    // =========================================================================
+    const INFO_POPUPS = {
+      cover_sources: {
+        tag: "TRỤ CỘT 01 • NGUỒN DỮ LIỆU ĐÃ NỐI",
+        title: "4 / 4 Nền Tảng Thương Mại & Quảng Cáo Đã Kết Nối",
+        summary: "Kỳ báo cáo 14/11 → 27/11/2026 đã hoàn thành đấu nối đồng bộ toàn bộ 4 đầu API trọng yếu theo Kiến trúc 4 lớp.",
+        bullets: [
+          "<strong>TikTok Shop (2 shop):</strong> Shop GOCHEK (71 bảng) và GoChek Mall Store (68 bảng) — đơn hàng, hoàn/huỷ, tồn kho, tài chính, affiliate, khuyến mãi, analytics, CSKH.",
+          "<strong>Shopee (2 shop):</strong> GoChek Store (59 bảng) và GoChek Chính Hãng (59 bảng) — đơn, hoàn trả, quyết toán, ví, báo cáo thu nhập tháng, sản phẩm, đánh giá, chat, quảng cáo, sức khoẻ shop.",
+          "<strong>TikTok Business:</strong> 101 bảng (cấu trúc Ads, Smart+, GMV Max, 45 bảng báo cáo ~480 chỉ số, tài chính/hoá đơn, tra cứu, bài đăng/video, bình luận 365 ngày).",
+          "<strong>Facebook Ads:</strong> 37 bảng (cấu trúc 4 cấp, insights theo ngày/kỳ/toàn kỳ/hành động, 16 kiểu phân tách mở rộng, nhật ký & từng lần trừ tiền)."
+        ]
+      },
+      cover_warehouse: {
+        tag: "TRỤ CỘT 02 • KHO DỮ LIỆU TẬP TRUNG",
+        title: "Postgres gochek_warehouse: 411 Bảng · 19.711 Cột · 12 Schema",
+        summary: "Chuyển kho chính từ Google Sheets sang PostgreSQL để đáp ứng lịch sử dài nhiều năm và hàng trăm nghìn dòng dữ liệu.",
+        bullets: [
+          "<strong>Quy mô thực tế (26/11):</strong> 411 bảng, 19.711 cột trải trên 12 schema tách biệt theo từng shop và nền tảng (<code>tiktok_gochek</code>, <code>tiktok_gochek_mall</code>, <code>spe_gochek_store</code>, <code>spe_gochek_chinh_hang</code>, <code>tiktok_business</code>, <code>fb_ads_gochek</code>, từ điển <code>*_mcp</code>, <code>inbox_send</code>...).",
+          "<strong>Khoảng ~130 workflow trên n8n:</strong> TikTok Shop ~70, Shopee ~40, TikTok Business 20, Facebook Ads 6.",
+          "<strong>Chuẩn lưu trữ:</strong> Mọi trường API trả về đều có cột kiểu chuẩn kèm cột nguyên bản <code>raw_data</code>, ghi dạng Insert/Update theo khoá chính nên chạy lại không trùng."
+        ]
+      },
+      cover_mcp: {
+        tag: "TRỤ CỘT 03 • CỔNG CẤP QUYỀN MCP PORTAL",
+        title: "33 Mẫu MCP Trên Cổng Cấp Quyền & 2 Bộ MCP Theo Phòng Ban",
+        summary: "Nhân sự các phòng ban tự đăng nhập Google để xin quyền MCP trên cổng tự phục vụ; quản trị viên duyệt và cấp khoá riêng cho từng người.",
+        bullets: [
+          "<strong>33 mẫu MCP trên cổng <code>mcp-portal.gochek.com.vn</code>:</strong> gồm <strong>29 mẫu chỉ đọc</strong> (TikTok Shop 9, Shopee 8, TikTok Business 8, Facebook Ads 4) và <strong>4 mẫu gửi tin CSKH</strong> (2 TikTok Shop + 2 Shopee, gắn nhãn chỉ dành cho quản trị/Inbox).",
+          "<strong>Phân quyền cá nhân:</strong> Mỗi nhân sự có một Bearer token riêng và bản sao MCP riêng; quản trị viên duyệt hoặc thu hồi quyền từng người.",
+          "<strong>Bộ MCP dựng trước cổng:</strong> 25 MCP Marketing (đang chạy) và 29 MCP Kế toán (dựng trước khi có cổng)."
+        ]
+      },
+      cover_apps: {
+        tag: "TRỤ CỘT 04 • APP GOCHEK INBOX",
+        title: "App GoChek Inbox — Hộp Thư CSKH Đa Kênh 4 Shop",
+        summary: "Bên cạnh hạ tầng dữ liệu và cổng MCP, kỳ sơ kết đã hoàn thiện app hộp thư CSKH dùng chung 4 shop.",
+        bullets: [
+          "<strong>App GoChek Inbox:</strong> Hộp thư CSKH kiểu Pancake cho 4 shop (2 TikTok Shop + 2 Shopee), phân quyền, chia việc, mẫu trả lời, Agent gợi ý dựa trên sổ tay/FAQ từ 59.584 tin nhắn thật.",
+          "<strong>Cổng gửi tin &amp; hậu mãi tách biệt:</strong> App không giữ token sàn; mọi lệnh gửi chữ/ảnh/video/thẻ sản phẩm đi qua cổng riêng có nhật ký truy vết."
+        ]
+      },
+
+      // --- SLIDE 02 MIND MAP POPUPS (14 KHỐI TÁCH NHỎ) ---
+      mm_tts_orders: {
+        tag: "LỚP 01 • TIKTOK SHOP",
+        title: "Đơn Hàng, Hoàn/Huỷ & Sản Phẩm Tồn Kho (2 Shop)",
+        summary: "Cập nhật tức thời qua webhook (13 sự kiện/shop) kết hợp quét lại hằng đêm để không sót đơn.",
+        bullets: [
+          "<strong>Đơn hàng & Hoàn/Huỷ:</strong> Đủ từ 01/01/2026 (đơn 118 cột, dòng hàng, kiện, yêu cầu hoàn, huỷ, lịch sử xử lý).",
+          "<strong>Sản phẩm & Tồn kho:</strong> Danh mục SP, SKU, tồn theo kho (Mall lấy được danh sách kho; GOCHEK chờ cấp quyền kho)."
+        ]
+      },
+      mm_tts_fin: {
+        tag: "LỚP 01 • TIKTOK SHOP",
+        title: "Tài Chính Sao Kê & Giao Dịch Theo Từng Đơn",
+        summary: "Đủ cả sao kê tổng hợp và phí chi tiết đến từng đơn hàng, từng SKU đã quyết toán.",
+        bullets: [
+          "<strong>Sao kê & Giao dịch:</strong> Từ 31/12/2025 với 160 cột phí, tiền chưa quyết toán, rút tiền.",
+          "<strong>Giao dịch theo đơn:</strong> Bóc tách thực nhận & phí cho từng đơn hàng (GOCHEK từ 01/10, Mall cả năm)."
+        ]
+      },
+      mm_tts_an: {
+        tag: "LỚP 01 • TIKTOK SHOP",
+        title: "Analytics, Affiliate, Khuyến Mãi & CSKH",
+        summary: "Phục vụ trực tiếp Marketing, Brand (live/video), CSKH và đối soát hoa hồng affiliate.",
+        bullets: [
+          "<strong>Analytics:</strong> Shop từ 01/01/2026; SP/SKU/Live từng phút từ ~19/05/2026 (mỗi giờ). Video tạm dừng, phòng live & SPS bị sàn giới hạn.",
+          "<strong>Affiliate, Khuyến mãi & CSKH:</strong> Đơn affiliate, mẫu, nhà sáng tạo; khuyến mãi; CSKH từ 22/08 qua webhook."
+        ]
+      },
+      mm_spe_fin: {
+        tag: "LỚP 01 • SHOPEE",
+        title: "Đơn Hàng, Hoàn Trả, Quyết Toán & Ví Từ 2022",
+        summary: "Nguồn dữ liệu có chiều sâu lịch sử dài nhất trong hệ thống (từ 04–06/2022).",
+        bullets: [
+          "<strong>Đơn hàng & Hoàn trả:</strong> Push tức thời cho đơn + quét 10 phút; hoàn trả quét 10 phút (chờ bật push).",
+          "<strong>Tài chính:</strong> Quyết toán ~130 cột phí/đơn, sổ ví, thu nhập đã giải ngân/chờ và file báo cáo thu nhập tháng (khớp từng đồng tháng 10/2026)."
+        ]
+      },
+      mm_spe_chat: {
+        tag: "LỚP 01 • SHOPEE",
+        title: "Chat Khách Hàng, Đánh Giá & Khuyến Mãi",
+        summary: "Nối trực tiếp vào GoChek Inbox và kho dữ liệu đánh giá sản phẩm cho CSKH.",
+        bullets: [
+          "<strong>Chat:</strong> Lịch sử từ 10–11/2024, push sự kiện tức thời sang GoChek Inbox.",
+          "<strong>Đánh giá & Khuyến mãi:</strong> Tối đa 1.000 đánh giá mới nhất/sản phẩm; 14 bảng khuyến mãi (voucher, combo, flash sale...)."
+        ]
+      },
+      mm_spe_ads: {
+        tag: "LỚP 01 • SHOPEE",
+        title: "Quảng Cáo Shopee, Giá/Tồn Ngày & Sức Khoẻ Shop",
+        summary: "Theo dõi chi phí quảng cáo nội sàn và các chỉ số vận hành hằng ngày của 2 gian hàng.",
+        bullets: [
+          "<strong>Quảng cáo Shopee:</strong> Chiến dịch, chỉ số ngày/giờ (shop & sản phẩm, gồm GMV Max theo SP), số dư từ 24/05/2026 (giới hạn 6 tháng của Shopee).",
+          "<strong>Giá/tồn & Sức khoẻ shop:</strong> Chụp hằng ngày từ 18–19/11/2026 (điểm phạt, vi phạm, đơn giao trễ); hành trình vận đơn 90 ngày gần nhất."
+        ]
+      },
+      mm_ttb_ads: {
+        tag: "LỚP 01 • TIKTOK BUSINESS",
+        title: "Cấu Trúc Quảng Cáo, Smart+ & GMV Max",
+        summary: "Nhóm 01–03 lưu toàn bộ cấu hình tài khoản quảng cáo, chiến dịch, vật liệu và cửa hàng gắn ads.",
+        bullets: [
+          "<strong>Cấu trúc & Smart+:</strong> Tài khoản, chiến dịch, nhóm, mẫu, kết quả duyệt, hạn mức, cấu hình Smart+.",
+          "<strong>GMV Max & Cửa hàng:</strong> Cửa hàng TikTok Shop gắn với tài khoản, chiến dịch GMV Max, phiên, bài đăng & sản phẩm cửa hàng."
+        ]
+      },
+      mm_ttb_rpt: {
+        tag: "LỚP 01 • TIKTOK BUSINESS",
+        title: "45 Bảng Báo Cáo (~480 Chỉ Số) Từ 01/10/2026",
+        summary: "Nhóm 04 kéo đầy đủ chỉ số theo ngày/giờ, đối tượng và sáng tạo cho 2 tài khoản đang chạy.",
+        bullets: [
+          "<strong>Đa chiều:</strong> 4 cấp theo ngày/giờ; phân tách tuổi-giới, tỉnh thành, vị trí, nền tảng, ngôn ngữ; GMV Max; vật liệu Smart+; sáng tạo.",
+          "<strong>Độ khớp:</strong> Các ngày đã chốt khớp tuyệt đối giữa 4 cấp, GMV Max và chi phí Business Center."
+        ]
+      },
+      mm_ttb_fin: {
+        tag: "LỚP 01 • TIKTOK BUSINESS",
+        title: "Tài Chính Từ 12/2023, Bài Đăng & Bình Luận 365 Ngày",
+        summary: "Nhóm 05–08 bổ sung dữ liệu tiền tệ, bảng tra cứu, nội dung video ads và tương tác bình luận.",
+        bullets: [
+          "<strong>Tài chính & Hoá đơn:</strong> Số dư BC/tài khoản, giao dịch nạp/trừ/chuyển từ 12/2023, chi phí ngày và hoá đơn.",
+          "<strong>Tra cứu, Video & Bình luận:</strong> 8 bảng tra cứu (63/63 tỉnh VN), bài đăng/video (nối 96% chi tiêu mẫu) và bình luận quảng cáo đủ 365 ngày. Kênh organic (25 API) chưa đưa vào phạm vi."
+        ]
+      },
+      mm_fb_ads: {
+        tag: "LỚP 01 • FACEBOOK ADS",
+        title: "Cấu Trúc 4 Cấp & Insights Theo Ngày/Kỳ/Toàn Kỳ",
+        summary: "Dữ liệu từ 11/09/2026 trên 1 tài khoản quảng cáo (<code>fb_ads_gochek</code>, 37 bảng), độ trễ ≤ 1 giờ.",
+        bullets: [
+          "<strong>Cấu trúc (10 bảng):</strong> Tài khoản, chiến dịch, nhóm, quảng cáo, nội dung, ảnh, video, tệp đối tượng, trang quảng bá.",
+          "<strong>Insights 4 cấp:</strong> Lưu riêng theo ngày, tuần/tháng và toàn kỳ để giữ đúng chỉ số <code>reach</code>, <code>frequency</code>, <code>unique_*</code>; chi tiêu 4 cấp khớp nhau từng ngày."
+        ]
+      },
+      mm_fb_brk: {
+        tag: "LỚP 01 • FACEBOOK ADS",
+        title: "Hành Động, 16 Kiểu Phân Tách & Từng Lần Trừ Tiền",
+        summary: "Bóc tách chi tiết từng loại hành động (tin nhắn, mua hàng...) và lịch sử trừ tiền tài khoản.",
+        bullets: [
+          "<strong>Phân tách & Hành động:</strong> Theo giờ, tuổi-giới, vị trí, thiết bị, vùng, 16 kiểu phân tách mở rộng và bảng tách từng loại hành động theo ngày.",
+          "<strong>Thanh toán:</strong> Nhật ký hoạt động, chụp số dư đầu giờ và từng lần trừ tiền (<code>billing_charges</code>)."
+        ]
+      },
+      mm_fb_wait: {
+        tag: "LỚP 01 • FACEBOOK",
+        title: "Messenger, Fanpage, Lead & Catalog (Chờ Meta Duyệt)",
+        summary: "Đã chuẩn bị sẵn 2 trang chính sách công khai và webhook nhận sự kiện trang.",
+        bullets: [
+          "<strong>Tình trạng hiện tại:</strong> App Meta đang ở chế độ Phát triển, quyền Standard access.",
+          "<strong>Điều kiện mở khoá:</strong> Quản trị viên xác minh Business Manager và nộp App Review để mở Messenger, bình luận/bài đăng Fanpage, Lead Ads và Catalog."
+        ]
+      },
+      mm_python_gen: {
+        tag: "LỚP 02 • CỤM DATA-N8N",
+        title: "Bộ Sinh Workflow Python — Không Dùng Node Code",
+        summary: "Sinh đồng bộ workflow JSON, SQL tạo bảng, node Map và từ điển MCP từ một danh sách cột duy nhất.",
+        bullets: [
+          "<strong>Thuần node n8n có sẵn:</strong> Edit Fields, Crypto HMAC, HTTP Request, IF, Split Out, Loop Over Items, Wait, Postgres.",
+          "<strong>An toàn kỹ thuật:</strong> Đọc ID 19 chữ số dạng text để tránh làm tròn số; chia nhỏ lượt chạy để tránh quá tải n8n."
+        ]
+      },
+      mm_webhook_backfill: {
+        tag: "LỚP 02 • CỤM DATA-N8N",
+        title: "Webhook Tức Thời & Quét Bù Định Kỳ + Kiểm Tra Chỉ Đọc",
+        summary: "Kết hợp độ tươi thời gian thực với lượt quét bù để đảm bảo không sót bản ghi.",
+        bullets: [
+          "<strong>Webhook qua Cloudflare Tunnel:</strong> Đang nhận sự kiện thật từ TikTok Shop và Shopee.",
+          "<strong>Quét bù & Đối soát:</strong> Hằng đêm quét lại khoảng cập nhật gần nhất; kèm các workflow <code>KIEM TRA</code> chạy câu SELECT cố định để đối soát."
+        ]
+      },
+      mm_token_auto: {
+        tag: "LỚP 02 • CỤM DATA-N8N",
+        title: "Tự Động Xác Thực &amp; Làm Mới Token Các Nền Tảng",
+        summary: "Luồng xác thực và làm mới token chạy tự động theo lịch định kỳ của từng nền tảng.",
+        bullets: [
+          "<strong>Tự động làm mới:</strong> TikTok Shop làm mới 3 ngày/lần, Shopee làm mới 2 giờ/lần.",
+          "<strong>TikTok Business &amp; Facebook:</strong> Kết nối ổn định qua credential trên n8n."
+        ]
+      },
+      mm_mcp_read: {
+        tag: "LỚP 02 • CỤM MCP-N8N",
+        title: "29 Mẫu MCP Chỉ Đọc (SELECT Cố Định)",
+        summary: "Mỗi tool chỉ thực thi đúng một câu SELECT viết sẵn qua tham số JSON/truy vấn.",
+        bullets: [
+          "<strong>Không nhận SQL từ ngoài:</strong> Chặn hoàn toàn nguy cơ chọc nhầm hay sửa đổi dữ liệu.",
+          "<strong>Tách bạch shop:</strong> Khi chọn <code>all</code> sẽ trả tách dòng theo từng shop, không tự cộng gộp sai lệch."
+        ]
+      },
+      mm_mcp_dict: {
+        tag: "LỚP 02 • CỤM MCP-N8N",
+        title: "Tool Từ Điển Cột & Quan Hệ Bảng Cho AI",
+        summary: "Giúp AI Agent của các phòng ban hiểu đúng tên cột, đơn vị tiền, múi giờ và cách nối bảng.",
+        bullets: [
+          "<strong>Từ điển tích hợp:</strong> Mỗi MCP có tool tra <code>data_dictionary</code>, <code>data_relations</code> và độ tươi dữ liệu.",
+          "<strong>Kiểm thử trước khi đưa lên:</strong> Toàn bộ tool MCP được kiểm offline trên PGlite trước khi phát hành."
+        ]
+      },
+      mm_zero_direct: {
+        tag: "LỚP 02 • BẢO MẬT & PHÂN TÁCH",
+        title: "Nguyên Tắc Zero Direct Access",
+        summary: "Bảo vệ tuyệt đối API gốc của sàn và các bảng chứa thông tin xác thực.",
+        bullets: [
+          "<strong>Khoá chặt bảng bí mật:</strong> <code>shop_auth</code>, <code>shop_config</code>, <code>auth_config</code> bị loại khỏi phạm vi đọc của MCP.",
+          "<strong>Chỉ đọc ở tầng dữ liệu:</strong> Mọi workflow lấy dữ liệu chỉ dùng API đọc; chưa mở quyền ghi cho Ads, Shop, Content."
+        ]
+      },
+      mm_gate_token: {
+        tag: "LỚP 02 • CỔNG GỬI & HẬU MÃI CSKH",
+        title: "Tách Hoàn Toàn Token Sàn Khỏi App GoChek Inbox",
+        summary: "App GoChek Inbox không lưu và không gọi trực tiếp API sàn; mọi thao tác ghi đi qua cổng trên <code>data-n8n</code>.",
+        bullets: [
+          "<strong>4 mẫu MCP gửi tin:</strong> 2 cho TikTok Shop + 2 cho Shopee, gắn cờ <code>admin_only</code> chỉ cấp cho tài khoản GoChek Inbox.",
+          "<strong>Cổng riêng từng shop:</strong> Không trộn tham số shop, dễ kiểm soát và nâng cấp độc lập."
+        ]
+      },
+      mm_gate_media: {
+        tag: "LỚP 02 • CỔNG GỬI & HẬU MÃI CSKH",
+        title: "Hỗ Trợ Đủ Loại Tin Nhắn & Truy Vết Nhật Ký",
+        summary: "Đã gửi thật thành công trên cả 4 shop và ghi nhận nhật ký vào schema <code>inbox_send</code>.",
+        bullets: [
+          "<strong>Định dạng đã gửi thật:</strong> Chữ, ảnh, video, thẻ sản phẩm, sticker (Shopee) và mở hội thoại mới (TikTok).",
+          "<strong>Hậu mãi (Hoàn/Huỷ & Đánh giá):</strong> Cổng xử lý đã viết xong, đang tắt để chờ bước bật thử nghiệm thực tế."
+        ]
+      },
+      mm_pg_vs_sheets: {
+        tag: "LỚP 03 • POSTGRES WAREHOUSE",
+        title: "Postgres Thay Google Sheets Làm Kho Chính",
+        summary: "Chứa 411 bảng, 19.711 cột trên 12 schema — vượt qua giới hạn tốc độ và dung lượng của Sheets.",
+        bullets: [
+          "<strong>Độ sâu lịch sử:</strong> Chứa hàng trăm nghìn đơn hàng từ 2022 và bảng báo cáo 480 chỉ số.",
+          "<strong>Ổn định dài hạn:</strong> Không bị gián đoạn bởi hạn mức gọi API theo phút hay credential Google."
+        ]
+      },
+      mm_raw_data: {
+        tag: "LỚP 03 • POSTGRES WAREHOUSE",
+        title: "Lưu Đủ 100% Trường API + Cột raw_data Nguyên Bản",
+        summary: "Đảm bảo dữ liệu trung thực tuyệt đối với nguồn trả về, sẵn sàng mở rộng chỉ số về sau.",
+        bullets: [
+          "<strong>Trải phẳng chuẩn kiểu:</strong> ID 19 chữ số lưu TEXT, tiền NUMERIC, thời gian TIMESTAMPTZ, mảng/object lưu JSONB.",
+          "<strong>Upsert theo khoá chính:</strong> Chạy lại lượt đồng bộ không sinh dòng trùng."
+        ]
+      },
+      mm_dictionary: {
+        tag: "LỚP 03 • POSTGRES WAREHOUSE",
+        title: "Tài Liệu Schema Sinh Từ Database Thật & Hướng Dẫn Cột",
+        summary: "Tự động xuất tài liệu cấu trúc thật (<code>SCHEMA_DATABASE_DAY_DU.md</code>) kèm từ điển TSV cho từng nguồn.",
+        bullets: [
+          "<strong>Khớp 100% database thật:</strong> Sinh trực tiếp từ cấu trúc 411 bảng, 19.711 cột ngày 26/11.",
+          "<strong>Ghi chú rõ bẫy số liệu:</strong> Đơn vị tiền tệ, múi giờ Asia/Ho_Chi_Minh, quy tắc chốt số ≥ 3 ngày."
+        ]
+      },
+      mm_l4_cskh: {
+        tag: "LỚP 04 • KHỐI CSKH",
+        title: "Hộp Thư GoChek Inbox + MCP Tra Cứu & Chấm Điểm",
+        summary: "Nhân viên dùng GoChek Inbox trực chat 4 shop; phân tích chất lượng CSKH qua MCP.",
+        bullets: [
+          "<strong>Đã có:</strong> Tin nhắn tức thời, thời gian phản hồi, hoàn trả, đánh giá Shopee, app GoChek Inbox + Agent gợi ý.",
+          "<strong>Còn thiếu:</strong> Messenger (chờ Meta), bật duyệt Hoàn/Đánh giá trên Inbox, dữ liệu bảo hành."
+        ]
+      },
+      mm_l4_mkt: {
+        tag: "LỚP 04 • KHỐI MARKETING",
+        title: "Báo Cáo Đa Kênh, Ca Live & Nhà Sáng Tạo Affiliate",
+        summary: "Đã đủ dữ liệu đọc cho TikTok Ads, Facebook Ads, Shopee Ads, Live TTS và Affiliate.",
+        bullets: [
+          "<strong>Tự làm được:</strong> Báo cáo chi phí và hiệu quả đa kênh, hiệu suất ca live từng phút, hiệu quả KOC affiliate.",
+          "<strong>Còn thiếu:</strong> Công cụ ghi thao tác chiến dịch có kiểm soát giới hạn an toàn và phê duyệt."
+        ]
+      },
+      mm_l4_kt: {
+        tag: "LỚP 04 • KHỐI KẾ TOÁN",
+        title: "Đối Soát Doanh Thu, Phí Sàn (130–160 Cột) & Hoá Đơn Ads",
+        summary: "Đủ dữ liệu tài chính từ các sàn và quảng cáo để ghép thêm bảng giá vốn nội bộ tính lãi lỗ.",
+        bullets: [
+          "<strong>Đã có:</strong> Đơn, từng loại phí đến cấp đơn hàng, ví, rút tiền, file thu nhập Shopee, hoá đơn TTB, trừ tiền FB.",
+          "<strong>Còn thiếu:</strong> Kho lưu bill/chứng từ, công cụ đọc ảnh bill ghi sổ và đối soát bill tự động."
+        ]
+      },
+      mm_l4_brand: {
+        tag: "LỚP 04 • KHỐI BRAND",
+        title: "Đo Hiệu Quả Video Quảng Cáo & Chờ Kênh Organic",
+        summary: "Hiện đo được hiệu quả video chạy quảng cáo qua TikTok Business; kênh organic là ưu tiên mở rộng tiếp theo.",
+        bullets: [
+          "<strong>Đã có:</strong> Báo cáo sáng tạo, bài đăng/video quảng cáo và bình luận quảng cáo.",
+          "<strong>Còn thiếu:</strong> Kênh TikTok organic (25 API), tỷ lệ giữ chân từng giây, lời thoại video và analytics video shop."
+        ]
+      },
+
+      // --- SLIDE 03 POPUPS ---
+      core_depth: {
+        tag: "KẾT LUẬN 01 • DỮ LIỆU & MCP ĐỌC",
+        title: "Phủ Gần Tối Đa API Đọc Mở Được Ở 4 Nền Tảng",
+        summary: "Thay vì chỉ kéo bảng tóm tắt về Google Sheets, hệ thống đã gom gần trọn bộ API đọc mở được về Postgres.",
+        bullets: [
+          "411 bảng / 19.711 cột trên 12 schema với cấu trúc trải phẳng + cột <code>raw_data</code> giữ nguyên bản.",
+          "Lịch sử kéo sâu: Shopee từ 2022, tài chính TikTok Business từ 12/2023, bình luận Ads 365 ngày.",
+          "33 mẫu MCP trên cổng phân quyền (29 đọc + 4 gửi tin CSKH), kèm bảng từ điển <code>data_dictionary</code> & <code>data_relations</code>."
+        ]
+      },
+      core_roles: {
+        tag: "KẾT LUẬN 02 • PHÂN VAI RÕ RÀNG",
+        title: "Dự Án Lo Lớp 1–3 · Phòng Ban Tự Chủ Khai Thác Lớp 4",
+        summary: "Mô hình vận hành đã đi vào thực tế đúng tinh thần Kiến trúc 4 lớp và Kế hoạch triển khai.",
+        bullets: [
+          "<strong>Dự án (Lớp 1–3):</strong> Duy trì đầu nối API/Webhook, làm sạch và lưu kho Postgres, cung cấp cổng MCP phân quyền & tài liệu từ điển.",
+          "<strong>Phòng ban (Lớp 4):</strong> Đã kết nối qua MCP để tự lập báo cáo, phân tích dữ liệu và xây trợ lý nghiệp vụ riêng.",
+          "<strong>Ngoại lệ dùng chung:</strong> Khối CSKH được xây thêm app GoChek Inbox dùng chung cho cả 4 shop."
+        ]
+      },
+      core_gaps: {
+        tag: "KẾT LUẬN 03 • CHUYỂN ĐỔI & PHẦN CÒN THIẾU",
+        title: "Thay Đổi Kho Lưu Trữ & Các Hạng Mục Dự Án Còn Thiếu",
+        summary: "Cần tách bạch rõ phần phòng ban tự làm (báo cáo Lớp 4) với phần dữ liệu/công cụ Lớp 1–3 còn thiếu.",
+        bullets: [
+          "<strong>Thay đổi công nghệ kho:</strong> Dùng PostgreSQL thay Google Sheets để tránh giới hạn tốc độ và dung lượng.",
+          "<strong>Dữ liệu còn thiếu:</strong> Kênh TikTok organic & video (cho Brand), Messenger/Fanpage (chờ Meta duyệt), kho chứng từ/bill (cho Kế toán).",
+          "<strong>Công cụ & vận hành còn thiếu:</strong> MCP ghi lên sàn/quảng cáo (Ads, Shop, Content), cảnh báo lỗi tự động."
+        ]
+      },
+      plan_infra_done: {
+        tag: "TUẦN 1 • HẠ TẦNG ĐÃ HOÀN TẤT",
+        title: "Đối Chiếu Hạng Mục Hạ Tầng Trong Kế Hoạch Tuần 1",
+        summary: "Toàn bộ hạ tầng chạy nền, tên miền, bảo mật kết nối và phân quyền đều đã vận hành thực tế.",
+        bullets: [
+          "<strong>Mac mini 24/7 + Docker + n8n tách 2 cụm:</strong> <code>data-n8n.gochek.com.vn</code> (kéo dữ liệu) và <code>mcp-n8n.gochek.com.vn</code> (cung cấp MCP) — <strong>Xong</strong>.",
+          "<strong>Cloudflare Tunnel HTTPS & Webhook:</strong> Đang nhận sự kiện thật từ TikTok Shop và Shopee — <strong>Xong</strong>.",
+          "<strong>Luồng xác thực & tự làm mới token:</strong> Chạy tự động, duy trì kết nối liên tục giữa các nền tảng — <strong>Xong</strong>.",
+          "<strong>Phân quyền truy cập (kế hoạch Tuần 4):</strong> Cổng <code>mcp-portal.gochek.com.vn</code> cấp khoá riêng và duyệt từng nhân sự — <strong>Xong</strong>."
+        ]
+      },
+      plan_diffs: {
+        tag: "ĐỐI CHIẾU KẾ HOẠCH GỐC 4 TUẦN",
+        title: "Những Điểm Điều Chỉnh So Với Kế Hoạch Ban Đầu",
+        summary: "Điều chỉnh thực tế để hệ thống bền vững hơn, kèm 3 đầu việc trong kế hoạch tuần 1 chưa triển khai dạng chính thức.",
+        bullets: [
+          "<strong>Kho dữ liệu:</strong> Chuyển từ Google Sheets sang Postgres (411 bảng) để chứa dữ liệu nhiều năm và hàng trăm nghìn đơn.",
+          "<strong>Sao lưu tự động:</strong> Đạt một phần — đã có script sao lưu Postgres.",
+          "<strong>Phiếu khảo sát phòng ban:</strong> Chưa có phiếu trả lời lưu trong thư mục dự án (thay bằng trao đổi yêu cầu trực tiếp trong quá trình dựng).",
+          "<strong>Danh mục mã sản phẩm chuẩn (S24, S25, G1...):</strong> Chưa lập bảng Master SKU tập trung; các phòng ban tự ghép theo SKU khi làm báo cáo."
+        ]
+      },
+
+      // --- SLIDE 04 POPUPS (4 NGUỒN DỮ LIỆU) ---
+      src_tts: {
+        tag: "NGUỒN 01 • TIKTOK SHOP (2 SHOP)",
+        title: "Chi Tiết Dữ Liệu TikTok Shop — GOCHEK (71 bảng) & Mall Store (68 bảng)",
+        summary: "Hai shop dùng chung bộ workflow (tách schema <code>tiktok_gochek</code> và <code>tiktok_gochek_mall</code>), ~70 workflow trên <code>data-n8n</code>.",
+        table: {
+          headers: ["Nhóm dữ liệu", "Nội dung bảng chính", "Từ ngày", "Độ tươi"],
+          rows: [
+            ["Đơn hàng", "Đơn (118 cột), dòng hàng, kiện", "01/01/2026", "Tức thời (webhook) + quét lại mỗi đêm"],
+            ["Hoàn / huỷ", "Yêu cầu hoàn, huỷ, dòng hàng, lịch sử xử lý", "01/01/2026", "Tức thời (webhook) + quét bù"],
+            ["Sản phẩm, tồn kho", "Sản phẩm, SKU, tồn theo kho (Mall có danh sách kho)", "Hiện trạng", "Webhook + quét 2 giờ/lần"],
+            ["Tài chính", "Sao kê, giao dịch (160 cột phí), tiền treo, rút tiền, giao dịch theo từng đơn/SKU", "31/12/2025 (theo đơn: GOCHEK 01/10, Mall cả năm)", "2–4 lần / ngày"],
+            ["Affiliate", "Đơn affiliate, hợp tác mở/mục tiêu, hàng mẫu, nhà sáng tạo, xếp hạng", "2026", "6 giờ/lần"],
+            ["Khuyến mãi", "Chương trình, sản phẩm, SKU, mã giảm giá", "Hiện trạng", "6 giờ/lần"],
+            ["Analytics", "Shop theo ngày/giờ, SP, SKU, live (phiên, từng phút, SP trong phiên), bán chạy", "Shop 01/01; SP/Live ~19/05", "Mỗi giờ"],
+            ["CSKH", "Hội thoại, tin nhắn, phiên chăm sóc, hiệu suất ngày, cài đặt", "22/08/2026", "Tức thời (webhook) + quét mỗi giờ"]
+          ]
+        }
+      },
+      src_spe: {
+        tag: "NGUỒN 02 • SHOPEE (2 SHOP)",
+        title: "Chi Tiết Dữ Liệu Shopee — Store (59 bảng) & Chính Hãng (59 bảng)",
+        summary: "Hai schema <code>spe_gochek_store</code> và <code>spe_gochek_chinh_hang</code>, ~40 workflow, lịch sử đầy đủ từ 2022.",
+        table: {
+          headers: ["Nhóm dữ liệu", "Nội dung bảng chính", "Từ ngày", "Độ tươi"],
+          rows: [
+            ["Đơn hàng, kiện", "Đơn hàng, dòng sản phẩm, kiện, đơn chờ giao", "04/2022 (Store), 06/2022 (Chính hãng)", "Tức thời (push) + 10 phút"],
+            ["Hoàn trả", "Yêu cầu hoàn, dòng hàng, bằng chứng, số tiền hoàn", "05/2022", "10 phút (chờ bật push hoàn trả)"],
+            ["Tài chính", "Quyết toán (~130 cột phí/đơn), ví, thu nhập, file báo cáo thu nhập tháng", "2022", "Mỗi giờ / ngày 5 hằng tháng"],
+            ["Sản phẩm & Giá/Tồn", "Sản phẩm, biến thể, danh mục; giá & tồn theo ngày", "Hiện trạng; theo ngày từ 18/11", "Mỗi giờ"],
+            ["Đánh giá", "Tối đa 1.000 đánh giá mới nhất mỗi sản phẩm", "1.000 bản mới nhất/SP", "20 phút"],
+            ["Chat", "Hội thoại, tin nhắn khách hàng", "10–11/2024", "Tức thời (push) + mỗi giờ"],
+            ["Khuyến mãi", "Voucher, giảm giá, combo, mua kèm, flash sale, follow prize (14 bảng)", "Hiện trạng / từ 2022", "3 giờ/lần"],
+            ["Vận chuyển", "Mã vận đơn, hành trình vận đơn, kênh vận chuyển", "90 ngày gần nhất", "30 phút"],
+            ["Quảng cáo Shopee", "Chiến dịch, chỉ số ngày/giờ (shop & SP, gồm GMV Max SP), số dư", "24/05/2026 (giới hạn 6 tháng)", "Mỗi giờ"],
+            ["Sức khoẻ tài khoản", "Điểm phạt, vi phạm, đơn trễ, chỉ số vận hành (7 bảng)", "Chụp theo ngày từ 19/11", "2 lần / ngày"]
+          ]
+        }
+      },
+      src_ttb: {
+        tag: "NGUỒN 03 • TIKTOK BUSINESS (101 BẢNG)",
+        title: "Chi Tiết Dữ Liệu TikTok Business (Schema tiktok_business)",
+        summary: "20 workflow phục vụ 2 tài khoản quảng cáo đang chạy và tài chính Business Center.",
+        table: {
+          headers: ["Nhóm", "Nội dung lưu trữ", "Từ ngày / Ghi chú"],
+          rows: [
+            ["01 Cấu trúc quảng cáo", "Tài khoản, chiến dịch, nhóm, quảng cáo, kết quả duyệt, hạn mức", "Hiện trạng (lưu removed_at khi mất)"],
+            ["02 Smart+", "Chiến dịch, nhóm, quảng cáo, vật liệu Smart+ & kết quả duyệt", "Hiện trạng"],
+            ["03 GMV Max & Cửa hàng", "Cửa hàng gắn ads, cấu hình, phiên, bài đăng & sản phẩm cửa hàng", "Hiện trạng"],
+            ["04 Báo cáo (45 bảng, ~480 chỉ số)", "4 cấp ngày/giờ, tuổi-giới/tỉnh/vị trí/nền tảng, GMV Max, sáng tạo, vật liệu Smart+", "Từ 01/10/2026 (đêm kéo lại 15 ngày)"],
+            ["05 Tài chính & Hoá đơn", "Số dư BC/tài khoản, giao dịch nạp/trừ/chuyển, chi phí BC, hoá đơn đối soát & file PDF", "Từ 12/2023"],
+            ["06 Tra cứu", "8 bảng danh mục mã → tên (63/63 tỉnh VN, ngôn ngữ, sở thích, thiết bị...)", "Cập nhật hàng tuần"],
+            ["07 Bài đăng, Video, Kênh", "Danh tính chạy ads, thư viện video, bài đăng TikTok (nối 96% chi tiêu mẫu)", "Quét mỗi 2 giờ"],
+            ["08 Bình luận quảng cáo", "Bình luận và trả lời dưới các quảng cáo đang/đã chạy", "Đủ 365 ngày"]
+          ]
+        }
+      },
+      src_fb: {
+        tag: "NGUỒN 04 • FACEBOOK ADS (37 BẢNG)",
+        title: "Chi Tiết Dữ Liệu Facebook Ads (Schema fb_ads_gochek)",
+        summary: "6 workflow theo lịch cho 1 tài khoản quảng cáo, dữ liệu từ 11/09/2026, độ trễ tối đa ~1 giờ.",
+        table: {
+          headers: ["Nhóm bảng", "Nội dung chi tiết", "Từ ngày / Tần suất"],
+          rows: [
+            ["Cấu trúc (10 bảng)", "Tài khoản, chiến dịch, adset, ad, creative, ảnh, video, tệp tuỳ chỉnh/đã lưu, trang quảng bá", "Hiện trạng (quét mỗi giờ)"],
+            ["Insights 4 cấp", "Chi tiêu, hiển thị, reach, tần suất, click, CPM/CPC/CTR, xem video theo ngày, tuần/tháng, toàn kỳ", "11/09/2026 (mỗi giờ + đêm kéo 7 ngày)"],
+            ["Insights hành động", "Tách từng loại hành động (bắt đầu trò chuyện, mua hàng, bình luận...) theo từng ngày", "11/09/2026"],
+            ["Insights phân tách", "Theo giờ, tuổi-giới, vị trí hiển thị, thiết bị, vùng + 16 kiểu phân tách mở rộng", "11/09/2026 (5 kiểu FB trả rỗng)"],
+            ["Nhật ký & Thanh toán", "Nhật ký hoạt động tài khoản, chụp số dư đầu giờ, từng lần trừ tiền (billing_charges)", "10–13/09/2026 (FB không trả hoá đơn VAT qua API)"],
+            ["Danh mục tra cứu", "Ngân sách tối thiểu, danh mục nhắm chọn", "Quét thứ Hai hàng tuần"]
+          ]
+        }
+      },
+
+      // --- SLIDE 05 POPUPS (PHỦ API & ĐỘ TIN CẬY) ---
+      api_tts: {
+        tag: "CHI TIẾT API • TIKTOK SHOP",
+        title: "TikTok Shop: 48 / 135 API Đọc Đang Chạy (60 Đã Dựng Theo Checklist)",
+        summary: "Trong 60 API đã dựng ở checklist, có 7 API phòng live bị từ chối token seller và 5 API analytics video đã tạm dừng. Còn ~57 API tra cứu/phụ chưa làm.",
+        table: {
+          headers: ["Nhóm API", "Đã dựng / Tổng đọc", "Tình trạng thực tế"],
+          rows: [
+            ["01–02 Uỷ quyền & Webhook", "3 / 3", "Xong (tự làm mới token 3 ngày; 13 sự kiện webhook/shop)"],
+            ["04 Sản phẩm", "3 / 31", "Xong phần chính (SP, SKU, tồn kho); 28 API phụ (thuộc tính, chẩn đoán, SEO...) chưa làm"],
+            ["05 Khuyến mãi", "4 / 4", "Xong (chương trình, SP, SKU, mã giảm giá)"],
+            ["06 Đơn hàng", "2 / 5", "Xong từ 01/01/2026 (đơn, dòng hàng, kiện); 2 API đơn ngoài đã loại"],
+            ["09 Kho vận", "1 / 7", "Một phần: Mall lấy được kho, GOCHEK thiếu quyền kho; hành trình vận đơn chưa làm"],
+            ["10 Hoàn / Huỷ", "3 / 10", "Xong phần đọc chính; 7 API phụ phục vụ thao tác duyệt chưa làm"],
+            ["11 Tài chính", "5 / 8", "Xong sao kê, giao dịch, tiền treo, rút tiền, giao dịch theo đơn"],
+            ["12 Analytics", "26 / 32 (14 chạy)", "Xong shop, SP, SKU, live, bán chạy. Tạm dừng 5 video (thiếu ngày). Bị chặn 7 phòng live & 5 SPS (VN)"],
+            ["13 CSKH & 14 Engagement", "6 / 6 & 0 / 3", "CSKH xong 6/6 từ 22/08; Engagement 0/3 chưa làm"],
+            ["17 Affiliate seller", "7 / 23", "Xong đơn, hợp tác mở/mục tiêu, hàng mẫu, marketplace; 16 API phụ chưa làm"]
+          ]
+        }
+      },
+      api_spe: {
+        tag: "CHI TIẾT API • SHOPEE",
+        title: "Shopee: 60 API Đọc Đang Chạy (58/464 Tài Liệu + 2 Chat Ngoài Tài Liệu)",
+        summary: "Toàn bộ API đọc có dữ liệu cho shop nội địa VN và mở cho app hiện tại đều đã lấy, chỉ còn 9 API phụ có thể bổ sung.",
+        table: {
+          headers: ["Nhóm / Trạng thái", "Số API", "Chi tiết cụ thể"],
+          rows: [
+            ["Đã lấy đủ & Một phần", "58 (+2 Chat)", "Order (3), Returns (2), Payment (9), Product (6), Logistics (4), Khuyến mãi (13), Ads (8), AccountHealth (6), Shop (7) + 2 API Chat ngoài tài liệu"],
+            ["Có thể bổ sung (chưa dựng)", "9", "Hành trình hàng hoàn, bằng chứng hoàn trả, vi phạm SP, chẩn đoán nội dung, SP áp dụng voucher, SP đang boost/khuyến mãi..."],
+            ["Không cần lưu", "54", "API tra cứu tĩnh khi đăng bán hoặc trùng dữ liệu đã có"],
+            ["Bị Shopee chặn", "55", "AMS Affiliate (24), Video (12), Livestream (11), GMV Max cấp shop, một số API đơn/thanh toán"],
+            ["Không áp dụng shop VN", "101", "GlobalProduct, Merchant, FirstMile, SBS, FBS, BrandPortal, Buybox..."],
+            ["API ghi (không dùng)", "187", "Không gọi theo nguyên tắc chỉ đọc (trừ 2 lệnh tạo file báo cáo thu nhập & cổng gửi CSKH)"]
+          ]
+        }
+      },
+      api_ttb: {
+        tag: "CHI TIẾT API • TIKTOK BUSINESS",
+        title: "TikTok Business: 58 / 277 API Đọc Đang Chạy",
+        summary: "Đã hoàn thành 8 nhóm trọng tâm Ads, GMV Max, Báo cáo 480 chỉ số, Tài chính/Hoá đơn, Tra cứu, Video & Bình luận.",
+        table: {
+          headers: ["Nhóm API", "Số API", "Tình trạng & Lý do"],
+          rows: [
+            ["Nhóm 01–08 đã lấy", "58", "Cấu trúc, Smart+, GMV Max, Báo cáo (45 bảng), Tài chính & Hoá đơn, Tra cứu, Bài đăng/Video, Bình luận 365 ngày"],
+            ["Kênh TikTok organic", "25", "Chưa đưa vào phạm vi (dữ liệu chính cho Brand: video kênh, bình luận kênh, nhắc tên)"],
+            ["TikTok One & Spark gợi ý", "20", "Chưa đưa vào phạm vi (quản lý & tìm kiếm KOC)"],
+            ["Tạm hoãn theo yêu cầu", "38", "Tệp đối tượng (6), Pixel/Chuyển đổi (12), Quy tắc/Đổi ngân sách (6), Quản trị BC (14)"],
+            ["Catalog", "22", "Bị chặn do token thiếu quyền Catalog"],
+            ["Công cụ & Ngoài phạm vi", "~114", "Công cụ nhắm chọn/xu hướng (~45), Lead form (5, không chạy), Pangle/MMM/API sắp ngừng (~20)..."]
+          ]
+        }
+      },
+      api_fb: {
+        tag: "CHI TIẾT API • FACEBOOK",
+        title: "Facebook: Ads Đã Đủ (37 Bảng) — 4 Nhóm Khác Chờ Meta App Review",
+        summary: "Toàn bộ Ads Insights và cấu trúc đã hoàn tất; phần Fanpage, Messenger, Lead và Catalog đã sẵn hạ tầng kỹ thuật chờ duyệt quyền.",
+        bullets: [
+          "<strong>Đã lấy đủ (Ads):</strong> Cấu trúc 4 cấp, Insights 4 cấp (ngày, tuần/tháng, toàn kỳ), hành động, 16 kiểu phân tách mở rộng, nhật ký hoạt động, từng lần trừ tiền và danh mục.",
+          "<strong>Chưa mở (chờ duyệt app Meta):</strong> Messenger (hội thoại, tin nhắn, nhãn <code>ad_id</code>), Fanpage (bài đăng, video, reel, bình luận, số liệu trang), Lead Ads và Catalog.",
+          "<strong>Hạ tầng đã chuẩn bị sẵn:</strong> Đã dựng 2 trang chính sách công khai và webhook nhận sự kiện trang để phục vụ nộp App Review."
+        ]
+      },
+      data_trust_notes: {
+        tag: "ĐỘ TIN CẬY & CÁC LƯU Ý KHI PHÂN TÍCH SỐ LIỆU",
+        title: "Kết Quả Đối Soát & Các Quy Tắc Bắt Buộc Khi Phòng Ban Dùng Số",
+        summary: "Đã kiểm tra khớp chéo nội bộ trong từng nguồn; chưa so trực tiếp với màn hình Seller Center / Ads Manager.",
+        bullets: [
+          "<strong>Quy tắc chốt số:</strong> Dữ liệu ngày hiện tại và 1–2 ngày gần nhất vẫn biến động (huỷ, hoàn, quy kết chuyển đổi trễ). Số chốt nên lấy cách hôm nay từ <strong>≥ 3 ngày</strong>.",
+          "<strong>TikTok Shop:</strong> Bảng đơn luôn nhiều hơn số đơn analytics 2–10% do khác định nghĩa; GMV live của tài khoản Official trả theo USD (phải tách theo cột đơn vị tiền tệ).",
+          "<strong>Giới hạn lưu trữ của sàn:</strong> TikTok giữ analytics sản phẩm/live 180 ngày, phiên CSKH 90 ngày; Shopee giữ số quảng cáo 6 tháng và tối đa 1.000 đánh giá mới nhất/sản phẩm.",
+          "<strong>Các khoản lệch tài chính ghi nhận để Kế toán lưu ý:</strong> Bill Facebook có khoản lệch cố định ~2,34 triệu (22–23/09); số dư BC TikTok Business lệch ~15 triệu (06–11/2026); ví Shopee Store lệch 5.500đ."
+        ]
+      },
+
+      // --- SLIDE 06 POPUPS (MCP PORTAL) ---
+      portal_catalog: {
+        tag: "MCP PORTAL • KHO 33 MẪU MCP",
+        title: "Cấu Trúc 33 Mẫu MCP Trên Cổng Cấp Quyền",
+        summary: "Phân tách rõ giữa 29 mẫu chỉ đọc phục vụ toàn công ty và 4 mẫu gửi tin chỉ dành cho quản trị/GoChek Inbox.",
+        table: {
+          headers: ["Nền tảng", "Mẫu chỉ đọc", "Mẫu ghi (CSKH)", "Ghi chú phân tách"],
+          rows: [
+            ["TikTok Shop (2 shop)", "9", "2 (admin_only)", "Đơn hàng, hoàn/huỷ, sản phẩm, tài chính, analytics, affiliate, CSKH + 2 cổng gửi tin"],
+            ["Shopee (2 shop)", "8", "2 (admin_only)", "Đơn hàng, hoàn trả, tài chính, sản phẩm, khuyến mãi, ads, sức khoẻ, chat + 2 cổng gửi tin"],
+            ["TikTok Business", "8", "0", "Cấu trúc, Smart+, GMV Max cấu hình & báo cáo, ads 4 cấp, đối tượng, sáng tạo, tài chính"],
+            ["Facebook Ads", "4", "0", "Cấu trúc, báo cáo hiệu suất, phân tách mở rộng, tài khoản & trừ tiền"],
+            ["Tổng cộng", "29 chỉ đọc", "4 gửi tin", "Tất cả chặn bảng bí mật (shop_auth, shop_config, auth_config)"]
+          ]
+        }
+      },
+      portal_security: {
+        tag: "MCP PORTAL • KIẾN TRÚC PHÂN QUYỀN & BẢO MẬT",
+        title: "Cơ Chế Cấp Phát Tự Động Giữa Cổng Web & n8n (mcp-n8n)",
+        summary: "Mọi thao tác duyệt trên web được worker tự động đồng bộ thành hạ tầng cô lập trên <code>mcp-n8n</code>.",
+        bullets: [
+          "<strong>Đăng nhập Google OAuth:</strong> Yêu cầu xác thực email Google; tài khoản mới vào hàng chờ duyệt, quản trị viên gán bộ phận và quyền trên web.",
+          "<strong>Cô lập từng nhân sự:</strong> Worker tự tạo 1 credential Bearer 256-bit (mã hoá AES-256-GCM trong SQLite), 1 thư mục n8n riêng <code>MCP NHAN SU / &lt;Tên - Bộ phận&gt;</code>, 1 MCP kiểm tra trạng thái quyền và các bản sao MCP được duyệt.",
+          "<strong>Kiểm soát tức thì:</strong> Có trạng thái Tạm khoá (tắt workflow nhưng giữ link/token) hoặc Thu hồi (xoá workflow & thu hồi khoá)."
+        ]
+      },
+      portal_usage: {
+        tag: "MCP PORTAL • CÀI ĐẶT & NHẬT KÝ SỬ DỤNG",
+        title: "Tải Cấu Hình Cho Claude Code & Theo Dõi Nhật Ký Dùng MCP",
+        summary: "Nhân sự không phải tự chỉnh JSON phức tạp; quản trị viên theo dõi được tần suất và tham số sử dụng.",
+        bullets: [
+          "<strong>Cài đặt tự động bằng file tải về:</strong> Cổng sinh sẵn file hướng dẫn <code>.md</code> và <code>.mcp.json</code> (kèm khoá Bearer riêng của nhân sự); chỉ cần đưa cho agent Claude cài theo project (<code>--scope local</code>).",
+          "<strong>Trang Nhật ký dùng MCP:</strong> Đọc lịch sử execution trên <code>mcp-n8n</code> của từng cá nhân để tóm tắt tool đã gọi, tham số và kết quả trả về.",
+          "<strong>Đồng bộ phiên bản mẫu:</strong> Khi cập nhật câu SQL hoặc bổ sung cột mới trong bản mẫu, cổng tự đẩy bản cập nhật tới các bản sao đang cấp."
+        ]
+      },
+      portal_milestone: {
+        tag: "MCP PORTAL • GIÁ TRỊ VẬN HÀNH",
+        title: "Từ Khái Niệm 'Phân Quyền Tuần 4' Thành Hệ Thống Tự Phục Vụ",
+        summary: "Giảm tải hoàn toàn việc tạo tay credential hay sao chép thủ công cho từng nhân sự mới.",
+        bullets: [
+          "<strong>Đang chạy thực tế trên Mac mini:</strong> Tại địa chỉ <code>https://mcp-portal.gochek.com.vn</code> qua Cloudflare Tunnel.",
+          "<strong>Không lẫn quyền giữa nhân sự:</strong> Mỗi người dùng một đường dẫn SSE và Bearer token riêng, tách biệt với bộ 25 MCP Marketing đang chạy ngoài cổng."
+        ]
+      },
+
+      // --- SLIDE 07 POPUPS (GOCHEK INBOX) ---
+      inbox_app: {
+        tag: "GOCHEK INBOX • GIAO DIỆN & TÍNH NĂNG VẬN HÀNH",
+        title: "Hộp Thư Đa Kênh Tập Trung 4 Shop Kiểu Pancake",
+        summary: "Thống nhất luồng xử lý chat của 2 shop TikTok Shop và 2 shop Shopee trên cùng một giao diện quản trị.",
+        bullets: [
+          "<strong>4 shop đang chạy thật:</strong> TikTok Shop (GOCHEK, Mall Store) và Shopee (GoChek Store, GoChek Chính Hãng); đã có sẵn đường nhận cho Facebook khi Meta duyệt.",
+          "<strong>Điều phối đội ngũ CSKH:</strong> Quản lý thành viên + mã truy cập riêng, phân quyền, tự chia việc xoay vòng, hiển thị đã xem / ai trả lời, thẻ phân loại, mẫu trả lời nhanh và nhật ký hoạt động.",
+          "<strong>Không sót tin khách hàng:</strong> Kết hợp webhook thời gian thực từ <code>data-n8n</code> với cơ chế tự bù tin sót mỗi 2 phút."
+        ]
+      },
+      inbox_agent: {
+        tag: "GOCHEK INBOX • AGENT CSKH & SỔ TAY FAQ",
+        title: "Agent Gợi Ý Trả Lời Từ 59.584 Tin Nhắn Thật",
+        summary: "Chạy ở chế độ 'Agent bên ngoài' tách biệt hoàn toàn với app qua HTTP, đảm bảo linh hoạt nâng cấp.",
+        bullets: [
+          "<strong>Ngữ cảnh đầy đủ trước khi gợi ý:</strong> Agent nối tới các MCP chỉ đọc (qua tài khoản riêng trên <code>mcp-portal</code>) để tra cứu đơn hàng, tình trạng giao hàng, sản phẩm khách đang hỏi.",
+          "<strong>Sổ tay & FAQ chuẩn GoChek:</strong> Biên soạn từ 59.584 tin nhắn thực tế để Agent gợi ý đúng giọng điệu, thuật ngữ kỹ thuật (micro, phụ kiện...) và chính sách bảo hành/đổi trả.",
+          "<strong>Kiểm soát an toàn:</strong> Agent chỉ đề xuất câu trả lời; nhân viên CSKH là người duyệt và bấm gửi."
+        ]
+      },
+      inbox_gateway: {
+        tag: "GOCHEK INBOX • CỔNG GỬI TIN & CỔNG HẬU MÃI",
+        title: "Tách Token Sàn Khỏi App & Sẵn Sàng Mở Rộng Hậu Mãi",
+        summary: "App GoChek Inbox không lưu token sàn; mọi thao tác ghi đều đi qua các cổng độc lập trên <code>data-n8n</code>.",
+        bullets: [
+          "<strong>Đã gửi thật thành công trên cả 4 shop:</strong> Chữ, ảnh, video, thẻ sản phẩm, sticker (Shopee) và mở hội thoại mới (TikTok).",
+          "<strong>Truy vết đầy đủ:</strong> Mọi lệnh gửi qua cổng và hậu mãi được ghi nhận nhật ký vào schema <code>inbox_send</code> trên Postgres.",
+          "<strong>Sẵn sàng cho bước tiếp theo:</strong> Tab <strong>Hoàn / Huỷ</strong> và <strong>Đánh giá</strong> đã viết xong mã nguồn (kèm cổng hậu mãi), hiện đang tắt ở bản production đầu tiên 'chỉ chat' để chờ kiểm thử thật."
+        ]
+      },
+      inbox_milestone: {
+        tag: "GOCHEK INBOX • KIẾN TRÚC TÁCH LỚP",
+        title: "Tách Biệt Rõ 3 Đầu Mối: Nhận Tin — Tra Cứu — Gửi Tin",
+        summary: "Thiết kế mô-đun giúp nâng cấp app, đổi Agent hoặc thay đổi chính sách sàn mà không làm rối hệ thống dữ liệu.",
+        bullets: [
+          "<strong>Nhận tin:</strong> Webhook từ TikTok Shop & Shopee trên <code>data-n8n</code> đẩy sự kiện tức thời sang app.",
+          "<strong>Tra cứu:</strong> Agent đọc dữ liệu đơn hàng/sản phẩm thông qua MCP chỉ đọc trên <code>mcp-n8n</code>.",
+          "<strong>Gửi tin:</strong> Gọi MCP gửi tin → webhook cổng gửi riêng từng shop trên <code>data-n8n</code> → API sàn."
+        ]
+      },
+
+      // --- SLIDE 08 POPUPS (4 PHÒNG BAN) ---
+      dept_cskh: {
+        tag: "KHỐI 01 • CSKH",
+        title: "Mức Độ Đáp Ứng Cho Khối CSKH",
+        summary: "Là khối được trang bị đầy đủ nhất: vừa có dữ liệu qua MCP, vừa có app GoChek Inbox dùng chung cho 4 shop.",
+        bullets: [
+          "<strong>Dữ liệu đã sẵn:</strong> Tin nhắn tức thời TikTok Shop & Shopee; lịch sử hội thoại; thời gian phản hồi (TTS); đơn hoàn trả cả 2 sàn; đánh giá Shopee.",
+          "<strong>Công cụ đã có:</strong> App GoChek Inbox (4 shop, Agent gợi ý trả lời từ FAQ 59.584 tin nhắn, gửi thật chữ/ảnh/video/thẻ SP) + MCP tra cứu đơn.",
+          "<strong>Phòng ban tự làm được:</strong> Chấm điểm hội thoại, thống kê chủ đề khách hỏi, phân tích lý do hoàn.",
+          "<strong>Còn thiếu (Lớp 1–3):</strong> Messenger Facebook (chờ Meta duyệt); đánh giá TikTok (không có API); dữ liệu bảo hành (chưa có nguồn); bật thử duyệt Hoàn/Huỷ & Đánh giá trong Inbox."
+        ]
+      },
+      dept_mkt: {
+        tag: "KHỐI 02 • MARKETING",
+        title: "Mức Độ Đáp Ứng Cho Khối Marketing",
+        summary: "Đáp ứng toàn bộ nhu cầu đọc số liệu quảng cáo đa kênh, live và affiliate; chỉ còn thiếu công cụ thao tác ghi chiến dịch.",
+        bullets: [
+          "<strong>Dữ liệu đã sẵn:</strong> Quảng cáo TikTok, Facebook, Shopee; live TikTok Shop (phiên, từng phút, sản phẩm); GMV Max; affiliate (đơn, hàng mẫu, nhà sáng tạo).",
+          "<strong>Công cụ đã có:</strong> Các MCP tra cứu quảng cáo, live, affiliate trên cổng cấp quyền (cùng bộ 25 MCP Marketing đang chạy).",
+          "<strong>Phòng ban tự làm được:</strong> Báo cáo chi phí & hiệu quả đa kênh, hiệu suất ca live, hiệu quả từng nhà sáng tạo.",
+          "<strong>Còn thiếu (Lớp 1–3):</strong> Công cụ ghi để điều chỉnh ngân sách / bật tắt chiến dịch có giới hạn an toàn và phê duyệt (chờ mở quyền ghi)."
+        ]
+      },
+      dept_ketoan: {
+        tag: "KHỐI 03 • KẾ TOÁN",
+        title: "Mức Độ Đáp Ứng Cho Khối Kế Toán",
+        summary: "Đủ toàn bộ số liệu tài chính từ các sàn và kênh quảng cáo; phần chứng từ/bill nội bộ chưa triển khai vì cần mẫu sổ của phòng.",
+        bullets: [
+          "<strong>Dữ liệu đã sẵn:</strong> Đơn, doanh thu, từng loại phí (130–160 cột), tiền về ví, rút tiền cả 2 sàn; phí đến từng đơn TTS; chi phí & hoá đơn quảng cáo TikTok; các lần trừ tiền Facebook; file báo cáo thu nhập tháng Shopee.",
+          "<strong>Công cụ đã có:</strong> Các MCP tra cứu tài chính trên cổng phân quyền (và bộ 29 MCP Kế toán dựng trước cổng).",
+          "<strong>Phòng ban tự làm được:</strong> Đối soát doanh thu và phí sàn, tính lãi lỗ (khi ghép thêm bảng giá vốn của phòng).",
+          "<strong>Còn thiếu (Lớp 1–3):</strong> Kho lưu bill/chứng từ thanh toán, công cụ đọc ảnh bill ghi sổ và công cụ đối soát bill tự động."
+        ]
+      },
+      dept_brand: {
+        tag: "KHỐI 04 • BRAND",
+        title: "Mức Độ Đáp Ứng Cho Khối Brand",
+        summary: "Hiện mới phục vụ được mảng video chạy quảng cáo; phần dữ liệu chính cho Brand là kênh TikTok organic và giữ chân từng giây chưa có.",
+        bullets: [
+          "<strong>Dữ liệu đã sẵn:</strong> Báo cáo sáng tạo, bài đăng/video quảng cáo và bình luận quảng cáo trên TikTok Business.",
+          "<strong>Công cụ đã có:</strong> MCP TikTok Business (báo cáo sáng tạo và hiệu suất video quảng cáo).",
+          "<strong>Phòng ban tự làm được:</strong> Đo lường hiệu quả các video đang chạy quảng cáo.",
+          "<strong>Còn thiếu (Lớp 1–3):</strong> Số liệu kênh TikTok organic (25 API chưa đưa vào phạm vi), tỷ lệ giữ chân từng giây, lời thoại video và analytics video TikTok Shop (đang tạm dừng)."
+        ]
+      },
+
+      // --- SLIDE 09 POPUPS (CÒN THIẾU, HẠN CHẾ, QUYẾT ĐỊNH) ---
+      gap_layer13: {
+        tag: "PHẦN CHƯA LÀM Ở LỚP 1–3",
+        title: "Chi Tiết Các Hạng Mục Chưa Có So Với Kế Hoạch & Kiến Trúc 4 Lớp",
+        summary: "Phạm vi dự án tập trung Lớp 1–3; báo cáo và phân tích Lớp 4 do phòng ban tự thực hiện trên dữ liệu đã có.",
+        bullets: [
+          "<strong>Kế toán:</strong> Kho lưu bill/chứng từ; công cụ đọc ảnh bill ghi sổ; công cụ đối soát bill tự động.",
+          "<strong>Brand:</strong> Dữ liệu kênh TikTok organic (25 API), tỷ lệ giữ chân từng giây, lời thoại video, analytics video shop.",
+          "<strong>Marketing:</strong> Công cụ ghi thao tác chiến dịch Ads có kiểm soát phê duyệt.",
+          "<strong>CSKH:</strong> Nối Messenger Facebook; bật thử duyệt Hoàn/Huỷ & Đánh giá trong app Inbox; dữ liệu bảo hành.",
+          "<strong>Kiến trúc & Vận hành:</strong> Đưa nhóm 06–08 TikTok Business vào MCP; giám sát cảnh báo tự động khi API/webhook/workflow lỗi."
+        ]
+      },
+      limits_platform_sys: {
+        tag: "HẠN CHẾ HIỆN TẠI",
+        title: "Hạn Chế Do Nền Tảng Quy Định & Đặc Điểm Hệ Thống",
+        summary: "Những giới hạn kỹ thuật cần nắm rõ để phòng ban dùng đúng kỳ vọng khi xây báo cáo và Agent.",
+        bullets: [
+          "<strong>Giới hạn lưu trữ của sàn:</strong> TikTok giữ analytics sản phẩm/live 180 ngày, phiên CSKH 90 ngày; Shopee giữ số quảng cáo 6 tháng và 1.000 đánh giá mới nhất/sản phẩm.",
+          "<strong>Khác biệt định nghĩa & biến động trễ:</strong> Bảng đơn TTS nhiều hơn analytics 2–10%; số ngày gần nhất còn đổi nên số chốt lấy cách hôm nay ≥ 3 ngày.",
+          "<strong>Hạn mức API:</strong> API CSKH TikTok giới hạn 10.000 lần/ngày; tìm nhà sáng tạo dùng chung hạn mức nhóm app.",
+          "<strong>Hạn chế hệ thống:</strong> n8n hay dừng lượt chạy nặng (lịch sử dài phải chia nhỏ nhiều đợt); chưa có cảnh báo lỗi tự động; chưa so tay với giao diện Seller Center / Ads Manager."
+        ]
+      },
+      act_meta: {
+        tag: "VIỆC CẦN QUYẾT ĐỊNH #1",
+        title: "Xác Minh Doanh Nghiệp & Nộp App Review Meta",
+        summary: "Người thực hiện: Quản trị viên Meta của GoChek.",
+        bullets: [
+          "Chốt Business Manager dùng để xác minh và hoàn tất xác minh doanh nghiệp.",
+          "Điền đầy đủ thông tin pháp lý công ty lên 2 trang chính sách công khai.",
+          "Nộp App Review các quyền Advanced Access để mở khoá Messenger, bình luận/bài đăng Fanpage, Lead Ads và Catalog."
+        ]
+      },
+      act_shopee_push: {
+        tag: "VIỆC CẦN QUYẾT ĐỊNH #2",
+        title: "Bật 'Return Updates Push' Trong Shopee Console",
+        summary: "Người thực hiện: Quản trị viên app Shopee Open Platform.",
+        bullets: [
+          "Webhook nhận sự kiện hoàn trả trên n8n đã dựng sẵn sàng.",
+          "Chỉ cần tick bật mục Return Updates Push trong Shopee Console để nhận sự kiện tức thời thay vì trễ tối đa 10 phút như hiện tại."
+        ]
+      },
+      act_tiktok_perm: {
+        tag: "VIỆC CẦN QUYẾT ĐỊNH #3",
+        title: "Điều Chỉnh Quyền App TikTok Shop (GOCHEK & Mall)",
+        summary: "Người thực hiện: Quản trị viên Partner Center.",
+        bullets: [
+          "Cấp quyền kho cho app TikTok Shop GOCHEK để lấy được bảng danh sách kho (<code>warehouses</code> hiện đang rỗng do lỗi thiếu quyền, trong khi Mall đã lấy được).",
+          "Gỡ 4 quyền ghi không sử dụng của app GoChek Mall Store để thu gọn bề mặt quyền theo nguyên tắc chỉ đọc."
+        ]
+      },
+      act_shopee_expand: {
+        tag: "VIỆC CẦN QUYẾT ĐỊNH #4",
+        title: "Mở Rộng App Shopee (Affiliate / Video / Live) & Shop Thứ Ba",
+        summary: "Người thực hiện: Quản lý dự án / Người dùng.",
+        bullets: [
+          "Quyết định có tạo thêm app Shopee thuộc loại Affiliate (AMS), Video và Livestream hay không (app hiện tại bị Shopee chặn 3 nhóm này).",
+          "Quyết định có uỷ quyền và tạo schema cho shop Shopee thứ ba (<code>shop_id 1253884050</code> đang có sự kiện đẩy về webhook) hay không."
+        ]
+      },
+
+      // --- SLIDE 10 POPUPS (LỘ TRÌNH TIẾP THEO) ---
+      next_batch1: {
+        tag: "ƯU TIÊN TIẾP THEO #1 – #2",
+        title: "Cảnh Báo Tự Động Mỗi Sáng & Chốt Số Với Giao Diện Sàn",
+        summary: "Hai việc nhỏ nhưng giải quyết rủi ro vận hành và niềm tin số liệu lớn nhất hiện nay.",
+        bullets: [
+          "<strong>Ưu tiên #1 — Cảnh báo tự động mỗi sáng:</strong> Workflow kiểm tra lượt chạy lỗi, bảng ngừng cập nhật, token sắp hết hạn → gửi thông báo qua Zalo bot (không phải kiểm tra tay).",
+          "<strong>Ưu tiên #2 — So số với giao diện nền tảng:</strong> Đối chiếu trực tiếp 1 lần cho mỗi nguồn (TikTok Seller Center, Shopee Seller Centre, TikTok/FB Ads Manager) để chốt làm số chính thức cho toàn công ty."
+        ]
+      },
+      next_batch2: {
+        tag: "ƯU TIÊN TIẾP THEO #3 – #4",
+        title: "Bổ Sung Dữ Liệu Còn Thiếu Cho Brand & CSKH",
+        summary: "Mở khoá hai nguồn dữ liệu tương tác khách hàng và nội dung mà các phòng ban đang thiếu.",
+        bullets: [
+          "<strong>Ưu tiên #3 — Dữ liệu cho Brand:</strong> Đưa kênh TikTok organic (25 API) vào phạm vi kéo dữ liệu; tìm phương án bật lại hoặc thay thế analytics video cho kênh.",
+          "<strong>Ưu tiên #4 — Dữ liệu cho CSKH:</strong> Nối Messenger & bình luận Fanpage ngay khi Meta duyệt App Review; bật thử nghiệm tab Hoàn/Huỷ và Đánh giá trong app GoChek Inbox."
+        ]
+      },
+      next_batch3: {
+        tag: "ƯU TIÊN TIẾP THEO #5 – #6",
+        title: "Kho Chứng Từ Kế Toán & Bổ Sung Các API Phụ",
+        summary: "Hoàn thiện phần dữ liệu tài chính nội bộ và kéo đầy lịch sử/API mở rộng theo nhu cầu thực tế.",
+        bullets: [
+          "<strong>Ưu tiên #5 — Cho Kế toán:</strong> Tiếp nhận mẫu sổ của Kế toán để dựng kho lưu bill/chứng từ, công cụ đọc ảnh bill và luồng đối soát tự động.",
+          "<strong>Ưu tiên #6 — Bổ sung API thiếu:</strong> Dựng 9 API Shopee có thể thêm (hành trình hàng hoàn, vi phạm SP, bằng chứng...), mở các nhóm TikTok Business đang hoãn và kéo bù lịch sử báo cáo trước 01/10."
+        ]
+      },
+      next_batch4: {
+        tag: "ƯU TIÊN TIẾP THEO #7 – #8",
+        title: "Hỗ Trợ Phòng Ban Làm Lớp 4 & Công Cụ Ghi Có Kiểm Soát",
+        summary: "Nâng cao khả năng tự phục vụ của nhân sự và mở rộng sang thao tác thực thi an toàn khi được phê duyệt.",
+        bullets: [
+          "<strong>Ưu tiên #7 — Hỗ trợ Lớp 4:</strong> Thêm tool MCP mới theo yêu cầu thực tế của các phòng; đưa nhóm 06–08 TikTok Business vào MCP; hướng dẫn phòng ban khai thác từ điển dữ liệu.",
+          "<strong>Ưu tiên #8 — Công cụ ghi có kiểm soát cho Ads:</strong> Hỗ trợ chỉnh ngân sách, bật/tắt chiến dịch kèm giới hạn trần và bước phê duyệt (chỉ triển khai khi người dùng đồng ý mở quyền ghi)."
+        ]
+      },
+      next_principle: {
+        tag: "TỔNG KẾT CHUYỂN GIAO SANG LỘ TRÌNH TIẾP THEO",
+        title: "Nền Tảng Đã Sẵn Sàng — Tập Trung Mở Rộng Có Trọng Tâm",
+        summary: "Kết quả sơ kết đã chứng minh kiến trúc Postgres + n8n + MCP phân quyền + GoChek Inbox vận hành ổn định trên dữ liệu thật.",
+        bullets: [
+          "<strong>Lớp 1–3 đã vững:</strong> 4 nền tảng kết nối thông suốt, 411 bảng Postgres đối soát khớp nội bộ, 33 mẫu MCP trên cổng phân quyền và app GoChek Inbox đã chạy thật.",
+          "<strong>Lộ trình tiếp theo rõ ràng:</strong> Tự động hoá giám sát (#1) → Chốt số với giao diện (#2) → Lấp đầy dữ liệu Brand/CSKH/Kế toán (#3–#5) → Mở rộng MCP & quyền ghi có kiểm soát (#6–#8)."
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. CẤU TRÚC MIND MAP KIẾN TRÚC 4 LỚP (14 KHỐI ĐỘC LẬP) TRÊN SLIDE 02
+    // =========================================================================
+    const ARCH_TREE_NODES = {
+      l1_tts: {
+        title: "TikTok Shop (2 Shop)",
+        sub: "GOCHEK 71 · Mall 68 bảng",
+        logos: ["tiktok_shop"],
+        children: [
+          { label: "Đơn hàng, hoàn/huỷ & tồn kho (webhook + quét đêm)", infoId: "mm_tts_orders" },
+          { label: "Tài chính sao kê & giao dịch theo từng đơn/SKU", infoId: "mm_tts_fin" },
+          { label: "Analytics live từng phút, affiliate & CSKH", infoId: "mm_tts_an" }
+        ]
+      },
+      l1_spe: {
+        title: "Shopee (2 Shop)",
+        sub: "Store 59 · Chính Hãng 59 bảng",
+        logos: ["shopee"],
+        children: [
+          { label: "Đơn, hoàn trả, quyết toán, ví & báo cáo tháng từ 2022", infoId: "mm_spe_fin" },
+          { label: "Chat (push), đánh giá 1.000/SP & 14 bảng khuyến mãi", infoId: "mm_spe_chat" },
+          { label: "Quảng cáo 6 tháng, giá/tồn ngày & sức khoẻ shop", infoId: "mm_spe_ads" }
+        ]
+      },
+      l1_ttb: {
+        title: "TikTok Business",
+        sub: "101 bảng · 8 nhóm · 2 TK Ads",
+        logos: ["tiktok_biz"],
+        children: [
+          { label: "Cấu trúc Ads, Smart+, GMV Max & cửa hàng", infoId: "mm_ttb_ads" },
+          { label: "45 bảng báo cáo (~480 chỉ số) 4 cấp ngày/giờ từ 01/10", infoId: "mm_ttb_rpt" },
+          { label: "Tài chính từ 12/2023, bài đăng & bình luận 365 ngày", infoId: "mm_ttb_fin" }
+        ]
+      },
+      l1_fb: {
+        title: "Facebook Ads & Page",
+        sub: "37 bảng Ads · Chờ duyệt Page",
+        logos: ["facebook"],
+        children: [
+          { label: "Cấu trúc 4 cấp & Insights ngày/kỳ/toàn kỳ (≤1h)", infoId: "mm_fb_ads" },
+          { label: "Hành động, 16 kiểu phân tách & từng lần trừ tiền", infoId: "mm_fb_brk" },
+          { label: "Messenger, Fanpage, Lead, Catalog: chờ Meta duyệt", infoId: "mm_fb_wait" }
+        ]
+      },
+      l2_data: {
+        title: "Cụm data-n8n",
+        sub: "~130 workflow lấy dữ liệu",
+        logos: ["n8n", "python"],
+        children: [
+          { label: "Sinh bằng Python, thuần node n8n (không node Code)", infoId: "mm_python_gen" },
+          { label: "Webhook tức thời + quét bù + kiểm tra chỉ đọc", infoId: "mm_webhook_backfill" },
+          { label: "Tự động xác thực & làm mới token các nền tảng", infoId: "mm_token_auto" }
+        ]
+      },
+      l2_mcp: {
+        title: "Cụm mcp-n8n",
+        sub: "29 mẫu MCP chỉ đọc",
+        logos: ["mcp", "cloudflare"],
+        children: [
+          { label: "Mỗi tool một câu SELECT cố định qua tham số", infoId: "mm_mcp_read" },
+          { label: "Tool từ điển cột & quan hệ bảng cho AI", infoId: "mm_mcp_dict" },
+          { label: "Zero Direct Access: khoá bảng auth/secret", infoId: "mm_zero_direct" }
+        ]
+      },
+      l3_pg: {
+        title: "Postgres Warehouse",
+        sub: "411 bảng · 19.711 cột · 12 schema",
+        logos: ["postgres", "disk"],
+        children: [
+          { label: "Kho chính Postgres thay cho Google Sheets", infoId: "mm_pg_vs_sheets" },
+          { label: "Lưu đủ 100% trường API + cột raw_data nguyên bản", infoId: "mm_raw_data" },
+          { label: "Schema sinh từ DB thật & hướng dẫn cột TSV", infoId: "mm_dictionary" }
+        ]
+      },
+      l3_gate: {
+        title: "Cổng Gửi & Hậu Mãi CSKH",
+        sub: "Sau cụm mcp-n8n · tách token sàn",
+        logos: ["inbox", "n8n"],
+        children: [
+          { label: "Tách hoàn toàn token sàn khỏi app GoChek Inbox", infoId: "mm_gate_token" },
+          { label: "Gửi thật chữ/ảnh/video/thẻ SP & ghi log inbox_send", infoId: "mm_gate_media" }
+        ]
+      },
+      l34_portal: {
+        title: "Cổng mcp-portal",
+        sub: "Ngăn cách Lớp 3 & Lớp 4 · 33 mẫu",
+        logos: ["mcp", "orbstack"],
+        children: [
+          { label: "Đăng nhập Google, xin quyền & duyệt ngay trên web", infoId: "portal_security" },
+          { label: "Mỗi nhân sự 1 khoá Bearer riêng & thu hồi tức thì", infoId: "portal_catalog" },
+          { label: "Xuất file cài Claude & theo dõi nhật ký dùng MCP", infoId: "portal_usage" }
+        ]
+      },
+      l4_cskh: {
+        title: "Khối CSKH",
+        sub: "Kết nối MCP + App Inbox sau khối",
+        logos: ["inbox"],
+        children: [
+          { label: "Trực chat 4 shop, chấm điểm hội thoại & lý do hoàn", infoId: "mm_l4_cskh" }
+        ]
+      },
+      l4_mkt: {
+        title: "Khối Marketing",
+        sub: "Ads 3 kênh · Live · Affiliate",
+        logos: ["tiktok_biz"],
+        children: [
+          { label: "Báo cáo đa kênh, hiệu suất ca live & nhà sáng tạo", infoId: "mm_l4_mkt" }
+        ]
+      },
+      l4_kt: {
+        title: "Khối Kế Toán",
+        sub: "Doanh thu · 130–160 cột phí · Ví",
+        logos: ["postgres"],
+        children: [
+          { label: "Đối soát phí sàn từng đơn & ghép giá vốn tính lãi lỗ", infoId: "mm_l4_kt" }
+        ]
+      },
+      l4_brand: {
+        title: "Khối Brand",
+        sub: "Video Ads · Chờ kênh organic",
+        logos: ["claude"],
+        children: [
+          { label: "Đo hiệu quả video Ads & mở rộng kênh organic tiếp theo", infoId: "mm_l4_brand" }
+        ]
+      },
+      l4_inbox: {
+        title: "App GoChek Inbox",
+        sub: "Sau Khối CSKH · Hộp thư 4 shop",
+        logos: ["inbox", "claude"],
+        children: [
+          { label: "Hộp thư 4 shop kiểu Pancake, chia việc & bù tin 2 phút", infoId: "inbox_app" },
+          { label: "Agent gợi ý từ sổ tay/FAQ 59.584 tin nhắn thật", infoId: "inbox_agent" },
+          { label: "Tab Hoàn/Huỷ & Đánh giá đã có code, chờ bật thử", infoId: "inbox_gateway" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. LOGIC MIND MAP + ZOOM / PAN + VẼ ĐƯỜNG NỐI SVG
+    // =========================================================================
+    let zoomScale = 1;
+    let panX = 24;
+    let panY = 24;
+    let isPanning = false;
+    let startMouseX = 0;
+    let startMouseY = 0;
+    let didDragCanvas = false;
+
+    function updateCanvasTransform() {
+      const canvas = document.getElementById("mmCanvas");
+      const label = document.getElementById("zoomLabel");
+      const rx = Math.round(panX);
+      const ry = Math.round(panY);
+      if (canvas) {
+        canvas.style.transform = Math.abs(zoomScale - 1) < 0.005
+          ? `translate(${rx}px, ${ry}px)`
+          : `translate(${rx}px, ${ry}px) scale(${zoomScale})`;
+      }
+      if (label) {
+        label.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+    }
+
+    function stepZoom(delta) {
+      const viewport = document.getElementById("mmViewport");
+      if (!viewport) return;
+      const rect = viewport.getBoundingClientRect();
+      applyZoomAtPoint(zoomScale + delta, rect.width / 2, rect.height / 2);
+    }
+
+    function applyZoomAtPoint(targetScale, mx, my) {
+      const clamped = Math.min(Math.max(targetScale, 0.35), 2.2);
+      const ratio = clamped / zoomScale;
+      panX = mx - (mx - panX) * ratio;
+      panY = my - (my - panY) * ratio;
+      zoomScale = clamped;
+      updateCanvasTransform();
+    }
+
+    function resetZoomAndPan() {
+      const viewport = document.getElementById("mmViewport");
+      const canvas = document.getElementById("mmCanvas");
+      zoomScale = 1;
+      if (viewport && canvas) {
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        const cw = canvas.scrollWidth;
+        const ch = canvas.scrollHeight;
+        const fit = Math.min((vw - 44) / cw, (vh - 32) / ch, 1);
+        zoomScale = fit >= 0.96 ? 1 : Math.max(Math.floor(fit * 20) / 20, 0.75);
+        panX = Math.round(Math.max((vw - cw * zoomScale) / 2, 16));
+        panY = Math.round(Math.max((vh - ch * zoomScale) / 2, 12));
+      } else {
+        panX = 24;
+        panY = 24;
+      }
+      updateCanvasTransform();
+      requestAnimationFrame(drawAllConnections);
+    }
+
+    function initZoomAndPanEvents() {
+      const viewport = document.getElementById("mmViewport");
+      if (!viewport) return;
+
+      viewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        const factor = e.deltaY < 0 ? 1.09 : 0.91;
+        applyZoomAtPoint(zoomScale * factor, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      viewport.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || e.target.closest(".zoom-toolbar")) return;
+        isPanning = true;
+        didDragCanvas = false;
+        startMouseX = e.clientX - panX;
+        startMouseY = e.clientY - panY;
+        viewport.classList.add("dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isPanning) return;
+        const nx = e.clientX - startMouseX;
+        const ny = e.clientY - startMouseY;
+        if (Math.hypot(nx - panX, ny - panY) > 5) didDragCanvas = true;
+        panX = nx;
+        panY = ny;
+        updateCanvasTransform();
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (isPanning) {
+          isPanning = false;
+          viewport.classList.remove("dragging");
+        }
+      });
+    }
+
+    function buildMasterArchitectureTree() {
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        const mount = document.getElementById(`mount-${key}`);
+        if (!mount) return;
+        const node = ARCH_TREE_NODES[key];
+
+        const childrenHtml = node.children.map((ch, cIdx) => {
+          const childId = `child-${key}-${cIdx}`;
+          return `
+            <div class="mm-child-row">
+              <div class="mm-child-box" id="cbox-${childId}" onclick="event.stopPropagation(); if(!didDragCanvas) openInfoPopup('${ch.infoId}')">
+                <span class="mm-child-text">${ch.label}</span>
+                <span class="mm-child-action">Chi tiết ↗</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        mount.innerHTML = `
+          <div class="mm-node-row" id="row-${key}">
+            <div class="arch-node" id="box-${key}" onclick="if(!didDragCanvas) toggleNodeChildren('${key}')">
+              <div class="node-left-wrap">
+                ${renderStackLogos(node.logos)}
+                <div>
+                  <div class="arch-node-title">${node.title}</div>
+                  <div class="arch-node-sub">${node.sub}</div>
+                </div>
+              </div>
+              <div class="arch-node-badge" id="badge-${key}">+</div>
+            </div>
+            <div class="mm-children-col" id="children-${key}">
+              ${childrenHtml}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function toggleNodeChildren(key) {
+      const box = document.getElementById(`box-${key}`);
+      const col = document.getElementById(`children-${key}`);
+      const badge = document.getElementById(`badge-${key}`);
+      if (!col) return;
+      const isOpen = col.classList.toggle("open");
+      box.classList.toggle("expanded", isOpen);
+      badge.textContent = isOpen ? "−" : "+";
+      requestAnimationFrame(drawAllConnections);
+    }
+
+    function expandAllTreeNodes() {
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        const col = document.getElementById(`children-${key}`);
+        const box = document.getElementById(`box-${key}`);
+        const badge = document.getElementById(`badge-${key}`);
+        if (col) col.classList.add("open");
+        if (box) box.classList.add("expanded");
+        if (badge) badge.textContent = "−";
+      });
+      requestAnimationFrame(drawAllConnections);
+    }
+
+    function collapseAllTreeNodes() {
+      document.querySelectorAll(".mm-children-col").forEach(el => el.classList.remove("open"));
+      document.querySelectorAll(".arch-node").forEach(el => el.classList.remove("expanded"));
+      document.querySelectorAll(".arch-node-badge").forEach(el => el.textContent = "+");
+      requestAnimationFrame(drawAllConnections);
+    }
+
+    function getRelativeRect(el, container) {
+      const r1 = el.getBoundingClientRect();
+      const r2 = container.getBoundingClientRect();
+      const s = zoomScale || 1;
+      const left = (r1.left - r2.left) / s;
+      const top = (r1.top - r2.top) / s;
+      const width = r1.width / s;
+      const height = r1.height / s;
+      return {
+        left,
+        right: left + width,
+        top,
+        bottom: top + height,
+        width,
+        height,
+        midY: top + height / 2
+      };
+    }
+
+    function makeBezierPath(x1, y1, x2, y2, stroke = "#111111", width = 1.5, dashed = false, marker = false) {
+      const dx = Math.max(Math.abs(x2 - x1) * 0.48, 18);
+      const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="4,4"' : ''} ${marker ? 'marker-end="url(#mm-arrow)"' : ''} />`;
+    }
+
+    function drawAllConnections() {
+      const canvas = document.getElementById("mmCanvas");
+      const svg = document.getElementById("archSvgOverlay");
+      if (!canvas || !svg) return;
+
+      svg.setAttribute("width", canvas.scrollWidth);
+      svg.setAttribute("height", canvas.scrollHeight);
+
+      let paths = `
+        <defs>
+          <marker id="mm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+      `;
+
+      const getEl = (id) => document.getElementById(id);
+      const rTts = getEl("row-l1_tts"), rSpe = getEl("row-l1_spe"), rTtb = getEl("row-l1_ttb"), rFb = getEl("row-l1_fb");
+      const bData = getEl("box-l2_data"), rData = getEl("row-l2_data");
+      const bMcp = getEl("box-l2_mcp"), rMcp = getEl("row-l2_mcp");
+      const bPg = getEl("box-l3_pg"), rPg = getEl("row-l3_pg");
+      const bGate = getEl("box-l3_gate"), rGate = getEl("row-l3_gate");
+      const bPort = getEl("box-l34_portal"), rPort = getEl("row-l34_portal");
+      const bCs = getEl("box-l4_cskh"), rCs = getEl("row-l4_cskh");
+      const bMkt = getEl("box-l4_mkt"), bKt = getEl("box-l4_kt"), bBr = getEl("box-l4_brand");
+      const bInb = getEl("box-l4_inbox");
+
+      if (rTts && rSpe && rTtb && rFb && bData && bMcp && bPg && bGate && bPort && bCs && bMkt && bKt && bBr && bInb) {
+        const tts = getRelativeRect(rTts, canvas);
+        const spe = getRelativeRect(rSpe, canvas);
+        const ttb = getRelativeRect(rTtb, canvas);
+        const fb = getRelativeRect(rFb, canvas);
+
+        const dataB = getRelativeRect(bData, canvas), dataR = getRelativeRect(rData, canvas);
+        const mcpB = getRelativeRect(bMcp, canvas), mcpR = getRelativeRect(rMcp, canvas);
+
+        const pgB = getRelativeRect(bPg, canvas), pgR = getRelativeRect(rPg, canvas);
+        const gateB = getRelativeRect(bGate, canvas), gateR = getRelativeRect(rGate, canvas);
+        const portB = getRelativeRect(bPort, canvas), portR = getRelativeRect(rPort, canvas);
+
+        const csB = getRelativeRect(bCs, canvas), csR = getRelativeRect(rCs, canvas);
+        const mktB = getRelativeRect(bMkt, canvas);
+        const ktB = getRelativeRect(bKt, canvas);
+        const brB = getRelativeRect(bBr, canvas);
+        const inbB = getRelativeRect(bInb, canvas);
+
+        // Lớp 1 -> Lớp 2 (data-n8n)
+        [tts, spe, ttb, fb].forEach(src => {
+          paths += makeBezierPath(src.right, src.midY, dataB.left, dataB.midY, "#111111", 1.5, false, true);
+        });
+
+        // Lớp 2 -> Lớp 3 (data-n8n -> Postgres; Postgres -> mcp-n8n; mcp-n8n -> Cổng gửi/hậu mãi CSKH)
+        paths += makeBezierPath(dataR.right, dataB.midY, pgB.left, pgB.midY, "#111111", 1.6, false, true);
+        paths += makeBezierPath(pgB.left, pgB.midY, mcpB.right, mcpB.midY, "#777777", 1.2, true, false);
+        paths += makeBezierPath(mcpR.right, mcpB.midY, gateB.left, gateB.midY, "#111111", 1.6, false, true);
+
+        // Lớp 3 -> Cổng ngăn cách mcp-portal
+        paths += makeBezierPath(pgR.right, pgB.midY, portB.left, portB.midY, "#111111", 1.6, false, true);
+        paths += makeBezierPath(gateR.right, gateB.midY, portB.left, portB.midY, "#555555", 1.4, true, true);
+
+        // Cổng ngăn cách mcp-portal -> Lớp 4 (4 khối phòng ban)
+        [csB, mktB, ktB, brB].forEach(dept => {
+          paths += makeBezierPath(portR.right, portB.midY, dept.left, dept.midY, "#111111", 1.5, false, true);
+        });
+
+        // Khối CSKH -> App GoChek Inbox (nằm ngay sau Khối CSKH)
+        paths += makeBezierPath(csR.right, csB.midY, inbB.left, inbB.midY, "#111111", 2.0, false, true);
+      }
+
+      // Nhánh con khi bung từng Node
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        const col = document.getElementById(`children-${key}`);
+        const parentBox = document.getElementById(`box-${key}`);
+        if (!col || !col.classList.contains("open") || !parentBox) return;
+        const rParent = getRelativeRect(parentBox, canvas);
+        col.querySelectorAll(":scope > .mm-child-row > .mm-child-box").forEach(cb => {
+          const rChild = getRelativeRect(cb, canvas);
+          paths += makeBezierPath(rParent.right, rParent.midY, rChild.left, rChild.midY, "#111111", 1.35, false, false);
+        });
+      });
+
+      svg.innerHTML = paths;
+    }
+
+    window.addEventListener("resize", () => requestAnimationFrame(drawAllConnections));
+
+    // =========================================================================
+    // 5. LOGIC POPUP & ĐIỀU HƯỚNG SLIDE
+    // =========================================================================
+    function openInfoPopup(infoKey) {
+      const item = INFO_POPUPS[infoKey];
+      if (!item) return;
+      document.getElementById("popupTag").textContent = item.tag;
+      document.getElementById("popupTitle").textContent = item.title;
+
+      let html = `<div class="popup-summary">${item.summary}</div>`;
+
+      if (item.bullets && item.bullets.length) {
+        const bulletsHtml = item.bullets.map(b => `<div class="popup-bullet-item">• ${b}</div>`).join("");
+        html += `<div class="popup-bullets">${bulletsHtml}</div>`;
+      }
+
+      if (item.table && item.table.headers && item.table.rows) {
+        const ths = item.table.headers.map(h => `<th>${h}</th>`).join("");
+        const trs = item.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("");
+        html += `<table class="popup-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+
+      document.getElementById("popupBody").innerHTML = html;
+      document.getElementById("popupOverlay").classList.add("open");
+    }
+
+    function closePopup() {
+      document.getElementById("popupOverlay").classList.remove("open");
+    }
+
+    let currentSlide = 0;
+    const totalSlides = document.querySelectorAll(".slide").length || 10;
+
+    function renderDots() {
+      const dotsEl = document.getElementById("progressDots");
+      dotsEl.innerHTML = Array.from({ length: totalSlides }).map((_, idx) => `
+        <div class="dot ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})" title="Slide ${idx + 1}"></div>
+      `).join("");
+    }
+
+    function formatSlideNum(n) {
+      return n < 10 ? `0${n}` : `${n}`;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      document.querySelectorAll(".slide").forEach((s, idx) => {
+        s.classList.toggle("active", idx === currentSlide);
+      });
+      document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
+        btn.classList.toggle("current-tab", Number(btn.dataset.nav) === currentSlide);
+      });
+      document.getElementById("slideCounter").textContent = `${formatSlideNum(currentSlide + 1)} / ${formatSlideNum(totalSlides)}`;
+      renderDots();
+
+      if (currentSlide === 1) {
+        setTimeout(() => {
+          resetZoomAndPan();
+        }, 60);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePopup();
+        return;
+      }
+      if (document.getElementById("popupOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateStaticLogos();
+      buildMasterArchitectureTree();
+      initZoomAndPanEvents();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
