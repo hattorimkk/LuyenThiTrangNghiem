@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rà Soát Nguồn Dữ Liệu GoChek &amp; Giải Pháp Bổ Sung</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #efefef;
+      --text: #111111;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #d4d4d4;
+      --border-strong: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* SLIDES VIEWPORT */
+    .slides-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 24px 34px 68px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* SLIDE HEADER */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 10px;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .slide-step {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .slide-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* SLIDE BODY */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      min-height: 0;
+      padding: 8px 0 4px 0;
+    }
+
+    .slide-body.stretch {
+      justify-content: stretch;
+    }
+
+    /* STATUS COLOR BADGES */
+    .st-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+
+    .st-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .st-miss {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .st-plan {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+
+    .st-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .row-status {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .note-line {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .note-line:last-child {
+      margin-bottom: 0;
+    }
+
+    /* COVER SLIDE */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 34px 48px;
+      background: var(--bg-subtle);
+      gap: 18px;
+      position: relative;
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border-strong);
+      padding: 6px 16px;
+      border-radius: 99px;
+      width: fit-content;
+      background: #fff;
+    }
+
+    .cover-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    .cover-main-title {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+      max-width: 1040px;
+    }
+
+    .cover-sub {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 980px;
+      line-height: 1.5;
+    }
+
+    /* FLOW BAR */
+    .context-flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .context-pill {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .context-pill.highlight {
+      border: 1.5px solid var(--border-strong);
+      background: var(--text);
+      color: #fff;
+    }
+
+    .context-arrow {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* GRIDS & MINIMAL BOXES */
+    .boxes-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .boxes-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .boxes-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .min-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+
+    .min-box:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .min-box.dark-accent {
+      border: 2px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .min-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .min-box-code {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .min-box-open {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .min-box:hover .min-box-open,
+    .milestone-banner:hover .min-box-open {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .min-box-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .min-box-kpi {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .min-box-sub {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .min-box.compact {
+      padding: 12px 14px;
+      gap: 6px;
+    }
+
+    .min-box.compact .min-box-title {
+      font-size: 15px;
+    }
+
+    .min-box.compact .min-box-sub {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* MINI TAG PILLS INSIDE CARDS */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mini-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-pill.solid {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .mini-pill.dashed {
+      background: #ffffff;
+      border-style: dashed;
+      color: var(--text-secondary);
+    }
+
+    /* TAKEAWAY / MILESTONE BANNER */
+    .milestone-banner {
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .milestone-banner:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    /* SLIDE TABLES — FULL WIDTH & FULL HEIGHT */
+    .slide-table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .slide-table.full-height {
+      height: 100%;
+    }
+
+    .slide-table.compact-table {
+      font-size: 13.6px;
+    }
+
+    .slide-table th,
+    .slide-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+      line-height: 1.44;
+    }
+
+    .slide-table.compact-table th,
+    .slide-table.compact-table td {
+      padding: 8px 11px;
+      line-height: 1.38;
+    }
+
+    .slide-table th:last-child,
+    .slide-table td:last-child {
+      border-right: none;
+    }
+
+    .slide-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .slide-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f1f5f9;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .slide-table tbody tr {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .slide-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .slide-table tbody tr.row-ok td:first-child {
+      border-left: 5px solid #16a34a;
+    }
+
+    .slide-table tbody tr.row-warn td:first-child {
+      border-left: 5px solid #d97706;
+    }
+
+    .slide-table tbody tr.row-miss td:first-child {
+      border-left: 5px solid #dc2626;
+    }
+
+    .slide-table tbody tr.row-plan td:first-child {
+      border-left: 5px solid #2563eb;
+    }
+
+    .at-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+
+    .section-subhead {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* STACK LOGOS */
+    .stack-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .stack-logo.lg {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    .stack-logo svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .stack-logo.lg svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .stack-logo-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .title-with-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* FLOATING BOTTOM CONTROLS */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 99px;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border);
+    }
+
+    .nav-btn.current-tab {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .nav-indicator {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 18px;
+      border-radius: 99px;
+      background: var(--text);
+    }
+
+    /* POPUP MODAL */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .popup-overlay.open {
+      display: flex;
+      animation: fadePopup 0.18s ease;
+    }
+
+    .popup-card {
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      user-select: text;
+    }
+
+    .popup-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 13px;
+      margin-bottom: 16px;
+    }
+
+    .popup-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .popup-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .popup-close {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .popup-close:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .popup-summary {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--border-strong);
+      padding: 12px 15px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .popup-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .popup-bullet-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #fff;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .popup-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .popup-table th,
+    .popup-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    .popup-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    @keyframes fadePopup {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="slides-container">
+
+    <!-- =================================================================
+         SLIDE 01: TRANG BÌA — RÀ SOÁT NGUỒN DỮ LIỆU GOCHEK
+         ================================================================= -->
+    <section class="slide active" data-index="0">
+      <div class="cover-center">
+        <div class="cover-top-bar">
+          <span class="cover-tag">RÀ SOÁT NGUỒN DỮ LIỆU</span>
+          <span class="cover-meta">Cập nhật 09/12/2026 • 10 Nhóm Dữ Liệu</span>
+        </div>
+
+        <h1 class="cover-main-title">
+          Rà Soát Nguồn Dữ Liệu GoChek &amp; Giải Pháp Bổ Sung
+        </h1>
+
+        <p class="cover-sub">
+          Rà soát toàn bộ <strong>10 nhóm dữ liệu</strong> từ <code>@Sales</code> đến <code>@Offline</code>: phân rõ nguồn <span class="st-badge st-ok">Đã có</span>, phần <span class="st-badge st-miss">Chưa có</span>, phần <span class="st-badge st-warn">Chờ setup</span>, các tool ngoài trả theo lượt (có lưu chống tra trùng) và bộ <strong>7 tool tự dựng (self-host)</strong> cho team Brand &amp; Marketing sử dụng chủ động.
+        </p>
+
+        <div class="boxes-grid-4" style="margin-top: 6px;">
+          <div class="min-box compact" onclick="openInfoPopup('cover_10groups')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • PHẠM VI RÀ SOÁT</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">10 Nhóm</div>
+            <div class="min-box-title" data-stack-logos="tiktok_shop,shopee,nhanh">Từ @Sales đến @Offline</div>
+            <div class="min-box-sub">Đánh dấu màu trực quan: đã có, có một phần hay chưa có theo từng nhóm.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_existing')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • NGUỒN ĐANG CHẠY</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">7 Nguồn Chính</div>
+            <div class="min-box-title" data-stack-logos="tiktok_biz,facebook,tiktok_org">Sàn · POS · Ads · Organic</div>
+            <div class="min-box-sub">TikTok Shop, Shopee, Nhanh.vn, TikTok Business, Facebook Ads, TikTok Organic, GoChek Inbox.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_ready')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • ĐÃ CÓ KHUNG SẴN</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">Pancake &amp; Kalodata</div>
+            <div class="min-box-title" data-stack-logos="pancake,kalodata">Chờ Setup Đầy Đủ</div>
+            <div class="min-box-sub">Mở khoá ngay dữ liệu bán hàng, Messenger/FB, đánh giá TikTok Shop &amp; thị trường 24 nước.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('cover_selfhost')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • BRAND &amp; MKT TOOLS</span>
+              <span class="min-box-open">+</span>
+            </div>
+            <div class="min-box-kpi">7 Tool Self-host</div>
+            <div class="min-box-title" data-stack-logos="selfhost,ai,sheet">0đ Bản Quyền</div>
+            <div class="min-box-sub">Social Data Collection (nối Google Sheet), Whisper, SearXNG, trendspy, Crawl4AI, theo dõi giá.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 02: BẢNG TỔNG HỢP 10 NHÓM (NHÓM 1 -> 5)
+         ================================================================= -->
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 02 / 12 — BẢNG TỔNG HỢP 10 NHÓM DỮ LIỆU (PHẦN 1/2)</div>
+          <h2 class="slide-title">Nhóm 1 → 5: Kinh Doanh, CSKH, Performance, Social Media &amp; TMĐT</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table full-height">
+            <thead>
+              <tr>
+                <th style="width:42px;">STT</th>
+                <th style="width:155px;">NHÓM DỮ LIỆU</th>
+                <th style="width:135px;">NGUỒN / BỘ PHẬN</th>
+                <th style="width:230px;">DỮ LIỆU CẦN TÍCH HỢP</th>
+                <th style="width:125px;">ĐỊNH DANH @</th>
+                <th>NOTE (<span class="st-badge st-ok">ĐÃ CÓ</span> <span class="st-badge st-miss">CHƯA CÓ</span> <span class="st-badge st-plan">HƯỚNG BỔ SUNG</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_1')">
+                <td><strong>1</strong></td>
+                <td><strong>Kinh doanh</strong><br/><span class="row-status st-ok">● Đã có chính</span></td>
+                <td>Sales / ERP / CRM</td>
+                <td>Doanh thu, số lượng bán, tỷ lệ chuyển đổi theo SKU, ngành hàng, kênh và quốc gia; giá bán, khuyến mãi, tồn kho, khách mới/cũ, tỷ lệ mua lại.</td>
+                <td><span class="at-tag">@Sales</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> <strong>TikTok Shop</strong> (2 shop), <strong>Shopee</strong> (2 shop), <strong>Nhanh.vn</strong> (đơn đa kênh, bán lẻ, tồn kho, phiếu xuất nhập, công nợ); đã chuẩn bị khung <strong>Pancake</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Dữ liệu ngoài Việt Nam (nếu mở rộng quốc tế); tỷ lệ mua lại xuyên kênh; <strong>Pancake</strong> chưa chạy thật.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Setup đầy đủ <strong>Pancake</strong>; bổ sung nhãn quốc gia khi mở rộng thị trường ngoài Việt Nam.</span>
+                </td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('grp_2')">
+                <td><strong>2</strong></td>
+                <td><strong>Khách hàng &amp; CSKH</strong><br/><span class="row-status st-warn">● Có 1 phần</span></td>
+                <td>CSKH / CRM</td>
+                <td>Hội thoại đã ẩn thông tin cá nhân, nhu cầu, hành vi, FAQ, lý do mua/không mua, phản hồi, khiếu nại, đổi trả, bảo hành.</td>
+                <td><span class="at-tag">@CustomerInsight</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> Chat &amp; hoàn/huỷ từ <strong>TikTok Shop</strong>, <strong>Shopee</strong> (gồm chat Affiliate), đánh giá Shopee, app <strong>GoChek Inbox</strong>, bình luận từ <strong>TikTok Business</strong> &amp; <strong>TikTok Organic</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Messenger &amp; bình luận Facebook; đánh giá sản phẩm TikTok Shop.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Setup đầy đủ <strong>Pancake</strong> (Messenger &amp; bình luận FB) và <strong>Kalodata</strong> (đánh giá SP TikTok Shop). FAQ, nhu cầu, lý do mua/không mua là dữ liệu thứ cấp tự phân tích từ dữ liệu sẵn có.</span>
+                </td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('grp_3')">
+                <td><strong>3</strong></td>
+                <td><strong>Performance Marketing</strong><br/><span class="row-status st-ok">● Đã có chính</span></td>
+                <td>Meta Ads, TikTok Ads, Google Ads <em>(+ Shopee Ads)</em></td>
+                <td>Chi phí, CPM, CPC, CTR, CPA, ROAS, tệp chuyển đổi, hiệu suất creative, thông điệp, selling point, A/B Testing.</td>
+                <td><span class="at-tag">@Performance</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> <strong>TikTok Business</strong> (quảng cáo thường, Smart+, GMV Max, chỉ số creative &amp; giữ chân từng giây), <strong>Facebook Ads</strong>, <strong>Shopee Ads</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> <strong>Google Ads</strong>; lớp phân tích lời thoại / nội dung video quảng cáo tự động.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Kết nối <strong>Google Ads</strong> (nếu có chạy); thêm tool bóc tách &amp; phân tích lời thoại/nội dung video bằng AI (<strong>Whisper</strong> hoặc <strong>model AI của Gemini</strong>) kết hợp hiệu suất creative sẵn có.</span>
+                </td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('grp_4')">
+                <td><strong>4</strong></td>
+                <td><strong>Social Media</strong><br/><span class="row-status st-warn">● Có 1 phần</span></td>
+                <td>TikTok, Facebook, Instagram, YouTube</td>
+                <td>Nội dung, lượt xem, tiếp cận, tương tác, thời gian xem, giữ chân, bình luận, nhân khẩu học, tăng trưởng follower.</td>
+                <td><span class="at-tag">@SocialMedia</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> <strong>TikTok Organic</strong> (đang chạy 3 kênh nội bộ: bài đăng, lượt xem, tương tác, bình luận, nhân khẩu học, tăng trưởng follower).</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> <strong>Facebook Fanpage</strong> (chờ Meta duyệt), <strong>Instagram</strong>, <strong>YouTube</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Kết nối <strong>YouTube</strong> (miễn phí, đủ thời gian xem, giữ chân, bình luận, nhân khẩu học); hoàn tất xác minh doanh nghiệp &amp; duyệt app Meta cho Facebook Fanpage &amp; Instagram.</span>
+                </td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('grp_5')">
+                <td><strong>5</strong></td>
+                <td><strong>Thương mại điện tử</strong><br/><span class="row-status st-ok">● Đã có chính</span></td>
+                <td>TikTok Shop, Shopee</td>
+                <td>Ngành hàng, SKU, doanh số, từ khoá, traffic, chuyển đổi, đánh giá, hiệu suất livestream và affiliate.</td>
+                <td><span class="at-tag">@Ecommerce</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> Gần như đủ từ <strong>TikTok Shop</strong> (2 shop) &amp; <strong>Shopee</strong> (2 shop): đơn, SKU, doanh số, tồn kho, khuyến mãi, tài chính; TikTok có phân tích gian hàng, live từng phút &amp; Affiliate; Shopee có đánh giá, ads &amp; sức khoẻ shop.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Đánh giá, từ khoá nội sàn, chân dung/traffic phòng live &amp; nguồn đơn TikTok Shop; Live, Video, Affiliate, traffic tự nhiên Shopee &amp; shop Shopee thứ 3.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Setup <strong>Kalodata</strong>; đăng ký thêm loại app Shopee riêng cho Affiliate/Live/Video &amp; cấp quyền shop thứ 3; xuất file Shopee Seller Centre cho traffic/từ khoá.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 03: BẢNG TỔNG HỢP 10 NHÓM (NHÓM 6 -> 10)
+         ================================================================= -->
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 03 / 12 — BẢNG TỔNG HỢP 10 NHÓM DỮ LIỆU (PHẦN 2/2)</div>
+          <h2 class="slide-title">Nhóm 6 → 10: Website &amp; Search, Thị Trường, Listening, KOC &amp; Offline</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table full-height">
+            <thead>
+              <tr>
+                <th style="width:42px;">STT</th>
+                <th style="width:155px;">NHÓM DỮ LIỆU</th>
+                <th style="width:135px;">NGUỒN / BỘ PHẬN</th>
+                <th style="width:230px;">DỮ LIỆU CẦN TÍCH HỢP</th>
+                <th style="width:125px;">ĐỊNH DANH @</th>
+                <th>NOTE (<span class="st-badge st-ok">ĐÃ CÓ</span> <span class="st-badge st-miss">CHƯA CÓ</span> <span class="st-badge st-plan">HƯỚNG BỔ SUNG</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-miss" onclick="openInfoPopup('grp_6')">
+                <td><strong>6</strong></td>
+                <td><strong>Website &amp; Search</strong><br/><span class="row-status st-miss">● Chưa có</span></td>
+                <td>GA4, Search Console, Trends, Keyword Planner, Ahrefs, Semrush, Google Search</td>
+                <td>Nhu cầu tìm kiếm, từ khoá thương hiệu/ngành hàng, hành vi truy cập, chuyển đổi.</td>
+                <td><span class="at-tag">@Search</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> Mới có ít từ khoá tìm kiếm <strong>trên TikTok</strong> (từ <strong>TikTok Organic</strong>).</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Toàn bộ dữ liệu Website &amp; Google Search.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Kết nối miễn phí <strong>GA4</strong>, <strong>Google Search Console</strong>, <strong>Keyword Planner</strong> (qua Google Ads); tự dựng (self-host) tool lấy <strong>Google Search</strong> (<code>SearXNG</code>) &amp; <strong>Google Trends</strong> (<code>trendspy</code>); với <strong>Ahrefs / Semrush</strong> dùng xuất CSV định kỳ hoặc dịch vụ trả theo lượt (<strong>DataForSEO</strong>).</span>
+                </td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('grp_7')">
+                <td><strong>7</strong></td>
+                <td><strong>Thị trường &amp; đối thủ</strong><br/><span class="row-status st-warn">● Chờ setup / 1 phần</span></td>
+                <td>Báo cáo ngành, nghiên cứu thị trường, Ads Library, Creative Center, Ahrefs, Semrush, Google Search, dữ liệu công khai</td>
+                <td>Quy mô, thị phần, xu hướng tiêu dùng, sản phẩm, giá, định vị, thông điệp, nội dung, quảng cáo, chiến dịch đối thủ theo quốc gia.</td>
+                <td><span class="at-tag">@MarketCompetitor</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> <strong>Kalodata</strong> (đã có cho 24 quốc gia, chưa chạy thật) + xu hướng hashtag, nhạc, benchmark ngành VN từ <strong>TikTok Organic</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Chạy thật Kalodata; soi Ads Library / Creative Center; theo dõi giá &amp; web đối thủ; số liệu SEO đối thủ; kho báo cáo ngành.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Setup đầy đủ <strong>Kalodata</strong>; tự dựng (self-host) bộ tool cho team Brand đọc web &amp; canh đổi giá đối thủ, tìm Google Search và lưu kho báo cáo ngành; dùng dịch vụ trả theo lượt cho SEO &amp; Ads Library, <strong>có lưu lại mỗi lần tra tránh tra trùng</strong>.</span>
+                </td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('grp_8')">
+                <td><strong>8</strong></td>
+                <td><strong>Social Listening</strong><br/><span class="row-status st-miss">● Chưa có</span></td>
+                <td>Công cụ social listening / nguồn công khai / Social Data Collection</td>
+                <td>Lượt nhắc thương hiệu và đối thủ, tỷ trọng thảo luận, cảm xúc, chủ đề, xu hướng, nhu cầu mới, tín hiệu khủng hoảng.</td>
+                <td><span class="at-tag">@SocialListening</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> Mới dựng khung nghe nhắc tên kênh mình trên <strong>TikTok Organic</strong> nhưng chưa đủ quyền từ TikTok nên đang trống.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Nghe đa nền tảng công khai (TikTok, Facebook, YouTube, Instagram, báo chí/diễn đàn), lượt nhắc đối thủ, cảm xúc &amp; cảnh báo khủng hoảng.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Tự dựng (self-host) con <strong>Social Data Collection</strong> cho Brand quét từ khoá/hashtag/bình luận công khai + phân tích lời thoại/cảm xúc bằng <strong>Whisper</strong> hoặc <strong>Gemini AI</strong>; khi cần nghe <strong>nhóm Facebook kín</strong> quy mô toàn thị trường mới thuê bên chuyên dụng.</span>
+                </td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('grp_9')">
+                <td><strong>9</strong></td>
+                <td><strong>KOL/KOC &amp; Partnership</strong><br/><span class="row-status st-warn">● Có 1 phần</span></td>
+                <td>Affiliate / Partnership / nền tảng creator / Booking Brand</td>
+                <td>Hồ sơ creator, tệp follower, chi phí, lịch sử hợp tác, hiệu suất nội dung, doanh thu, độ phù hợp thương hiệu.</td>
+                <td><span class="at-tag">@Creator</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> <strong>TikTok Shop</strong> (Affiliate, hàng mẫu, xếp hạng creator), chat Affiliate <strong>Shopee</strong>, <strong>Kalodata</strong> (chưa chạy thật), hỗ trợ nối kênh KOC đối tác trên <strong>TikTok Organic</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Theo dõi <strong>KOC Booking không gắn giỏ hàng</strong> &amp; chi phí booking ngoài sàn (hiện team tổng hợp tay).</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> Tự dựng (self-host) tool <strong>Social Data Collection</strong> nối <strong>Google Sheet</strong> của Brand (dán link bài KOC) → tự lấy view, tương tác, caption, hashtag, cmt, bóc lời thoại (<strong>Whisper / Gemini AI</strong>) và ghép với số liệu quảng cáo <strong>TikTok Business</strong> &amp; Affiliate sẵn có.</span>
+                </td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('grp_10')">
+                <td><strong>10</strong></td>
+                <td><strong>Offline &amp; cửa hàng</strong><br/><span class="row-status st-miss">● Mới 1 phần nhỏ</span></td>
+                <td>Retail / Activation / POS</td>
+                <td>Lưu lượng khách, doanh số, hành vi trải nghiệm, phản hồi trực tiếp, hiệu quả booth và activation.</td>
+                <td><span class="at-tag">@Offline</span></td>
+                <td>
+                  <span class="note-line"><span class="st-badge st-ok">Đã có</span> Đơn bán lẻ tại <strong>Nhanh.vn</strong>.</span>
+                  <span class="note-line"><span class="st-badge st-miss">Chưa có</span> Lưu lượng khách ghé cửa hàng/booth, hành vi trải nghiệm, phản hồi trực tiếp, hiệu quả booth/activation.</span>
+                  <span class="note-line"><span class="st-badge st-plan">Hướng bổ sung</span> <strong>Cần sự phối hợp từ phía cửa hàng hoặc từ phía nền tảng POS</strong> để gắn mã cửa hàng/sự kiện chuẩn trên Nhanh.vn, kết hợp <strong>QR check-in / khảo sát nhanh</strong> kèm voucher tại booth + form báo cáo cuối ca cho PG/PB + camera đếm người (nếu cần).</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 04: TÓM LẠI (PHẦN 1/2) — KẾT NỐI LƯU TRỮ THÊM & TOOL NGOÀI
+         ================================================================= -->
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 04 / 12 — TÓM LẠI CẦN KẾT NỐI &amp; DỰNG THÊM (PHẦN 1/2)</div>
+          <h2 class="slide-title">1. Kết Nối Lưu Trữ Thêm &amp; 2. Tool Ngoài Trả Phí</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng mục để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="section-subhead">1. Kết nối &amp; lưu trữ thêm (từ các nền tảng sẵn có / chính thức)</div>
+        <div class="boxes-grid-4">
+          <div class="min-box compact dark-accent" onclick="openInfoPopup('sum_pancake')">
+            <div class="min-box-top">
+              <span class="min-box-code">01 • PANCAKE</span>
+              <span class="st-badge st-warn">Chờ setup</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="pancake">Setup Đầy Đủ Pancake</div>
+            <div class="min-box-sub">Lấy dữ liệu bán hàng + Messenger &amp; bình luận Facebook.</div>
+          </div>
+
+          <div class="min-box compact dark-accent" onclick="openInfoPopup('sum_kalodata')">
+            <div class="min-box-top">
+              <span class="min-box-code">02 • KALODATA</span>
+              <span class="st-badge st-warn">Chưa chạy thật</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="kalodata">Setup Đầy Đủ Kalodata</div>
+            <div class="min-box-sub">Thị trường TikTok Shop 24 nước, đối thủ, KOC &amp; đánh giá sản phẩm TikTok Shop.</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('sum_google')">
+            <div class="min-box-top">
+              <span class="min-box-code">03 • BỘ GOOGLE</span>
+              <span class="st-badge st-ok">Miễn phí</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="google,youtube">GA4 · GSC · YouTube · Ads</div>
+            <div class="min-box-sub">Kết nối GA4, Google Search Console, YouTube (và Google Ads / Keyword Planner nếu có chạy).</div>
+          </div>
+
+          <div class="min-box compact" onclick="openInfoPopup('sum_expand')">
+            <div class="min-box-top">
+              <span class="min-box-code">04 • QUYỀN &amp; POS</span>
+              <span class="st-badge st-plan">Mở rộng</span>
+            </div>
+            <div class="min-box-title" data-stack-logos="facebook,shopee,nhanh">Meta · Shopee · Offline</div>
+            <div class="min-box-sub">Duyệt Meta (FB Page/IG); app Shopee riêng &amp; shop #3; phối hợp cửa hàng / POS cho Offline.</div>
+          </div>
+        </div>
+
+        <div class="section-subhead">2. Kết nối tool ngoài trả phí (Làm gì &amp; Chi phí ước tính)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table full-height">
+            <thead>
+              <tr>
+                <th style="width:225px;">Tool ngoài</th>
+                <th>Làm gì</th>
+                <th style="width:390px;">Chi phí ước tính &amp; cách tối ưu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-warn" onclick="openInfoPopup('paid_kalodata')">
+                <td><strong>Kalodata</strong></td>
+                <td>Soi doanh số, sản phẩm, shop đối thủ, KOC, video, livestream &amp; đánh giá TikTok Shop tại 24 quốc gia.</td>
+                <td>Trả theo lượt tra (~2.600đ/điểm, ~260đ/100 dòng xếp hạng); <span class="st-badge st-plan">Lưu chống tra trùng</span></td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('paid_dataforseo')">
+                <td><strong>DataForSEO</strong></td>
+                <td>Lấy dữ liệu Keyword Planner, từ khoá/traffic/backlink đối thủ (thay cho API đắt đỏ của Ahrefs/Semrush), Google Trends &amp; Google Search đa quốc gia.</td>
+                <td>Trả theo lượt dùng thật (~20–50 USD/tháng, nạp tối thiểu ~50 USD dùng dần); <span class="st-badge st-plan">Lưu chống tra trùng</span></td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('paid_gemini')">
+                <td><strong>Model AI của Gemini</strong></td>
+                <td>Phân tích trực tiếp cả lời thoại + hình ảnh + hook/selling point của video Ads, KOC và đối thủ (hướng phân tích sâu hơn Whisper).</td>
+                <td>Trả theo dung lượng video xử lý (chi phí thấp theo từng phút video).</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('paid_apify')">
+                <td><strong>Apify</strong> <em>(tuỳ chọn / dự phòng)</em></td>
+                <td>Soi Meta Ads Library / TikTok Creative Center, hoặc chạy dự phòng khi cần quét số lượng rất lớn trên TikTok/FB/IG vượt ngưỡng tool tự dựng.</td>
+                <td>Trả theo lượt (~vài USD đến ~30–50 USD/tháng tuỳ khối lượng); <span class="st-badge st-plan">Lưu chống tra trùng</span></td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('paid_younet')">
+                <td><strong>YouNet / Kompa / Reputa</strong><br/><em>(chỉ thuê khi cần lớn)</em></td>
+                <td>Social Listening toàn thị trường Việt Nam, đặc biệt khi cần theo dõi <strong>nhóm Facebook kín</strong>.</td>
+                <td>Gói thuê bao theo tháng/năm (từ vài triệu đến vài chục triệu/tháng tuỳ gói).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 05: TÓM LẠI (PHẦN 2/2) — 7 TOOL TỰ DỰNG (SELF-HOST)
+         ================================================================= -->
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 05 / 12 — TÓM LẠI CẦN KẾT NỐI &amp; DỰNG THÊM (PHẦN 2/2)</div>
+          <h2 class="slide-title">3. Tự Dựng (Self-host) Trên Máy Chủ Công Ty — Chi Phí &amp; Làm Gì</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng tool để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table full-height">
+            <thead>
+              <tr>
+                <th style="width:310px;">Tool tự dựng (Self-host)</th>
+                <th>Làm gì</th>
+                <th style="width:310px;">Chi phí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('sh_social')">
+                <td><strong><code>Social Data Collection</code></strong><br/><span style="font-size:12px; color:#555;">Nối Google Sheet của Brand + API YouTube miễn phí + <code>yt-dlp</code>, <code>Instaloader</code>, <code>Playwright/Camoufox</code></span></td>
+                <td>Thu thập bài đăng, caption, hashtag, bình luận, lượt xem/tương tác công khai của KOC booking &amp; đối thủ trên TikTok, Facebook, Instagram, YouTube.</td>
+                <td><span class="st-badge st-ok">0đ bản quyền</span> <em>(chạy máy chủ sẵn có; nếu quét nhiều có thể thêm proxy ~10–30 USD/tháng)</em>.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_whisper')">
+                <td><strong><code>Whisper</code></strong></td>
+                <td>Tự động bóc lời thoại video Ads, KOC, đối thủ thành văn bản (hướng 0đ song song với Gemini AI).</td>
+                <td><span class="st-badge st-ok">0đ</span> <em>(chạy trực tiếp trên máy chủ công ty)</em>.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_searxng')">
+                <td><strong><code>SearXNG</code></strong></td>
+                <td>Tìm kiếm Google Search cho Brand &amp; AI tra cứu thị trường, đối thủ.</td>
+                <td><span class="st-badge st-ok">0đ</span></td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_trendspy')">
+                <td><strong><code>trendspy</code></strong></td>
+                <td>Lấy dữ liệu xu hướng Google Trends theo quốc gia <em>(có lưu lại tránh tra trùng)</em>.</td>
+                <td><span class="st-badge st-ok">0đ</span></td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_crawl4ai')">
+                <td><strong><code>Crawl4AI</code></strong></td>
+                <td>Tự động đọc nội dung trang web, trang sản phẩm, bài PR đối thủ.</td>
+                <td><span class="st-badge st-ok">0đ</span></td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_changedetect')">
+                <td><strong><code>Changedetection.io</code></strong></td>
+                <td>Theo dõi website đối thủ, tự báo tin ngay khi đổi giá / khuyến mãi / ra sản phẩm mới.</td>
+                <td><span class="st-badge st-ok">0đ</span></td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('sh_pdf')">
+                <td><strong>Kho đọc PDF báo cáo ngành</strong></td>
+                <td>Lưu các file PDF báo cáo thị trường để AI tra cứu &amp; trích dẫn số liệu chính xác.</td>
+                <td><span class="st-badge st-ok">0đ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="milestone-banner" onclick="openInfoPopup('cover_selfhost')">
+          <div class="title-with-logo">
+            <span data-stack-logos="selfhost,kalodata,google,ai"></span>
+            <div>
+              <div class="min-box-code">NGUYÊN TẮC TRIỂN KHAI TỔNG THỂ</div>
+              <div style="font-size:15px; font-weight:800;">
+                Khai thác tối đa nguồn sẵn có &amp; miễn phí • Tự dựng 7 tool 0đ bản quyền cho team Brand dùng chủ động • Dùng dịch vụ trả theo lượt kèm lưu chống tra trùng cho dữ liệu thị trường &amp; SEO chuyên sâu.
+              </div>
+            </div>
+          </div>
+          <span class="min-box-open">Tổng kết +</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 06: CHI TIẾT NHÓM 1 & 2 (@Sales & @CustomerInsight)
+         ================================================================= -->
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 06 / 12 — CHI TIẾT NHÓM 1 &amp; 2</div>
+          <h2 class="slide-title">Kinh Doanh (<code>@Sales</code>) &amp; Khách Hàng – CSKH (<code>@CustomerInsight</code>)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="section-subhead">Nhóm 1 • Kinh doanh (<code>@Sales</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Nguồn / Hạng mục</th>
+                <th style="width:155px;">Trạng thái</th>
+                <th>Dữ liệu hiện có / Còn thiếu</th>
+                <th style="width:360px;">Giải pháp bổ sung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_1')">
+                <td><strong>TikTok Shop (2 shop) · Shopee (2 shop) · Nhanh.vn</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Đơn hàng đa kênh, bán lẻ, doanh thu, SKU, tồn kho, phiếu xuất nhập, công nợ.</td>
+                <td>Đang chạy ổn định.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('sum_pancake')">
+                <td><strong>Pancake POS</strong></td>
+                <td><span class="row-status st-warn">● Chờ setup</span></td>
+                <td>Đã có sẵn khung kết nối, chưa chạy thật.</td>
+                <td><span class="st-badge st-plan">Giải pháp</span> <strong>Setup đầy đủ Pancake</strong> để đồng bộ thêm nguồn đơn hàng và bán hàng từ Pancake.</td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('grp_1')">
+                <td><strong>Thị trường ngoài Việt Nam &amp; Mua lại xuyên kênh</strong></td>
+                <td><span class="row-status st-miss">● Chưa có</span></td>
+                <td>Dữ liệu bán hàng theo quốc gia ngoài Việt Nam và tỷ lệ mua lại xuyên kênh.</td>
+                <td>Bổ sung nhãn quốc gia cho từng kênh khi mở rộng quốc tế; ghép dữ liệu khách xuyên kênh từ các nguồn đã có.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-subhead">Nhóm 2 • Khách hàng &amp; CSKH (<code>@CustomerInsight</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Nguồn / Hạng mục</th>
+                <th style="width:155px;">Trạng thái</th>
+                <th>Dữ liệu hiện có / Còn thiếu</th>
+                <th style="width:360px;">Giải pháp bổ sung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_2')">
+                <td><strong>TikTok Shop · Shopee · GoChek Inbox · TTB · Organic</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Chat &amp; hoàn/huỷ 2 sàn (gồm chat Affiliate Shopee), đánh giá Shopee, hộp thư GoChek Inbox, bình luận Ads &amp; Organic.</td>
+                <td>Làm kho gốc để AI tự khai thác FAQ, nhu cầu, lý do mua/không mua (dữ liệu thứ cấp).</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('sum_pancake')">
+                <td><strong>Pancake Chat (Facebook)</strong></td>
+                <td><span class="row-status st-warn">● Chờ setup</span></td>
+                <td>Tin nhắn Messenger &amp; bình luận trên các Fanpage Facebook.</td>
+                <td><span class="st-badge st-plan">Giải pháp</span> <strong>Setup đầy đủ Pancake</strong> để kéo ngay hội thoại Facebook không cần đợi Meta duyệt app lâu.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('sum_kalodata')">
+                <td><strong>Kalodata (Đánh giá TikTok Shop)</strong></td>
+                <td><span class="row-status st-warn">● Chưa chạy thật</span></td>
+                <td>Đánh giá 1–5 sao &amp; nội dung review sản phẩm trên TikTok Shop.</td>
+                <td><span class="st-badge st-plan">Giải pháp</span> <strong>Setup đầy đủ Kalodata</strong> để bù phần đánh giá sản phẩm mà TikTok Shop không mở API.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 07: CHI TIẾT NHÓM 3 & 4 (@Performance & @SocialMedia)
+         ================================================================= -->
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 07 / 12 — CHI TIẾT NHÓM 3 &amp; 4</div>
+          <h2 class="slide-title">Performance Marketing (<code>@Performance</code>) &amp; Social Media (<code>@SocialMedia</code>)</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="section-subhead">Nhóm 3 • Performance Marketing (<code>@Performance</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Kênh / Công cụ</th>
+                <th style="width:155px;">Trạng thái</th>
+                <th>Dữ liệu hiện có / Trả về</th>
+                <th style="width:360px;">Hướng kết nối / Giải pháp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_3')">
+                <td><strong>TikTok Business · Facebook Ads · Shopee Ads</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Quảng cáo thường, Smart+, GMV Max, chi phí, CPM/CPC/CTR/CPA/ROAS, hiệu suất creative &amp; giữ chân từng giây.</td>
+                <td>Đang chạy ổn định; kết nối thêm Google Ads nếu công ty có chạy.</td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('grp_3')">
+                <td><strong>Google Ads</strong></td>
+                <td><span class="row-status st-miss">● Chưa có</span></td>
+                <td>Quảng cáo Search, Shopping, Performance Max, YouTube Ads (chi phí, chuyển đổi, ROAS).</td>
+                <td>Kết nối <strong>Google Ads</strong> (nếu công ty có chạy) để đủ bộ các kênh quảng cáo chính.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('ai_video_compare')">
+                <td><strong>Phân tích Video AI (Whisper vs Gemini AI)</strong></td>
+                <td><span class="row-status st-plan">● Giải pháp bổ sung</span></td>
+                <td><strong>Whisper (0đ):</strong> bóc lời thoại số lượng lớn.<br/><strong>Gemini AI (trả theo phút):</strong> hiểu cả hình ảnh + lời thoại, cảnh quay, chữ trên màn hình &amp; hook 3s.</td>
+                <td>Chọn 1 trong 2 hoặc kết hợp để đối chiếu nội dung/selling point với hiệu suất creative sẵn có.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-subhead">Nhóm 4 • Social Media (<code>@SocialMedia</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Kênh / Nền tảng</th>
+                <th style="width:155px;">Trạng thái</th>
+                <th>Dữ liệu hiện có / Cần lấy</th>
+                <th style="width:360px;">Hướng kết nối / Giải pháp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_4')">
+                <td><strong>TikTok Organic (3 kênh nội bộ)</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Bài đăng, lượt xem, tương tác, bình luận, nhân khẩu học người xem, tăng trưởng follower.</td>
+                <td>Đang chạy ổn định.</td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('grp_4')">
+                <td><strong>YouTube</strong></td>
+                <td><span class="row-status st-miss">● Chưa có</span></td>
+                <td>Lượt xem, thời gian xem, tỷ lệ giữ chân, bình luận, nhân khẩu học, tăng trưởng subscriber.</td>
+                <td>Kết nối <strong>YouTube</strong> qua API chính thức (<span class="st-badge st-ok">Miễn phí</span>).</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('grp_4')">
+                <td><strong>Facebook Fanpage &amp; Instagram</strong></td>
+                <td><span class="row-status st-warn">● Chờ duyệt Meta</span></td>
+                <td>Bài đăng, lượt tiếp cận, tương tác, bình luận &amp; tăng trưởng người theo dõi.</td>
+                <td>Hoàn tất xác minh doanh nghiệp (Business Manager), liên kết Instagram với Page &amp; nộp duyệt app Meta.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 08: CHI TIẾT NHÓM 5 (@Ecommerce — TikTok Shop & Shopee)
+         ================================================================= -->
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 08 / 12 — CHI TIẾT NHÓM 5 (@ECOMMERCE)</div>
+          <h2 class="slide-title">Thương Mại Điện Tử — Bổ Sung Quyền &amp; Giải Pháp Với 2 Sàn Hiện Tại</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="section-subhead">Shopee — 2 Shop hiện tại</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Hạng mục Shopee</th>
+                <th style="width:165px;">Trạng thái</th>
+                <th>Chi tiết hiện trạng / Giới hạn nền tảng</th>
+                <th style="width:360px;">Hướng xử lý / Bổ sung quyền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('ecom_shopee')">
+                <td><strong>Vận hành, Tài chính, Ads &amp; Đánh giá</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Đơn hàng, SKU, tồn kho, khuyến mãi, tài chính từng đơn, đánh giá sản phẩm, quảng cáo Shopee &amp; sức khoẻ gian hàng.</td>
+                <td>Đang chạy ổn định, lịch sử dài.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('ecom_shopee')">
+                <td><strong>Affiliate, Shopee Video &amp; Livestream</strong></td>
+                <td><span class="row-status st-warn">● Khoá theo loại app</span></td>
+                <td>Loại app hiện tại chỉ cấp quyền bán hàng nội bộ nên Shopee khoá 3 nhóm Affiliate, Shopee Video và Shopee Livestream.</td>
+                <td><strong>Đăng ký thêm một loại app Shopee riêng</strong> dành cho Affiliate / Video / Livestream nếu cần lấy tự động.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('ecom_shopee')">
+                <td><strong>Shop thứ 3 &amp; Traffic / Từ khoá nội sàn</strong></td>
+                <td><span class="row-status st-warn">● Thiếu quyền / Không API</span></td>
+                <td>Shop Shopee thứ 3 chưa cấp quyền kết nối; báo cáo Business Insights (traffic tự nhiên, từ khoá) Shopee không mở API.</td>
+                <td><strong>Cấp quyền kết nối thêm cho shop thứ 3</strong>; xuất file định kỳ từ Shopee Seller Centre cho Business Insights.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-subhead">TikTok Shop — 2 Shop hiện tại</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Hạng mục TikTok Shop</th>
+                <th style="width:165px;">Trạng thái</th>
+                <th>Chi tiết hiện trạng / Giới hạn nền tảng</th>
+                <th style="width:360px;">Hướng xử lý / Bổ sung quyền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('ecom_tiktok')">
+                <td><strong>Vận hành, Tài chính, Live phút &amp; Affiliate</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Đơn hàng, SKU, tồn kho, khuyến mãi, tài chính từng đơn, phân tích gian hàng, livestream từng phút &amp; Affiliate.</td>
+                <td>Đang chạy ổn định, độ phủ rất sâu.</td>
+              </tr>
+              <tr class="row-miss" onclick="openInfoPopup('ecom_tiktok')">
+                <td><strong>Đánh giá sản phẩm &amp; Từ khoá nội sàn</strong></td>
+                <td><span class="row-status st-miss">● Không có API</span></td>
+                <td>TikTok Shop không mở API cho đánh giá 1–5 sao sản phẩm và từ khoá tìm kiếm nội sàn.</td>
+                <td><span class="st-badge st-plan">Giải pháp</span> <strong>Setup đầy đủ Kalodata</strong> để lấy đánh giá sản phẩm và từ khoá thị trường TikTok Shop bù vào.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('ecom_tiktok')">
+                <td><strong>Phòng Live chuyên sâu &amp; Nguồn gốc đơn</strong></td>
+                <td><span class="row-status st-warn">● Giới hạn quyền</span></td>
+                <td>Chỉ số phòng Live chuyên sâu (luồng xem, chân dung người xem) và nguồn gốc đơn (live/video/search) bị giới hạn quyền tài khoản người bán.</td>
+                <td>Theo dõi tổng quan bằng dữ liệu livestream từng phút &amp; Affiliate đã có.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 09: CHI TIẾT NHÓM 6 (@Search — 7 TOOL WEBSITE & SEARCH)
+         ================================================================= -->
+    <section class="slide" data-index="8">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 09 / 12 — CHI TIẾT NHÓM 6 (@SEARCH)</div>
+          <h2 class="slide-title">Website &amp; Search — Chức Năng, Dữ Liệu Trả Về &amp; Giải Pháp 7 Tool</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng tool để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:175px;">Tool</th>
+                <th style="width:215px;">Chức năng chính</th>
+                <th>Thông tin trả về</th>
+                <th style="width:325px;">Hướng kết nối / Giải pháp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('tool_ga4')">
+                <td><strong>GA4</strong></td>
+                <td>Đo lường hành vi người dùng trên website</td>
+                <td>Lượng truy cập, nguồn traffic (Ads/SEO/Social/Direct), trang xem nhiều, thời gian ở lại, tỷ lệ thoát, sự kiện &amp; chuyển đổi theo quốc gia.</td>
+                <td><span class="st-badge st-ok">API Miễn phí</span> Kết nối thẳng qua API chính thức của Google.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('tool_gsc')">
+                <td><strong>Google Search Console</strong></td>
+                <td>Đo hiệu suất SEO tự nhiên của website trên Google</td>
+                <td>Từ khoá thương hiệu/ngành hàng người dùng gõ để vào web, lượt hiển thị, lượt nhấp, tỷ lệ nhấp (CTR), thứ hạng trung bình theo trang &amp; quốc gia.</td>
+                <td><span class="st-badge st-ok">API Miễn phí</span> Kết nối thẳng qua API chính thức của Google.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('tool_kwp')">
+                <td><strong>Google Keyword Planner</strong></td>
+                <td>Nghiên cứu nhu cầu tìm kiếm &amp; lập kế hoạch từ khoá</td>
+                <td>Lượng tìm kiếm trung bình/tháng, biến động theo tháng, mức độ cạnh tranh, giá thầu ước tính (CPC), gợi ý từ khoá liên quan theo quốc gia.</td>
+                <td><span class="st-badge st-ok">Miễn phí (Google Ads)</span> nếu có tài khoản chạy chi tiêu; hoặc gọi qua <strong>DataForSEO</strong> trả theo lượt.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('tool_trends')">
+                <td><strong>Google Trends</strong></td>
+                <td>Đo độ nóng &amp; tính mùa vụ của từ khoá/chủ đề</td>
+                <td>Mức độ quan tâm theo thời gian (thang 0–100), phân bố theo vùng miền/quốc gia, danh sách chủ đề &amp; từ khoá đang tăng đột biến.</td>
+                <td><span class="st-badge st-ok">Self-host 0đ</span> Dùng thư viện <code>trendspy</code> cho Brand tra cứu &amp; tự lưu kết quả tránh tra trùng.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('tool_gsearch')">
+                <td><strong>Google Search</strong></td>
+                <td>Tra cứu kết quả tìm kiếm thực tế trên Google (SERP)</td>
+                <td>Danh sách website đang đứng top, tiêu đề, mô tả, bài báo/review, trang bán hàng &amp; giá công khai của đối thủ theo từng quốc gia.</td>
+                <td><span class="st-badge st-ok">Self-host 0đ</span> Cài <strong>SearXNG</strong> trên máy chủ công ty để trả kết quả sạch cho Brand &amp; AI.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('tool_ahrefs')">
+                <td><strong>Ahrefs</strong></td>
+                <td>Phân tích SEO chuyên sâu &amp; soi đối thủ</td>
+                <td>Độ khó từ khoá (KD), lượng tìm kiếm, toàn bộ từ khoá đối thủ đang lên top, ước tính traffic tự nhiên của web đối thủ, hệ thống backlink &amp; trang kéo traffic.</td>
+                <td><span class="st-badge st-warn">API đắt (~1.499$/th)</span> Team <strong>xuất CSV</strong> đưa vào kho, hoặc dùng <strong>DataForSEO</strong> trả theo lượt.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('tool_semrush')">
+                <td><strong>Semrush</strong></td>
+                <td>Phân tích SEO, traffic đối thủ &amp; quảng cáo tìm kiếm</td>
+                <td>Từ khoá đối thủ, traffic tự nhiên &amp; trả phí ước tính, độ khó từ khoá, backlink, mẫu quảng cáo Google Search của đối thủ theo quốc gia.</td>
+                <td><span class="st-badge st-warn">API đắt (~499$/th)</span> <strong>Xuất CSV</strong> từ tài khoản sẵn có hoặc dùng <strong>DataForSEO</strong> thay thế.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 10: CHI TIẾT NHÓM 7 (@MarketCompetitor)
+         ================================================================= -->
+    <section class="slide" data-index="9">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 10 / 12 — CHI TIẾT NHÓM 7 (@MARKETCOMPETITOR)</div>
+          <h2 class="slide-title">Thị Trường &amp; Đối Thủ — Kalodata, Tool Tự Dựng Brand &amp; Chống Tra Trùng</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:235px;">Hạng mục / Công cụ</th>
+                <th style="width:155px;">Loại giải pháp</th>
+                <th>Chức năng &amp; Dữ liệu trả về</th>
+                <th style="width:335px;">Hiện trạng &amp; Cách vận hành</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-warn" onclick="openInfoPopup('mkt_kalodata')">
+                <td><strong>Kalodata (24 quốc gia)</strong></td>
+                <td><span class="row-status st-warn">● Trả theo lượt</span></td>
+                <td>Doanh số, sản phẩm bán chạy, shop đối thủ, từ khoá, video, livestream &amp; đánh giá TikTok Shop theo từng quốc gia.</td>
+                <td>Đã có, chưa chạy thật → <strong>Setup đầy đủ Kalodata</strong> + lưu lại mỗi lần tra tránh tra trùng.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('mkt_kalodata')">
+                <td><strong>TikTok Organic (Xu hướng VN)</strong></td>
+                <td><span class="row-status st-ok">● Đã có (0đ)</span></td>
+                <td>Xu hướng hashtag, nhạc thịnh hành và benchmark ngành Việt Nam.</td>
+                <td>Đang chạy tự động hằng ngày.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('mkt_selfhost')">
+                <td><strong><code>Crawl4AI</code></strong><br/>Đọc web &amp; bài PR đối thủ</td>
+                <td><span class="row-status st-ok">● Self-host 0đ</span></td>
+                <td>Tự động đọc nội dung sạch từ trang sản phẩm, landing page, bài báo/PR đối thủ để AI tóm tắt định vị &amp; thông điệp.</td>
+                <td>Tự dựng làm tool nội bộ cho team Brand dùng chủ động.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('mkt_selfhost')">
+                <td><strong><code>Changedetection.io</code></strong><br/>Canh đổi giá đối thủ</td>
+                <td><span class="row-status st-ok">● Self-host 0đ</span></td>
+                <td>Tự động theo dõi website đối thủ; khi đổi giá, đổi khuyến mãi hay ra sản phẩm mới sẽ tự báo tin ngay.</td>
+                <td>Tự dựng trên máy chủ công ty, tự gửi cảnh báo khi có thay đổi.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('mkt_selfhost')">
+                <td><strong>Kho đọc PDF báo cáo ngành</strong></td>
+                <td><span class="row-status st-ok">● Self-host 0đ</span></td>
+                <td>Gom các file PDF báo cáo thị trường (Statista, Metric, Q&amp;Me, Cimigo...) để AI tra cứu &amp; trích dẫn số liệu chính xác.</td>
+                <td>Team Brand/MKT tải PDF vào kho chung là AI đọc được ngay.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('mkt_cache')">
+                <td><strong>Apify &amp; DataForSEO</strong><br/>Soi Ads Library &amp; SEO đối thủ</td>
+                <td><span class="row-status st-plan">● Trả theo lượt</span></td>
+                <td>Soi mẫu quảng cáo đối thủ (Meta Ads Library, TikTok Creative Center) và từ khoá/traffic/backlink web đối thủ theo quốc gia.</td>
+                <td><strong>Lưu lại mỗi lần tra kèm thời gian tra</strong> — hỏi lại còn hạn trả từ kho (0đ), tránh tra trùng tốn phí.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 11: CHI TIẾT NHÓM 8 & 9 (SOCIAL DATA COLLECTION)
+         ================================================================= -->
+    <section class="slide" data-index="10">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 11 / 12 — CHI TIẾT NHÓM 8 &amp; 9 (@SOCIALLISTENING &amp; @CREATOR)</div>
+          <h2 class="slide-title">Tool Tự Dựng <code>Social Data Collection</code> Cho Brand &amp; KOC Booking</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight">KOC gắn giỏ = Performance (có TikTok Shop &amp; Kalodata)</span>
+          <span class="context-arrow">•</span>
+          <span class="context-pill">KOC Brand không gắn giỏ = lấy dữ liệu công khai</span>
+          <span class="context-arrow">•</span>
+          <span class="context-pill">3s/6s/giữ chân = từ TikTok Business (Spark Ads) hoặc xin KOC YT</span>
+        </div>
+
+        <div class="section-subhead">Nhóm 9 • KOL/KOC &amp; Partnership (<code>@Creator</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Hạng mục / Nguồn</th>
+                <th style="width:165px;">Cách làm &amp; Chi phí</th>
+                <th>Dữ liệu thu thập / Chức năng</th>
+                <th style="width:345px;">Lưu ý / Ghép nối nội bộ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('grp_9')">
+                <td><strong>KOC gắn giỏ hàng (Performance)</strong></td>
+                <td><span class="row-status st-ok">● Đã có / Chờ Kalodata</span></td>
+                <td>Đơn hàng, doanh thu Affiliate, hàng mẫu từ <strong>TikTok Shop</strong>; chat Affiliate <strong>Shopee</strong>; hồ sơ &amp; doanh thu từ <strong>Kalodata</strong>.</td>
+                <td>Phục vụ nhóm Performance; KOC ruột có thể nối thêm kênh vào <strong>TikTok Organic</strong> (0đ).</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('soc_sheet')">
+                <td><strong>KOC Booking Brand (Google Sheet + Self-host)</strong></td>
+                <td><span class="row-status st-plan">● Self-host 0đ</span></td>
+                <td>Brand dán link bài KOC, chi phí, chiến dịch, mã SP vào Google Sheet → tự lấy view, tim, cmt, share, save, caption, hashtag từ YouTube API (0đ), TikTok, FB, IG công khai.</td>
+                <td>Chụp chỉ số định kỳ (vài giờ/lần tuần đầu → hằng ngày đến ngày 30) thay cho tổng hợp tay.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('soc_ai_merge')">
+                <td><strong>Phân tích Video &amp; Tự ghép Spark Ads</strong></td>
+                <td><span class="row-status st-plan">● Whisper 0đ / Gemini</span></td>
+                <td><strong>Whisper (0đ):</strong> bóc lời thoại số lượng lớn.<br/><strong>Gemini AI (trả theo phút):</strong> hiểu cả hình ảnh + lời thoại + hook 3s/selling point.</td>
+                <td>Tự nối với <strong>TikTok Business</strong> (Spark Ads → 3s/6s, giữ chân, ROAS) &amp; <strong>TikTok Shop</strong> (Affiliate).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-subhead">Nhóm 8 • Social Listening (<code>@SocialListening</code>)</div>
+        <div class="slide-table-wrap">
+          <table class="slide-table compact-table full-height">
+            <thead>
+              <tr>
+                <th style="width:240px;">Hạng mục / Công cụ</th>
+                <th style="width:165px;">Cách làm &amp; Chi phí</th>
+                <th>Dữ liệu thu thập / Chức năng</th>
+                <th style="width:345px;">Giới hạn &amp; Phương án dự phòng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-warn" onclick="openInfoPopup('grp_8')">
+                <td><strong>TikTok Organic Mentions</strong></td>
+                <td><span class="row-status st-warn">● Đang trống</span></td>
+                <td>Khung nghe lượt nhắc tên kênh mình đã dựng sẵn trên TikTok Organic.</td>
+                <td>Chưa đủ quyền nâng cao từ TikTok và chỉ nghe được kênh của mình.</td>
+              </tr>
+              <tr class="row-ok" onclick="openInfoPopup('soc_platforms')">
+                <td><strong><code>Social Data Collection</code> (Dữ liệu công khai)</strong></td>
+                <td><span class="row-status st-ok">● Self-host 0đ</span></td>
+                <td>Quét từ khoá, hashtag, bình luận công khai đa nền tảng (YouTube, TikTok, FB, IG) + tin tức từ <code>SearXNG</code>; AI chấm cảm xúc, chủ đề &amp; cảnh báo khủng hoảng.</td>
+                <td>Chỉ đọc được nội dung <strong>công khai</strong> (không đọc nhóm FB kín hay nick khoá bạn bè); hợp mức quét vừa phải.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('soc_limits')">
+                <td><strong>Mở rộng: Apify &amp; YouNet / Kompa / Reputa</strong></td>
+                <td><span class="row-status st-warn">● Trả lượt / SaaS</span></td>
+                <td><strong>Apify:</strong> dự phòng quét lượng lớn hàng loạt.<br/><strong>YouNet / Kompa / Reputa:</strong> Social Listening toàn thị trường VN (gồm <strong>nhóm Facebook kín</strong>).</td>
+                <td>Chỉ bật khi nhu cầu vượt ngưỡng tool tự dựng (quét hàng loạt hoặc cần nghe nhóm kín).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 12: CHI TIẾT NHÓM 10 (@Offline — OFFLINE & CỬA HÀNG)
+         ================================================================= -->
+    <section class="slide" data-index="11">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 12 / 12 — CHI TIẾT NHÓM 10 (@OFFLINE)</div>
+          <h2 class="slide-title">Offline &amp; Cửa Hàng — Cần Phối Hợp Từ Cửa Hàng &amp; Nền Tảng POS</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng dòng để xem chi tiết</span>
+      </div>
+
+      <div class="slide-body stretch">
+        <div class="slide-table-wrap">
+          <table class="slide-table full-height">
+            <thead>
+              <tr>
+                <th style="width:245px;">Hạng mục</th>
+                <th style="width:170px;">Trạng thái</th>
+                <th>Dữ liệu &amp; Cách triển khai</th>
+                <th style="width:360px;">Yêu cầu phối hợp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ok" onclick="openInfoPopup('off_status')">
+                <td><strong>Doanh số bán lẻ tại POS</strong></td>
+                <td><span class="row-status st-ok">● Đã có</span></td>
+                <td>Đơn bán lẻ và đơn tạo tay tại <strong>Nhanh.vn</strong>.</td>
+                <td>Tách rõ mã kho / mã cửa hàng và gắn nhãn sự kiện/booth chuẩn trên Nhanh.vn.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('off_qr')">
+                <td><strong>Hiệu quả Booth &amp; Phản hồi trực tiếp</strong></td>
+                <td><span class="row-status st-plan">● Cần bổ sung</span></td>
+                <td>Đặt <strong>QR Check-in / Khảo sát nhanh 30 giây</strong> tại booth/quầy (kèm voucher định danh) để thu phản hồi trải nghiệm &amp; đo chuyển đổi sang đơn Nhanh.vn.</td>
+                <td><strong>Cần sự phối hợp từ phía cửa hàng (đội retail/activation) hoặc từ phía nền tảng POS</strong>.</td>
+              </tr>
+              <tr class="row-plan" onclick="openInfoPopup('off_qr')">
+                <td><strong>Hành vi trải nghiệm tại quầy</strong></td>
+                <td><span class="row-status st-plan">● Cần bổ sung</span></td>
+                <td>Form báo cáo nhanh cuối ca cho nhân sự đứng booth (PG/PB) ghi lại sản phẩm khách thử, câu hỏi và lý do khách chưa mua.</td>
+                <td>Phối hợp đội ngũ vận hành cửa hàng / PG/PB nhập đều cuối mỗi ca.</td>
+              </tr>
+              <tr class="row-warn" onclick="openInfoPopup('off_cam')">
+                <td><strong>Đếm lưu lượng khách (Footfall)</strong></td>
+                <td><span class="row-status st-warn">● Tuỳ chọn</span></td>
+                <td>Lắp camera đếm người hỗ trợ xuất dữ liệu theo khung giờ (như Hanet AI / Hikvision) để tính tỷ lệ chuyển đổi (khách vào / đơn bán lẻ).</td>
+                <td>Phối hợp phía cửa hàng lắp đặt và cấp quyền xuất dữ liệu đếm người.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <div class="nav-cluster">
+      <button class="nav-btn" data-nav="0" onclick="goToSlide(0)">Tổng Quan</button>
+      <button class="nav-btn" data-nav="1" onclick="goToSlide(1)">Bảng 1–5</button>
+      <button class="nav-btn" data-nav="2" onclick="goToSlide(2)">Bảng 6–10</button>
+      <button class="nav-btn" data-nav="3" onclick="goToSlide(3)">Các nguồn cần kết nối</button>
+      <button class="nav-btn" data-nav="4" onclick="goToSlide(4)">Self-host</button>
+      <button class="nav-btn" data-nav="5" onclick="goToSlide(5)">1–2 Sales/CSKH</button>
+      <button class="nav-btn" data-nav="6" onclick="goToSlide(6)">3–4 Ads/Social</button>
+      <button class="nav-btn" data-nav="7" onclick="goToSlide(7)">5 TMĐT</button>
+      <button class="nav-btn" data-nav="8" onclick="goToSlide(8)">6 Search</button>
+      <button class="nav-btn" data-nav="9" onclick="goToSlide(9)">7 Thị Trường</button>
+      <button class="nav-btn" data-nav="10" onclick="goToSlide(10)">8–9 Listening/KOC</button>
+      <button class="nav-btn" data-nav="11" onclick="goToSlide(11)">10 Offline</button>
+      <button class="nav-btn" onclick="toggleFullScreen()">Toàn màn hình</button>
+    </div>
+
+    <div class="nav-cluster">
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+
+    <div class="nav-cluster">
+      <button class="nav-btn" onclick="prevSlide()">← Trước</button>
+      <span class="nav-indicator" id="slideCounter">01 / 12</span>
+      <button class="nav-btn" onclick="nextSlide()">Tiếp →</button>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL POPUP MODAL -->
+  <div class="popup-overlay" id="popupOverlay" onclick="if(event.target===this) closePopup()">
+    <div class="popup-card">
+      <div class="popup-top">
+        <div>
+          <div class="popup-tag" id="popupTag">CHI TIẾT RÀ SOÁT</div>
+          <h3 class="popup-title" id="popupTitle">Tiêu đề</h3>
+        </div>
+        <button class="popup-close" onclick="closePopup()">Đóng (Esc)</button>
+      </div>
+      <div id="popupBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STACK_LOGOS = {
+      tiktok_shop: {
+        name: "TikTok Shop",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M14.5 4v9.2a3.3 3.3 0 1 1-2.5-3.2V7.2a6 6 0 1 0 5 5.9V8.5c1.1.8 2.4 1.3 3.8 1.3V7a4.8 4.8 0 0 1-3.8-3h-2.5z" fill="#25F4EE"/></svg>`
+      },
+      shopee: {
+        name: "Shopee",
+        bg: "#EE4D2D",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.5 9V7.5a4.5 4.5 0 0 1 9 0V9h2.2l-.9 10.5a1.5 1.5 0 0 1-1.5 1.4H7.7a1.5 1.5 0 0 1-1.5-1.4L5.3 9h2.2zm2 0h5V7.5a2.5 2.5 0 0 0-5 0V9z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/></svg>`
+      },
+      nhanh: {
+        name: "Nhanh.vn",
+        bg: "#0F766E",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4z" stroke="#FFFFFF" stroke-width="1.7" rx="2"/><path d="M8 12h8M12 9v6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg>`
+      },
+      pancake: {
+        name: "Pancake",
+        bg: "#0284C7",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="8" rx="7" ry="2.6" stroke="#FFFFFF" stroke-width="1.7"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6M5 16c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg>`
+      },
+      tiktok_biz: {
+        name: "TikTok Business",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#FFFFFF" stroke-width="1.7"/><path d="M8 15l3-4 2.5 2 3-4.5" stroke="#FE2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      },
+      facebook: {
+        name: "Facebook / Meta",
+        bg: "#1877F2",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.3-1.4 1.5-1.4H16.5V4.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v1.9H8v2.8h2.4v7h3.1z" fill="#FFFFFF"/></svg>`
+      },
+      tiktok_org: {
+        name: "TikTok Organic",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#FFFFFF" stroke-width="1.7"/><path d="M10.5 9l5 3-5 3V9z" fill="#25F4EE"/></svg>`
+      },
+      youtube: {
+        name: "YouTube",
+        bg: "#DC2626",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12" rx="3.5" stroke="#FFFFFF" stroke-width="1.7"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5V9.5z" fill="#FFFFFF"/></svg>`
+      },
+      google: {
+        name: "Google Tools",
+        bg: "#2563EB",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="#FFFFFF" stroke-width="1.8"/><path d="M12 12h6.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      kalodata: {
+        name: "Kalodata",
+        bg: "#7C3AED",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 17V9m5 8V5m5 12v-6m4 6v-4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      inbox: {
+        name: "GoChek Inbox",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v10H9l-5 4V6z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/></svg>`
+      },
+      sheet: {
+        name: "Google Sheet",
+        bg: "#16A34A",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="16" rx="2" stroke="#FFFFFF" stroke-width="1.7"/><path d="M5 10h14M10 10v10" stroke="#FFFFFF" stroke-width="1.5"/></svg>`
+      },
+      ai: {
+        name: "AI (Whisper / Gemini)",
+        bg: "#111111",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 4l1.8 4.8L18.5 10.5l-4.7 1.7L12 17l-1.8-4.8-4.7-1.7 4.7-1.7L12 4z" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round"/></svg>`
+      },
+      selfhost: {
+        name: "Self-host",
+        bg: "#334155",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="5.5" rx="1.5" stroke="#FFFFFF" stroke-width="1.6"/><rect x="4" y="13.5" width="16" height="5.5" rx="1.5" stroke="#FFFFFF" stroke-width="1.6"/><circle cx="7.5" cy="7.7" r="1" fill="#FFFFFF"/><circle cx="7.5" cy="16.2" r="1" fill="#FFFFFF"/></svg>`
+      },
+      offline: {
+        name: "Offline / Cửa hàng",
+        bg: "#4B5563",
+        svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 9l1.5-4h13L20 9v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V9zM5.5 13v6h13v-6" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>`
+      }
+    };
+
+    function renderStackLogos(keys, size = "sm") {
+      if (!keys || !keys.length) return "";
+      const items = keys.map(k => {
+        const l = STACK_LOGOS[k];
+        if (!l) return "";
+        return `<span class="stack-logo ${size === 'lg' ? 'lg' : ''}" title="${l.name}" style="background:${l.bg};">${l.svg}</span>`;
+      }).join("");
+      return `<span class="stack-logo-group">${items}</span>`;
+    }
+
+    function hydrateStaticLogos() {
+      document.querySelectorAll("[data-stack-logos]").forEach(el => {
+        const keys = el.getAttribute("data-stack-logos").split(",").map(s => s.trim()).filter(Boolean);
+        const size = el.getAttribute("data-logo-size") || "sm";
+        if (el.innerHTML.trim() === "") {
+          el.innerHTML = renderStackLogos(keys, size);
+        } else {
+          el.innerHTML = `<div class="title-with-logo">${renderStackLogos(keys, size)}<span>${el.innerHTML}</span></div>`;
+        }
+      });
+    }
+
+    const INFO_POPUPS = {
+      cover_10groups: {
+        tag: "TỔNG QUAN • 10 NHÓM DỮ LIỆU",
+        title: "Phạm vi rà soát theo danh sách 10 nhóm",
+        summary: "Toàn bộ hiện trạng và đề xuất bổ sung được phân theo đúng 10 nhóm từ @Sales đến @Offline, thống nhất ngôn ngữ nghiệp vụ cho team Brand & Marketing.",
+        bullets: [
+          "Nhóm 1–5 (@Sales, @CustomerInsight, @Performance, @SocialMedia, @Ecommerce): phần lớn nguồn cốt lõi đã chạy ổn định.",
+          "Nhóm 6–9 (@Search, @MarketCompetitor, @SocialListening, @Creator): trọng tâm bổ sung bằng bộ Google miễn phí, tool tự dựng (self-host) cho team Brand và các dịch vụ trả theo lượt.",
+          "Nhóm 10 (@Offline): đã có đơn bán lẻ tại Nhanh.vn, cần phối hợp từ cửa hàng / nền tảng POS để đo trải nghiệm & booth."
+        ]
+      },
+      cover_existing: {
+        tag: "NGUỒN ĐANG CHẠY",
+        title: "7 nguồn dữ liệu đang vận hành ổn định",
+        summary: "Các nguồn nền tảng TMĐT, POS, quảng cáo và kênh tự nhiên của GoChek đã được kết nối và cập nhật liên tục.",
+        bullets: [
+          "Thương mại điện tử & POS: TikTok Shop (2 shop), Shopee (2 shop), Nhanh.vn.",
+          "Quảng cáo: TikTok Business (quảng cáo thường, Smart+, GMV Max, giữ chân từng giây), Facebook Ads, Shopee Ads.",
+          "Social & CSKH: TikTok Organic (3 kênh nội bộ), GoChek Inbox (hộp thư CSKH)."
+        ]
+      },
+      cover_ready: {
+        tag: "SẴN SÀNG MỞ RỘNG",
+        title: "Setup đầy đủ Pancake & Kalodata",
+        summary: "Cả Pancake và Kalodata đều đã được chuẩn bị sẵn phần khung kết nối, chỉ cần setup đầy đủ để đưa vào chạy thật.",
+        bullets: [
+          "Pancake: bổ sung bán hàng từ Pancake cho @Sales và kéo ngay Messenger + bình luận Facebook cho @CustomerInsight mà không cần đợi Meta duyệt app.",
+          "Kalodata: hỗ trợ 24 quốc gia, lấy doanh số/sản phẩm/shop/KOC/livestream/đánh giá sản phẩm TikTok Shop cho @CustomerInsight, @Ecommerce, @MarketCompetitor và @Creator."
+        ]
+      },
+      cover_selfhost: {
+        tag: "ƯU TIÊN SELF-HOST",
+        title: "Bộ 7 tool tự dựng (0đ bản quyền) trên máy chủ công ty",
+        summary: "Định vị là công cụ nội bộ giúp team Brand & Marketing chủ động tra cứu thị trường, soi đối thủ và theo dõi KOC booking không gắn giỏ.",
+        bullets: [
+          "Social Data Collection (nối Google Sheet của Brand + API YouTube miễn phí + yt-dlp, Instaloader, Playwright/Camoufox).",
+          "Whisper (bóc lời thoại video 0đ, song song với phương án phân tích sâu cả hình ảnh bằng Gemini AI).",
+          "SearXNG (Google Search), trendspy (Google Trends), Crawl4AI (đọc web đối thủ), Changedetection.io (canh đổi giá/SP mới), Kho đọc PDF báo cáo ngành."
+        ]
+      },
+      grp_1: {
+        tag: "NHÓM 01 • @SALES",
+        title: "Kinh doanh — Sales / ERP / CRM",
+        summary: "Đã có nền tảng bán hàng đa kênh từ TikTok Shop, Shopee và Nhanh.vn.",
+        bullets: [
+          "Đã có: TikTok Shop (2 shop), Shopee (2 shop), Nhanh.vn (đơn hàng đa kênh, bán lẻ, tồn kho, phiếu xuất nhập, công nợ); đã chuẩn bị sẵn khung kết nối cho Pancake.",
+          "Chưa có: Dữ liệu ngoài Việt Nam (nếu mở rộng quốc tế); tỷ lệ mua lại xuyên kênh; Pancake chưa chạy thật.",
+          "Giải pháp: Setup đầy đủ Pancake để đồng bộ thêm nguồn đơn hàng/bán hàng; bổ sung nhãn quốc gia cho từng kênh khi mở rộng ra nước ngoài."
+        ]
+      },
+      grp_2: {
+        tag: "NHÓM 02 • @CUSTOMERINSIGHT",
+        title: "Khách hàng & CSKH — CSKH / CRM",
+        summary: "Đã có toàn bộ chat, hoàn/huỷ từ 2 sàn và bình luận trên TikTok.",
+        bullets: [
+          "Đã có: Chat & hoàn/huỷ từ TikTok Shop, Shopee (gồm cả chat Affiliate), đánh giá Shopee, app GoChek Inbox, bình luận từ TikTok Business & TikTok Organic.",
+          "Chưa có: Messenger & bình luận Facebook; đánh giá sản phẩm TikTok Shop.",
+          "Giải pháp: Setup đầy đủ Pancake để kéo ngay Messenger & bình luận Facebook; setup đầy đủ Kalodata để lấy đánh giá sản phẩm TikTok Shop. Các thông tin như FAQ, nhu cầu, lý do mua/không mua là dữ liệu thứ cấp tự phân tích từ dữ liệu sẵn có."
+        ]
+      },
+      grp_3: {
+        tag: "NHÓM 03 • @PERFORMANCE",
+        title: "Performance Marketing — Meta Ads, TikTok Ads, Google Ads (+ Shopee Ads)",
+        summary: "Đã phủ sâu quảng cáo TikTok, Facebook và Shopee.",
+        bullets: [
+          "Đã có: TikTok Business (quảng cáo thường, Smart+, GMV Max, hiệu suất creative và giữ chân người xem từng giây), Facebook Ads, Shopee Ads.",
+          "Còn thiếu: Google Ads; lớp bóc tách và phân tích lời thoại/nội dung video quảng cáo tự động.",
+          "Giải pháp: Kết nối Google Ads (nếu có chạy); thêm tool bóc tách & phân tích lời thoại/nội dung video bằng AI (Whisper 0đ hoặc model AI của Gemini) kết hợp với hiệu suất creative sẵn có."
+        ]
+      },
+      grp_4: {
+        tag: "NHÓM 04 • @SOCIALMEDIA",
+        title: "Social Media — TikTok, Facebook, Instagram, YouTube",
+        summary: "Đã có 3 kênh TikTok Organic nội bộ, cần bổ sung YouTube và hoàn tất duyệt Meta.",
+        bullets: [
+          "Đã có: TikTok Organic (3 kênh nội bộ: bài đăng, lượt xem, tương tác, bình luận, nhân khẩu học, tăng trưởng follower).",
+          "Chưa có: Facebook Fanpage (đang chờ Meta duyệt), Instagram, YouTube.",
+          "Giải pháp: Kết nối YouTube qua API chính thức miễn phí (đủ lượt xem, thời gian xem, giữ chân, bình luận, nhân khẩu học); hoàn tất xác minh doanh nghiệp & duyệt app Meta cho Facebook Fanpage và Instagram."
+        ]
+      },
+      grp_5: {
+        tag: "NHÓM 05 • @ECOMMERCE",
+        title: "Thương mại điện tử — TikTok Shop & Shopee",
+        summary: "Đã phủ rất sâu vận hành và tài chính 2 sàn; phần thiếu do giới hạn loại app và quyền của sàn.",
+        bullets: [
+          "Shopee: Loại app hiện tại chỉ cấp quyền bán hàng nội bộ nên bị khoá Affiliate, Shopee Video, Shopee Livestream → cần đăng ký thêm loại app Shopee riêng; cần cấp quyền thêm shop Shopee thứ 3; traffic tự nhiên & từ khoá (Business Insights) xuất file định kỳ từ Seller Centre.",
+          "TikTok Shop: Không có API đánh giá sản phẩm & từ khoá nội sàn → bù bằng Kalodata; chỉ số phòng Live chuyên sâu (luồng xem/chân dung) & nguồn đơn hàng bị giới hạn quyền tài khoản người bán."
+        ]
+      },
+      grp_6: {
+        tag: "NHÓM 06 • @SEARCH",
+        title: "Website & Search — Bộ 7 tool team đang dùng",
+        summary: "Mới có ít từ khoá tìm kiếm trên TikTok; toàn bộ Website & Google Search cần kết nối mới.",
+        bullets: [
+          "Miễn phí chính thức: GA4, Google Search Console, Google Keyword Planner (qua Google Ads nếu có tài khoản chạy chi tiêu).",
+          "Tự dựng (self-host) 0đ: SearXNG (Google Search) & trendspy (Google Trends, có lưu lại tránh tra trùng).",
+          "Ahrefs & Semrush: API chỉ mở ở gói đắt (~1.499 USD & ~499 USD/tháng) → xuất file CSV từ tài khoản sẵn có hoặc dùng DataForSEO trả theo lượt."
+        ]
+      },
+      grp_7: {
+        tag: "NHÓM 07 • @MARKETCOMPETITOR",
+        title: "Thị trường & đối thủ — Kalodata, Self-host & Chống tra trùng",
+        summary: "Kết hợp Kalodata (24 quốc gia) với bộ tool tự dựng đọc web/canh giá đối thủ và dịch vụ trả theo lượt có cache.",
+        bullets: [
+          "Setup đầy đủ Kalodata để chạy thật cho thị trường TikTok Shop 24 nước + xu hướng từ TikTok Organic.",
+          "Tool tự dựng cho Brand: Crawl4AI (đọc trang sản phẩm/PR đối thủ), Changedetection.io (tự báo khi đối thủ đổi giá/KM/tung SP mới), Kho đọc PDF báo cáo ngành.",
+          "Soi Meta Ads Library / TikTok Creative Center (Apify) & SEO đối thủ (DataForSEO) — mọi tool trả phí đều lưu kết quả mỗi lần tra để tránh tra trùng."
+        ]
+      },
+      grp_8: {
+        tag: "NHÓM 08 • @SOCIALLISTENING",
+        title: "Social Listening — Lắng nghe đa nền tảng công khai",
+        summary: "Khung nghe nhắc tên kênh mình trên TikTok Organic đang trống do thiếu quyền; giải pháp chính là con Social Data Collection tự dựng.",
+        bullets: [
+          "Dùng chung con Social Data Collection tự dựng để quét từ khoá/hashtag/bình luận công khai trên YouTube, TikTok, Facebook, Instagram và tin tức từ SearXNG.",
+          "Kết hợp Whisper hoặc Gemini AI bóc lời thoại và gắn nhãn cảm xúc (tích cực/tiêu cực), chủ đề, tín hiệu khủng hoảng.",
+          "Giới hạn: không đọc được nhóm Facebook kín hay trang cá nhân khoá bạn bè — khi cần nghe nhóm kín toàn thị trường VN mới thuê YouNet / Kompa / Reputa."
+        ]
+      },
+      grp_9: {
+        tag: "NHÓM 09 • @CREATOR",
+        title: "KOL/KOC & Partnership — Giải quyết bài toán KOC Booking Brand",
+        summary: "Tách rõ KOC gắn giỏ (đã có TikTok Shop Affiliate & Kalodata) và KOC Booking Brand không gắn giỏ (dùng Google Sheet + Social Data Collection).",
+        bullets: [
+          "Team Brand quản lý link bài KOC booking, chi phí, chiến dịch, mã sản phẩm trên Google Sheet.",
+          "Hệ thống tự thu thập dữ liệu công khai (YouTube API 0đ; TikTok/FB/IG công khai bằng yt-dlp, Instaloader, Playwright/Camoufox) và chụp chỉ số định kỳ đến ngày 30.",
+          "Tự ghép với TikTok Business (nếu chạy Spark Ads để lấy 3s/6s, giữ chân từng giây, ROAS) và TikTok Shop (nếu có gắn giỏ)."
+        ]
+      },
+      grp_10: {
+        tag: "NHÓM 10 • @OFFLINE",
+        title: "Offline & cửa hàng — Phối hợp Cửa hàng & POS",
+        summary: "Đã có đơn bán lẻ tại Nhanh.vn; cần sự phối hợp vận hành từ phía cửa hàng hoặc nền tảng POS.",
+        bullets: [
+          "Tách rõ mã kho/mã cửa hàng và gắn nhãn sự kiện/booth trên Nhanh.vn.",
+          "Đặt QR Check-in / Khảo sát nhanh 30 giây tại booth (kèm voucher định danh) để lấy phản hồi trực tiếp và đo chuyển đổi về đơn bán lẻ + form báo cáo cuối ca cho PG/PB.",
+          "Có thể lắp thêm camera đếm người (Hanet AI / Hikvision) nếu cần đếm lưu lượng khách tự động."
+        ]
+      },
+      ai_video_compare: {
+        tag: "PHÂN TÍCH VIDEO BẰNG AI",
+        title: "So sánh 2 hướng: Whisper (0đ) vs Model AI của Gemini",
+        summary: "Tuỳ khối lượng video và độ sâu cần phân tích cho Performance & Brand để chọn một trong hai hướng hoặc kết hợp cả hai.",
+        table: {
+          headers: ["Tiêu chí", "Whisper (Tự dựng)", "Model AI của Gemini"],
+          rows: [
+            ["Chi phí", "0đ (chạy trực tiếp trên máy chủ công ty)", "Trả phí theo dung lượng/phút video xử lý"],
+            ["Khả năng hiểu", "Chỉ chuyển giọng nói thành chữ (transcript)", "Hiểu cả lời thoại lẫn hình ảnh, cảnh quay, chữ trên màn hình"],
+            ["Phù hợp nhất", "Xử lý số lượng lớn video KOC/đối thủ để lấy lời thoại", "Phân tích sâu hook 3s đầu, cảnh quay, selling point của video Ads/KOC"]
+          ]
+        }
+      },
+      ecom_shopee: {
+        tag: "THƯƠNG MẠI ĐIỆN TỬ • SHOPEE",
+        title: "Chi tiết nguồn Shopee & phần quyền cần bổ sung",
+        summary: "Shopee đã phủ rất sâu nhóm bán hàng, tài chính, quảng cáo, đánh giá và sức khoẻ gian hàng cho 2 shop.",
+        bullets: [
+          "Giới hạn loại app hiện tại: app dành cho bán hàng nội bộ bị khoá nhóm Affiliate, Shopee Video, Shopee Livestream → cần đăng ký thêm loại app Shopee riêng nếu muốn lấy tự động.",
+          "Cần cấp quyền kết nối thêm cho shop Shopee thứ 3 (nếu muốn gộp đủ toàn bộ shop).",
+          "Báo cáo traffic tự nhiên & từ khoá nội sàn (Business Insights): Shopee không mở API nên xuất file định kỳ từ Shopee Seller Centre."
+        ]
+      },
+      ecom_tiktok: {
+        tag: "THƯƠNG MẠI ĐIỆN TỬ • TIKTOK SHOP",
+        title: "Chi tiết nguồn TikTok Shop & cách bù bằng Kalodata",
+        summary: "TikTok Shop đã phủ sâu đơn, SKU, tồn kho, tài chính từng đơn, phân tích gian hàng, livestream từng phút & Affiliate cho 2 shop.",
+        bullets: [
+          "Sàn không có API cho đánh giá sản phẩm và từ khoá tìm kiếm nội sàn → bù trực tiếp bằng Kalodata.",
+          "Các chỉ số phòng Live chuyên sâu (luồng xem, chân dung người xem) và nguồn gốc đơn hàng (live/video/search) bị TikTok giới hạn quyền đối với tài khoản người bán."
+        ]
+      },
+      tool_ga4: { tag: "TOOL SEARCH 1/7", title: "GA4 (Google Analytics 4)", summary: "Đo lường hành vi người dùng trên website thông qua API chính thức miễn phí của Google.", bullets: ["Trả về: lượng truy cập, nguồn traffic (Ads/SEO/Social/Direct), trang xem nhiều, thời gian ở lại, tỷ lệ thoát, sự kiện & chuyển đổi theo quốc gia.", "Giải pháp: Kết nối thẳng qua API chính thức (0đ)."] },
+      tool_gsc: { tag: "TOOL SEARCH 2/7", title: "Google Search Console", summary: "Đo hiệu suất SEO tự nhiên của website trên Google thông qua API chính thức miễn phí.", bullets: ["Trả về: từ khoá thương hiệu/ngành hàng người dùng gõ vào web, lượt hiển thị, lượt nhấp, CTR, thứ hạng trung bình theo trang & quốc gia.", "Giải pháp: Kết nối thẳng qua API chính thức (0đ)."] },
+      tool_kwp: { tag: "TOOL SEARCH 3/7", title: "Google Keyword Planner", summary: "Nghiên cứu nhu cầu tìm kiếm và lập kế hoạch từ khoá theo từng quốc gia.", bullets: ["Trả về: lượng tìm kiếm trung bình/tháng, biến động theo tháng, mức độ cạnh tranh, giá thầu ước tính (CPC), gợi ý từ khoá liên quan.", "Giải pháp: Kết nối miễn phí qua Google Ads (nếu có tài khoản chạy chi tiêu) hoặc gọi qua DataForSEO trả theo lượt."] },
+      tool_trends: { tag: "TOOL SEARCH 4/7", title: "Google Trends", summary: "Đo độ nóng và tính mùa vụ của từ khoá/chủ đề theo vùng miền và quốc gia.", bullets: ["Trả về: mức độ quan tâm theo thời gian (0–100), phân bố theo vùng/quốc gia, từ khoá đang tăng đột biến.", "Giải pháp: Tự dựng (self-host) bằng thư viện trendspy cho Brand tra cứu và tự lưu lại kết quả tránh tra trùng."] },
+      tool_gsearch: { tag: "TOOL SEARCH 5/7", title: "Google Search (SERP)", summary: "Tra cứu kết quả tìm kiếm thực tế trên Google theo quốc gia.", bullets: ["Trả về: danh sách website đứng top, tiêu đề, mô tả, bài báo/review, trang bán hàng & giá công khai của đối thủ.", "Giải pháp: Tự dựng (self-host) bằng SearXNG ngay trên máy chủ công ty để trả kết quả sạch, miễn phí."] },
+      tool_ahrefs: { tag: "TOOL SEARCH 6/7", title: "Ahrefs", summary: "Phân tích SEO chuyên sâu, độ khó từ khoá và traffic/backlink đối thủ.", bullets: ["Trả về: độ khó từ khoá (KD), lượng tìm kiếm, từ khoá đối thủ đang lên top, ước tính traffic tự nhiên, backlink & trang kéo nhiều traffic nhất.", "Giải pháp: API chính thức chỉ mở ở gói Enterprise (~1.499 USD/tháng) → xuất CSV từ tài khoản sẵn có hoặc dùng DataForSEO trả theo lượt."] },
+      tool_semrush: { tag: "TOOL SEARCH 7/7", title: "Semrush", summary: "Phân tích SEO, traffic đối thủ và mẫu quảng cáo Google Search của đối thủ.", bullets: ["Trả về: từ khoá đối thủ, traffic tự nhiên & trả phí ước tính, độ khó từ khoá, backlink, mẫu quảng cáo Search đối thủ.", "Giải pháp: API chính thức chỉ mở từ gói Business (~499 USD/tháng) + mua thêm lượt → xuất CSV hoặc dùng DataForSEO trả theo lượt."] },
+      mkt_kalodata: { tag: "THỊ TRƯỜNG • KALODATA", title: "Setup đầy đủ Kalodata & Xu hướng TikTok", summary: "Kalodata đã có sẵn cho 24 quốc gia (chưa chạy thật), kết hợp cùng dữ liệu xu hướng đang chạy trên TikTok Organic.", bullets: ["Kalodata phủ doanh số, sản phẩm bán chạy, shop đối thủ, từ khoá, đánh giá tại 24 nước.", "TikTok Organic đang có sẵn hashtag, nhạc thịnh hành và benchmark ngành Việt Nam."] },
+      mkt_selfhost: { tag: "THỊ TRƯỜNG • SELF-HOST", title: "Bộ tool tự dựng cho Brand soi đối thủ & thị trường", summary: "Chạy 0đ bản quyền trên máy chủ sẵn có của công ty.", bullets: ["Crawl4AI: đọc nội dung sạch từ web/landing page/bài PR đối thủ.", "Changedetection.io: canh đổi giá/KM/SP mới của đối thủ và tự báo tin.", "Kho đọc PDF báo cáo ngành: lưu Statista, Metric, Q&Me, Cimigo... để AI tra cứu & trích dẫn."] },
+      mkt_paid: { tag: "THỊ TRƯỜNG • TRẢ THEO LƯỢT", title: "Soi Ads Library / Creative Center & SEO đối thủ", summary: "Dùng dịch vụ trả theo lượt thay vì mua gói doanh nghiệp đắt đỏ.", bullets: ["Apify: soi mẫu quảng cáo đối thủ trên Meta Ads Library và TikTok Creative Center.", "DataForSEO: lấy số liệu từ khoá, traffic và backlink đối thủ đa quốc gia."] },
+      mkt_cache: { tag: "TIẾT KIỆM CHI PHÍ", title: "Cơ chế lưu kết quả mỗi lần tra tránh tra trùng", summary: "Áp dụng cho toàn bộ các công cụ trả theo lượt (Kalodata, DataForSEO, Apify).", bullets: ["Mỗi lần tra đều lưu lại kết quả kèm thời gian tra.", "Khi hỏi lại cùng nội dung còn hạn sẽ trả thẳng từ kho (0đ), chỉ gọi mới khi hết hạn hoặc người dùng yêu cầu làm mới."] },
+      soc_sheet: { tag: "SOCIAL DATA COLLECTION • ĐẦU VÀO", title: "Team Brand quản lý danh sách trên Google Sheet", summary: "Quy trình đơn giản cho team Brand/MKT không cần thao tác kỹ thuật.", bullets: ["Dán link bài KOC booking (kèm chi phí booking, tên chiến dịch, mã SP) hoặc danh sách kênh đối thủ / từ khoá / hashtag vào Google Sheet.", "Hệ thống tự đọc Sheet, quét dữ liệu và chụp lại chỉ số định kỳ (vài giờ/lần tuần đầu → 1 lần/ngày đến ngày 30)."] },
+      soc_platforms: { tag: "SOCIAL DATA COLLECTION • NỀN TẢNG", title: "Thu thập dữ liệu công khai đa nền tảng", summary: "Ưu tiên API miễn phí và công cụ tự dựng cho dữ liệu công khai.", bullets: ["YouTube: dùng API chính thức miễn phí (không cần KOC cấp quyền) lấy view, like, bình luận, lời thoại.", "TikTok công khai: yt-dlp + Playwright/Camoufox lấy caption, hashtag, nhạc, view, tim, cmt, share, save; KOC ruột nối TikTok Organic 0đ.", "Facebook & Instagram công khai: Instaloader + Playwright/Camoufox."] },
+      soc_ai_merge: { tag: "SOCIAL DATA COLLECTION • AI & GHÉP NỐI", title: "Phân tích video (Whisper / Gemini) & Tự nối dữ liệu nội bộ", summary: "Biến dữ liệu thô thành báo cáo hiệu quả và lắng nghe thị trường.", bullets: ["Whisper (0đ) bóc lời thoại thành chữ hoặc Gemini AI phân tích cả hình ảnh + lời thoại + hook 3s/selling point.", "AI tự chấm cảm xúc bình luận, chủ đề thảo luận, tín hiệu khủng hoảng cho @SocialListening.", "Tự nối với TikTok Business (Spark Ads) và TikTok Shop (Affiliate) nếu bài đó có chạy ads hoặc gắn giỏ."] },
+      soc_limits: { tag: "SOCIAL DATA COLLECTION • GIỚI HẠN", title: "Giới hạn dữ liệu công khai & Phương án dự phòng", summary: "Minh bạch ranh giới để hệ thống chạy ổn định và bền lâu.", bullets: ["Tool tự dựng chỉ đọc dữ liệu công khai (không đọc được nhóm Facebook kín hay trang cá nhân khoá bạn bè) và hợp mức quét vừa phải.", "Quét lượng rất lớn hàng loạt → bật dự phòng Apify.", "Nghe nhóm Facebook kín quy mô toàn thị trường Việt Nam → thuê YouNet / Kompa / Reputa."] },
+      off_status: { tag: "OFFLINE • HIỆN TRẠNG", title: "Đơn bán lẻ tại Nhanh.vn & Điều kiện phối hợp", summary: "Đã có dữ liệu đơn bán lẻ tại Nhanh.vn; cần sự phối hợp từ cửa hàng hoặc nền tảng POS.", bullets: ["Đội ngũ cửa hàng / retail-activation và phía POS cần thống nhất cách gắn mã kho, mã cửa hàng và nhãn sự kiện/booth.", "Từ đó mới ghép được lưu lượng khách, trải nghiệm tại quầy với doanh số bán lẻ."] },
+      off_qr: { tag: "OFFLINE • BOOTH & ACTIVATION", title: "Gắn mã sự kiện & QR Check-in / Khảo sát", summary: "Cách đo hiệu quả booth và phản hồi trực tiếp nhanh gọn nhất.", bullets: ["Đặt QR Check-in / Khảo sát nhanh 30 giây tại booth hoặc quầy kèm voucher định danh để nối về đơn bán lẻ trên Nhanh.vn.", "Kết hợp form báo cáo nhanh cuối ca cho nhân sự đứng booth (PG/PB)."] },
+      off_cam: { tag: "OFFLINE • FOOTFALL", title: "Camera đếm lưu lượng khách (Footfall)", summary: "Bổ sung khi cần đo tỷ lệ chuyển đổi từ lượng người vào cửa hàng thành đơn hàng.", bullets: ["Sử dụng camera đếm người có hỗ trợ xuất dữ liệu (như Hanet AI / Hikvision) theo khung giờ."] },
+      sum_pancake: {
+        tag: "KẾT NỐI THÊM 1/4",
+        title: "Setup đầy đủ Pancake",
+        summary: "Hoàn tất kết nối hai nhánh Pancake POS (bán hàng) và Pancake Chat (hội thoại Facebook) — khung kết nối đã chuẩn bị sẵn, hiện chờ setup đầy đủ để chạy thật.",
+        bullets: [
+          "Phục vụ nhóm @Sales (Pancake POS): Đồng bộ đơn hàng, sản phẩm, tồn kho, khách hàng từ các shop đang vận hành trên Pancake (4+ shop POS).",
+          "Phục vụ nhóm @CustomerInsight (Pancake Chat): Kéo ngay hội thoại Messenger và bình luận từ các Fanpage Facebook (4+ page) mà không phải chờ Meta duyệt app lâu.",
+          "Hiện trạng: Đã chuẩn bị xong phần khảo sát & quy trình kết nối; chỉ cần phía quản trị cấp quyền tài khoản Pancake để khảo sát dữ liệu thật và bật chạy tự động.",
+          "Lợi ích lớn nhất: Giải quyết ngay lỗ hổng tin nhắn & bình luận Facebook trong khi chờ Meta xác minh doanh nghiệp."
+        ]
+      },
+      sum_kalodata: {
+        tag: "KẾT NỐI THÊM 2/4",
+        title: "Setup đầy đủ Kalodata",
+        summary: "Nguồn dữ liệu thị trường TikTok Shop phủ 24 quốc gia — toàn bộ hệ thống tra cứu và cơ chế báo giá/lưu kho đã dựng xong, hiện đang ở chế độ thử (chưa chạy thật).",
+        bullets: [
+          "Phục vụ 4 nhóm cùng lúc: @MarketCompetitor (doanh số ngành, shop đối thủ, sản phẩm bán chạy, video/live nổi bật tại 24 nước), @Creator (hồ sơ KOC, doanh thu, tương tác, thông tin liên hệ), @Ecommerce & @CustomerInsight (bù đánh giá 1–5 sao sản phẩm và từ khoá mà TikTok Shop không mở API).",
+          "Cơ chế chống tra trùng (tiết kiệm chi phí): Mỗi lần tra đều lưu lại kết quả kèm ngày tra; lần sau hỏi lại nội dung còn hạn sẽ trả luôn từ kho (0đ).",
+          "Kiểm soát ngân sách: Hệ thống tự báo giá trước khi gọi API thật, có trần chi tiêu theo lượt và theo tháng để tránh vượt ngân sách.",
+          "Việc cần làm để chạy thật: Hoàn tất cấu hình tài khoản/quyền Kalodata, chạy thử 1 lượt xác nhận số liệu thật rồi mở cho team dùng chung."
+        ]
+      },
+      sum_google: {
+        tag: "KẾT NỐI THÊM 3/4",
+        title: "Kết nối bộ Google miễn phí",
+        summary: "Gom toàn bộ 4 nguồn dữ liệu chính thức miễn phí của Google để lấp đầy nhóm @Search, @SocialMedia và @Performance.",
+        table: {
+          headers: ["Nguồn Google", "Nhóm phục vụ", "Dữ liệu lấy về", "Yêu cầu để kết nối"],
+          rows: [
+            ["GA4", "@Search", "Lượng truy cập website, nguồn traffic, trang xem nhiều, thời gian ở lại, tỷ lệ thoát, sự kiện & chuyển đổi theo quốc gia.", "Quyền xem (Viewer/Admin) tài khoản GA4 của website."],
+            ["Google Search Console", "@Search", "Từ khoá thương hiệu & ngành hàng người dùng tìm để vào web, lượt hiển thị, lượt nhấp, CTR, thứ hạng trung bình theo trang & quốc gia.", "Quyền truy cập tài sản Search Console của website."],
+            ["YouTube (Data & Analytics)", "@SocialMedia, @Creator", "Kênh GoChek: lượt xem, thời gian xem, tỷ lệ giữ chân, bình luận, nhân khẩu học, tăng trưởng subscriber. Kênh KOC/đối thủ: lấy view, like, bình luận & lời thoại công khai miễn phí không cần KOC cấp quyền.", "Tài khoản Google quản trị kênh YouTube công ty (cho Analytics); API công khai miễn phí cho phần KOC/đối thủ."],
+            ["Google Ads & Keyword Planner", "@Performance, @Search", "Chi phí, chuyển đổi, ROAS các chiến dịch Google Ads; cộng thêm lượng tìm kiếm/tháng, độ cạnh tranh & CPC từ khoá theo quốc gia (Keyword Planner).", "Tài khoản Google Ads đang hoạt động (có chi tiêu để Keyword Planner trả số chính xác)."]
+          ]
+        }
+      },
+      sum_expand: {
+        tag: "KẾT NỐI THÊM 4/4",
+        title: "Mở rộng quyền nguồn hiện có & Phối hợp POS",
+        summary: "Các đầu việc mở rộng quyền/app trên những nền tảng GoChek đang có sẵn (Meta, Shopee, TikTok Shop) và phối hợp vận hành phía cửa hàng/POS.",
+        table: {
+          headers: ["Nền tảng / Bộ phận", "Cần bổ sung gì", "Dữ liệu sẽ mở khoá được"],
+          rows: [
+            ["Meta (Facebook & Instagram)", "Xác minh doanh nghiệp (Business Manager), liên kết Instagram với Fanpage và nộp duyệt app Meta.", "Bài đăng, tiếp cận, tương tác, bình luận & chỉ số tăng trưởng của Facebook Fanpage và Instagram (@SocialMedia)."],
+            ["Shopee (Loại app & Shop #3)", "Đăng ký thêm loại app Shopee riêng cho nhóm Affiliate/Video/Livestream; cấp quyền kết nối thêm cho shop Shopee thứ 3; xuất file Business Insights định kỳ từ Seller Centre.", "Dữ liệu Shopee Affiliate, Shopee Video, Shopee Livestream, đủ toàn bộ shop Shopee và báo cáo traffic/từ khoá nội sàn (@Ecommerce, @Creator)."],
+            ["Cửa hàng & Nền tảng POS (Offline)", "Phối hợp đội retail/activation & phía POS để tách mã kho/cửa hàng, gắn nhãn sự kiện/booth trên Nhanh.vn; triển khai QR Check-in/Khảo sát 30s kèm voucher & form báo cáo cuối ca PG/PB (tuỳ chọn camera đếm người).", "Đo được lưu lượng khách, hành vi trải nghiệm, phản hồi trực tiếp và chuyển đổi doanh số từng booth/cửa hàng (@Offline)."]
+          ]
+        }
+      },
+      paid_kalodata: {
+        tag: "TOOL NGOÀI 1/5",
+        title: "Kalodata",
+        summary: "Soi doanh số, sản phẩm, shop đối thủ, KOC, video, livestream & đánh giá TikTok Shop tại 24 quốc gia.",
+        bullets: [
+          "Dữ liệu lấy được: Xếp hạng và chi tiết doanh số sản phẩm, shop, KOC, video, livestream, từ khoá và bình luận/đánh giá 1–5 sao sản phẩm TikTok Shop.",
+          "Phục vụ nhóm: @MarketCompetitor, @Creator, @Ecommerce và @CustomerInsight.",
+          "Chi phí ước tính: Trả theo lượt tra (~2.600đ/điểm, ~260đ/100 dòng xếp hạng, miễn phí khi xem lại dữ liệu đã lưu).",
+          "Cách tối ưu: Đã cài sẵn cơ chế báo giá trước khi gọi và lưu lại mỗi lần tra để tránh tra trùng."
+        ]
+      },
+      paid_dataforseo: {
+        tag: "TOOL NGOÀI 2/5",
+        title: "DataForSEO",
+        summary: "Thay thế API đắt đỏ của Ahrefs/Semrush và bổ sung Keyword Planner, Google Trends, Google Search đa quốc gia.",
+        bullets: [
+          "Dữ liệu lấy được: Lượng tìm kiếm từ khoá (volume), độ khó (KD), CPC, từ khoá đối thủ đang lên top, ước tính traffic website đối thủ, backlink, Google Trends và kết quả Google Search theo từng quốc gia.",
+          "Phục vụ nhóm: @Search và @MarketCompetitor.",
+          "Chi phí ước tính: Trả theo lượt dùng thật (~20–50 USD/tháng tuỳ tần suất tra, nạp tối thiểu ~50 USD dùng dần; rẻ hơn 10–30 lần mua gói Enterprise của Ahrefs/Semrush).",
+          "Cách tối ưu: Lưu lại toàn bộ kết quả đã tra theo từng từ khoá/domain/quốc gia để không bị trừ tiền lặp lại."
+        ]
+      },
+      paid_gemini: {
+        tag: "TOOL NGOÀI 3/5",
+        title: "Model AI của Gemini",
+        summary: "Phân tích trực tiếp cả lời thoại + hình ảnh + hook/selling point video Ads, KOC và đối thủ.",
+        bullets: [
+          "Dữ liệu lấy được: Tóm tắt kịch bản, lời thoại, chữ chạy trên màn hình, cảnh quay, hook 3 giây đầu, selling point chính và đánh giá chất lượng nội dung.",
+          "Phục vụ nhóm: @Performance, @Creator và @MarketCompetitor.",
+          "Chi phí ước tính: Trả theo dung lượng/phút video xử lý (chi phí thấp, chỉ chạy khi cần phân tích sâu).",
+          "Cách tối ưu: Dùng Whisper (0đ) để bóc lời thoại số lượng lớn; chỉ gửi qua Gemini AI các video cần phân tích sâu cả hình ảnh lẫn âm thanh."
+        ]
+      },
+      paid_apify: {
+        tag: "TOOL NGOÀI 4/5",
+        title: "Apify (Tuỳ chọn / Dự phòng)",
+        summary: "Soi Meta Ads Library / TikTok Creative Center hoặc chạy dự phòng khi quét số lượng rất lớn trên TikTok/FB/IG.",
+        bullets: [
+          "Dữ liệu lấy được: Mẫu quảng cáo đang chạy của đối thủ (hình ảnh, video, caption, CTA, thời gian chạy) và bài đăng/bình luận công khai số lượng lớn trên TikTok, Facebook, Instagram.",
+          "Phục vụ nhóm: @MarketCompetitor, @SocialListening và @Creator.",
+          "Chi phí ước tính: Trả theo lượt (~vài USD đến ~30–50 USD/tháng tuỳ khối lượng quét).",
+          "Cách tối ưu: Ưu tiên dùng tool tự dựng (0đ) ở mức vừa phải cho Brand; chỉ bật Apify khi quét hàng loạt hoặc soi Ads Library và lưu lại kết quả tránh tra trùng."
+        ]
+      },
+      paid_younet: {
+        tag: "TOOL NGOÀI 5/5",
+        title: "YouNet / Kompa / Reputa",
+        summary: "Giải pháp Social Listening toàn thị trường Việt Nam khi cần quy mô lớn.",
+        bullets: [
+          "Dữ liệu lấy được: Lượt nhắc thương hiệu & đối thủ trên toàn mạng xã hội VN (bao gồm cả các nhóm Facebook kín, diễn đàn, báo chí), tỷ trọng thảo luận (SOV), cảm xúc và cảnh báo khủng hoảng.",
+          "Phục vụ nhóm: @SocialListening và @MarketCompetitor.",
+          "Chi phí ước tính: Gói thuê bao theo tháng/năm (từ vài triệu đến vài chục triệu/tháng tuỳ gói).",
+          "Khi nào nên dùng: Chỉ thuê khi Brand có nhu cầu theo dõi nhóm Facebook kín quy mô toàn thị trường mà tool tự dựng công khai không thể đọc được."
+        ]
+      },
+      sh_social: {
+        tag: "SELF-HOST 1/7",
+        title: "Social Data Collection",
+        summary: "Tool tự dựng nối với Google Sheet của Brand (dùng YouTube API miễn phí + yt-dlp, Instaloader, Playwright/Camoufox).",
+        bullets: [
+          "Cách team Brand dùng: Dán link bài KOC booking (chi phí, chiến dịch, mã SP) hoặc kênh đối thủ / từ khoá / hashtag vào Google Sheet; hệ thống tự quét và chụp chỉ số định kỳ đến ngày 30.",
+          "Dữ liệu đầu ra: Caption, hashtag, nhạc, lượt xem, tim, bình luận, chia sẻ, lượt lưu và toàn bộ bình luận công khai; tự nối với TikTok Business (Spark Ads) & TikTok Shop (Affiliate).",
+          "Chi phí & giới hạn: 0đ bản quyền trên máy chủ sẵn có (nếu quét nhiều có thể thêm proxy ~10–30 USD/tháng); chỉ đọc dữ liệu công khai, không đọc được nhóm Facebook kín."
+        ]
+      },
+      sh_whisper: {
+        tag: "SELF-HOST 2/7",
+        title: "Whisper",
+        summary: "Chạy trực tiếp trên máy chủ công ty để tự động bóc lời thoại video Ads, KOC, đối thủ thành văn bản (0đ).",
+        bullets: [
+          "Cách sử dụng: Tự động tách âm thanh từ video quảng cáo, video KOC booking hoặc video đối thủ và chuyển thành văn bản tiếng Việt/Anh chính xác.",
+          "Dữ liệu đầu ra: Toàn văn lời thoại (transcript) gắn với từng video để AI đối chiếu selling point, hook và chủ đề.",
+          "Chi phí & giới hạn: 0đ hoàn toàn; chỉ đọc âm thanh (nếu cần phân tích cảnh quay & chữ trên màn hình thì dùng Gemini AI)."
+        ]
+      },
+      sh_searxng: {
+        tag: "SELF-HOST 3/7",
+        title: "SearXNG",
+        summary: "Công cụ tìm kiếm Google Search tự dựng (0đ) trả kết quả sạch cho Brand và AI tra cứu thị trường, đối thủ.",
+        bullets: [
+          "Cách sử dụng: Đóng vai trò cổng tìm kiếm trung gian giúp team Brand và AI tự động search từ khoá, tin tức, review sản phẩm theo từng quốc gia.",
+          "Dữ liệu đầu ra: Danh sách website top Google, tiêu đề, mô tả, đường dẫn bài báo/trang bán hàng đối thủ.",
+          "Chi phí & giới hạn: 0đ bản quyền; không giới hạn quota như Google Custom Search API."
+        ]
+      },
+      sh_trendspy: {
+        tag: "SELF-HOST 4/7",
+        title: "trendspy",
+        summary: "Thư viện tự dựng (0đ) lấy dữ liệu xu hướng Google Trends theo quốc gia, có lưu lại tránh tra trùng.",
+        bullets: [
+          "Cách sử dụng: Khi Brand hoặc AI cần kiểm tra độ nóng của từ khoá/chủ đề theo từng nước và khoảng thời gian.",
+          "Dữ liệu đầu ra: Biểu đồ mức độ quan tâm theo thời gian (0–100), phân bố theo vùng miền/quốc gia và từ khoá đang tăng đột biến.",
+          "Chi phí & giới hạn: 0đ; hợp mức tra cứu vừa phải của Brand (nếu chạy hàng loạt quá nhanh có thể bị Google tạm chặn IP, khi đó dự phòng qua DataForSEO)."
+        ]
+      },
+      sh_crawl4ai: {
+        tag: "SELF-HOST 5/7",
+        title: "Crawl4AI",
+        summary: "Tự dựng (0đ) để tự động đọc nội dung trang web, trang sản phẩm và bài PR của đối thủ.",
+        bullets: [
+          "Cách sử dụng: Nhận đường dẫn website/landing page/bài báo đối thủ từ Google Sheet hoặc từ SearXNG để tự động trích xuất nội dung.",
+          "Dữ liệu đầu ra: Văn bản sạch (bỏ quảng cáo, menu thừa) về thông số sản phẩm, giá bán, chương trình khuyến mãi và thông điệp định vị của đối thủ.",
+          "Chi phí & giới hạn: 0đ bản quyền; chạy mượt trên máy chủ sẵn có của công ty."
+        ]
+      },
+      sh_changedetect: {
+        tag: "SELF-HOST 6/7",
+        title: "Changedetection.io",
+        summary: "Tự dựng (0đ) theo dõi website đối thủ, tự động báo tin ngay khi đổi giá, đổi khuyến mãi hoặc ra sản phẩm mới.",
+        bullets: [
+          "Cách sử dụng: Nhập danh sách link trang chủ, trang sản phẩm hoặc bảng giá của đối thủ vào công cụ để theo dõi định kỳ hằng ngày.",
+          "Dữ liệu đầu ra: Tự động chụp và tô sáng phần thay đổi (giá mới, banner khuyến mãi mới, sản phẩm mới) và gửi thông báo về nhóm chat.",
+          "Chi phí & giới hạn: 0đ bản quyền; giúp team Brand nắm biến động giá đối thủ gần như tức thì."
+        ]
+      },
+      sh_pdf: {
+        tag: "SELF-HOST 7/7",
+        title: "Kho đọc PDF báo cáo ngành",
+        summary: "Lưu trữ toàn bộ file PDF báo cáo thị trường (0đ) để AI tra cứu và trích dẫn số liệu chính xác.",
+        bullets: [
+          "Cách sử dụng: Team Brand/MKT tải các file PDF báo cáo ngành (Statista, Metric, Q&Me, Cimigo, Decision Lab...) vào thư mục chung.",
+          "Dữ liệu đầu ra: AI tự đọc, tìm kiếm và trích dẫn đúng số liệu quy mô thị trường, thị phần, hành vi người tiêu dùng kèm nguồn báo cáo.",
+          "Chi phí & giới hạn: 0đ; dữ liệu nội bộ, đảm bảo AI không bịa số liệu thị trường."
+        ]
+      }
+    };
+
+    function openInfoPopup(infoKey) {
+      const item = INFO_POPUPS[infoKey];
+      if (!item) return;
+      document.getElementById("popupTag").textContent = item.tag;
+      document.getElementById("popupTitle").textContent = item.title;
+
+      let html = `<div class="popup-summary">${item.summary}</div>`;
+      if (item.bullets && item.bullets.length) {
+        html += `<div class="popup-bullets">${item.bullets.map(b => `<div class="popup-bullet-item">• ${b}</div>`).join("")}</div>`;
+      }
+      if (item.table && item.table.headers && item.table.rows) {
+        const ths = item.table.headers.map(h => `<th>${h}</th>`).join("");
+        const trs = item.table.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        html += `<table class="popup-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+
+      document.getElementById("popupBody").innerHTML = html;
+      document.getElementById("popupOverlay").classList.add("open");
+    }
+
+    function closePopup() {
+      document.getElementById("popupOverlay").classList.remove("open");
+    }
+
+    let currentSlide = 0;
+    const totalSlides = document.querySelectorAll(".slide").length;
+
+    function renderDots() {
+      const dotsEl = document.getElementById("progressDots");
+      dotsEl.innerHTML = Array.from({ length: totalSlides }).map((_, idx) => `
+        <div class="dot ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})" title="Slide ${idx + 1}"></div>
+      `).join("");
+    }
+
+    function formatSlideNum(n) {
+      return n < 10 ? `0${n}` : `${n}`;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      document.querySelectorAll(".slide").forEach((s, idx) => {
+        s.classList.toggle("active", idx === currentSlide);
+      });
+      document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
+        btn.classList.toggle("current-tab", Number(btn.dataset.nav) === currentSlide);
+      });
+      document.getElementById("slideCounter").textContent = `${formatSlideNum(currentSlide + 1)} / ${formatSlideNum(totalSlides)}`;
+      renderDots();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePopup();
+        return;
+      }
+      if (document.getElementById("popupOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateStaticLogos();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
