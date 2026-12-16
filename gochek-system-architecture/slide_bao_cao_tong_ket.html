@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Tổng Kết Dự Án Data &amp; MCP GoChek</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f7;
+      --bg-hover: #efefef;
+      --text: #111111;
+      --text-secondary: #262626;
+      --text-muted: #525252;
+      --border: #d4d4d4;
+      --border-strong: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slides-container { width: 100vw; height: 100vh; position: relative; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 32px 52px 74px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      overflow: hidden;
+    }
+
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 12px;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .slide-step {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .slide-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      min-height: 0;
+      padding: 10px 0 22px;
+    }
+
+    /* COVER SLIDE */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 28px 40px;
+      background: var(--bg-subtle);
+      gap: 16px;
+      position: relative;
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border-strong);
+      padding: 5px 14px;
+      border-radius: 99px;
+      width: fit-content;
+      background: #fff;
+    }
+
+    .cover-meta { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+
+    .cover-main-title {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+      max-width: 1080px;
+    }
+
+    .cover-sub {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 1020px;
+      line-height: 1.48;
+    }
+
+    /* FLOW BAR */
+    .context-flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .context-pill {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .context-pill.highlight {
+      border: 1.5px solid var(--border-strong);
+      background: var(--text);
+      color: #fff;
+    }
+
+    .context-arrow { font-size: 15px; color: var(--text-muted); font-weight: 700; }
+
+    /* GRIDS & MINIMAL BOXES */
+    .boxes-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .boxes-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .boxes-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .boxes-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+    .min-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+
+    .min-box:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .min-box.dark-accent { border: 2px solid var(--border-strong); background: var(--bg-subtle); }
+
+    .min-box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .min-box-code {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .min-box-open {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .min-box:hover .min-box-open,
+    .milestone-banner:hover .min-box-open {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .min-box-title { font-size: 17.5px; font-weight: 800; color: var(--text); line-height: 1.28; }
+    .min-box-kpi { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+    .min-box-sub { font-size: 14.5px; color: #222222; line-height: 1.52; }
+
+    .min-box.compact { padding: 12px 14px; gap: 6px; }
+    .min-box.compact .min-box-title { font-size: 14.5px; }
+    .min-box.compact .min-box-sub { font-size: 12.4px; line-height: 1.36; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .mini-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-pill.solid { background: #111111; color: #ffffff; border-color: #111111; }
+    .mini-pill.dashed { background: #ffffff; border-style: dashed; color: var(--text-secondary); }
+
+    .milestone-banner {
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .milestone-banner:hover { background: var(--bg-hover); transform: translateY(-1px); }
+
+    /* SLIDE 2: MINDMAP */
+    .mindmap-viewport {
+      flex: 1;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .mindmap-viewport.dragging { cursor: grabbing; }
+
+    .mindmap-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 24px;
+      min-width: max-content;
+      transform-origin: 0 0;
+    }
+
+    .zoom-toolbar {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .zoom-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+    .zoom-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); min-width: 44px; text-align: center; }
+
+    #archSvgOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .arch-layer-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      position: relative;
+      z-index: 2;
+      padding-right: 16px;
+      border-right: 1.5px dashed #cccccc;
+    }
+    .arch-layer-col:last-child { border-right: none; padding-right: 0; }
+    .arch-layer-col.gate-divider { border-right: 2px solid #111111; padding-right: 16px; }
+    .arch-layer-col.gate-divider .layer-group-frame {
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .layer-col-header {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 2px;
+    }
+    .layer-group-frame {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .layer-group-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .mm-node-row { display: flex; align-items: center; gap: 0; position: relative; }
+
+    .arch-node {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 10px;
+      min-width: 185px;
+      cursor: pointer;
+      transition: background 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+    .arch-node:hover { background: var(--bg-hover); transform: translateY(-1.5px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10); }
+    .arch-node.expanded { background: var(--text); color: #ffffff; }
+    .arch-node-title { font-size: 12.6px; font-weight: 800; line-height: 1.25; }
+    .arch-node-sub { font-size: 10.8px; color: var(--text-secondary); margin-top: 2px; }
+    .arch-node.expanded .arch-node-sub { color: #cccccc; }
+    .arch-node-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+    .arch-node.expanded .arch-node-badge { border-color: #ffffff; background: #ffffff; color: var(--text); transform: rotate(180deg); }
+
+    /* Custom topology: 15 sources + Zero Trust wrapper + Hero nodes + Ops row */
+    .l1-sources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .src-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .src-pill:hover { background: var(--bg-hover); border-color: var(--text); }
+    .src-pill .src-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .l1-hub-frame {
+      margin-top: 8px;
+      border-style: dashed !important;
+      border-color: #cbd5e1 !important;
+      background: #fafafa !important;
+    }
+    .zt-zone {
+      position: relative;
+      border: 2px dashed rgba(249, 115, 22, 0.55);
+      border-radius: 16px;
+      background: rgba(249, 115, 22, 0.045);
+      padding: 32px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+      flex-shrink: 0;
+    }
+    .zt-badge {
+      position: absolute;
+      top: -11px;
+      left: 16px;
+      background: #fff7ed;
+      border: 1.5px solid rgba(234, 88, 12, 0.65);
+      color: #c2410c;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+    .zt-main-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 54px;
+      position: relative;
+      z-index: 2;
+    }
+    .zt-col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .zt-ops-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(234, 88, 12, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+    .arch-node.hero-node {
+      width: 272px;
+      padding: 11px 13px;
+      border-width: 2px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    #col-l3-pg .arch-node { width: 272px; }
+    .zt-ops-row .arch-node { width: 256px; }
+    #col-l4 .arch-node { width: 276px; }
+    #col-l34 .arch-node, #col-l4-app .arch-node { width: 244px; }
+    .arch-node.hero-node .arch-node-title { font-size: 14px; }
+    .arch-node.hero-node .arch-node-sub { font-size: 11.4px; }
+
+    .mm-children-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      position: relative;
+      max-width: 0;
+      max-height: 0;
+      margin-left: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateX(-12px) scale(0.96);
+      transform-origin: left center;
+      transition:
+        max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mm-children-col.open {
+      margin-left: 22px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+    .mm-children-col.open .mm-child-row {
+      animation: sproutSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .mm-children-col.open .mm-child-row:nth-child(2) { animation-delay: 35ms; }
+    .mm-children-col.open .mm-child-row:nth-child(3) { animation-delay: 70ms; }
+    .mm-children-col.open .mm-child-row:nth-child(4) { animation-delay: 105ms; }
+    .mm-child-row { display: flex; align-items: center; width: 321px; padding: 2px 6px 2px 0; flex-shrink: 0; }
+    .mm-child-box {
+      background: #ffffff;
+      border: 1.3px solid #555555;
+      border-radius: 7px;
+      padding: 6px 10px;
+      width: 315px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .mm-child-box:hover { border-color: #000000; background: var(--bg-hover); transform: translateX(3px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .mm-child-text { font-size: 11.8px; font-weight: 600; line-height: 1.3; }
+    .mm-child-action { font-size: 10px; font-weight: 700; padding: 2px 6px; border: 1px solid var(--border); border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+
+    @keyframes sproutSpring {
+      0% { opacity: 0; transform: translateX(-14px) scale(0.94); }
+      70% { opacity: 1; transform: translateX(2px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* STACK LOGOS */
+    .stack-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .arch-node.expanded .stack-logo { border-color: rgba(255, 255, 255, 0.32); }
+    .stack-logo.lg { width: 34px; height: 34px; border-radius: 8px; }
+    .stack-logo svg { width: 17px; height: 17px; display: block; }
+    .stack-logo.lg svg { width: 20px; height: 20px; }
+    .stack-logo-group { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .node-left-wrap { display: flex; align-items: center; gap: 9px; }
+    .title-with-logo { display: flex; align-items: center; gap: 9px; }
+
+    /* 16-SOURCE COMPACT GRID (SLIDE 3) */
+    .sources-grid-16 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .src-card {
+      background: #ffffff;
+      border: 1.4px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .src-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--text);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+    .src-card.hub-card {
+      border-style: dashed;
+      background: #fafafa;
+    }
+    .src-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .src-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .src-card-meta {
+      font-size: 12.5px;
+      color: #262626;
+      line-height: 1.4;
+    }
+    .src-card-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .context-pill.clickable { cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    .context-pill.clickable:hover { border-color: var(--text); background: var(--bg-hover); }
+
+    /* FLOATING BOTTOM CONTROLS */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 99px;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--bg-hover); border-color: var(--border); }
+    .nav-btn.current-tab { background: var(--text); color: #fff; border-color: var(--text); }
+    .nav-indicator { font-size: 11.5px; font-weight: 800; color: var(--text-secondary); padding: 0 5px; white-space: nowrap; }
+    .progress-dots { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.2s; }
+    .dot.active { width: 18px; border-radius: 99px; background: var(--text); }
+
+    /* POPUP MODAL */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .popup-overlay.open { display: flex; animation: fadePopup 0.18s ease; }
+    .popup-card {
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      max-width: 1020px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      user-select: text;
+    }
+    .popup-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .popup-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .popup-title { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .popup-close {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .popup-close:hover { background: var(--text); color: #fff; }
+    .popup-summary {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--border-strong);
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.52;
+      margin-bottom: 14px;
+    }
+    .popup-bullets { display: flex; flex-direction: column; gap: 8px; }
+    .popup-bullet-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 15px;
+      background: #fff;
+      font-size: 14.8px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .popup-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.8px; }
+    .popup-table th, .popup-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; line-height: 1.4; }
+    .popup-table th { background: var(--bg-subtle); font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); }
+
+    @keyframes fadePopup { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* COVER MINIMAL KPI GRID (SLIDE 1) */
+    .cover-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .cover-kpi-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .cover-kpi-tile:hover {
+      border-color: var(--text);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    .cover-kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .cover-kpi-num {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .cover-kpi-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* FEATURE CARDS WITH WHY + BULLETS (SLIDE 4+) */
+    .feature-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    .feature-box.dark-accent { border-color: var(--border-strong); }
+    .feature-box:hover {
+      border-color: var(--text);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+    .feature-why {
+      font-size: 14.5px;
+      color: #111111;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--border-strong);
+      padding: 9px 13px;
+      border-radius: 0 6px 6px 0;
+      line-height: 1.5;
+    }
+    .feature-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #222222;
+    }
+    .feature-list strong { color: var(--text); }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-heading-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .card-heading {
+      font-size: 20px;
+      font-weight: 900;
+      color: #111111;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .card-heading.sm {
+      font-size: 18px;
+    }
+    .card-sub-meta {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #333333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-box[onclick] {
+      padding: 24px 26px;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .feature-box[onclick] .feature-why {
+      font-size: 16px;
+      line-height: 1.55;
+      padding: 12px 15px;
+    }
+    .feature-box[onclick]:hover .min-box-open {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* BACKUP BRANCHING FLOW DIAGRAM (SLIDE 7) */
+    .bk-flow-wrap {
+      display: grid;
+      grid-template-columns: 1fr 40px 1.15fr 68px 1.6fr;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      gap: 0;
+    }
+    .bk-stage {
+      background: #ffffff;
+      border: 1.6px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .bk-stage:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09); border-color: #000000; }
+    .bk-step-pill {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #111111;
+      color: #ffffff;
+    }
+    .bk-step-pill.branch-a { background: #1e293b; }
+    .bk-step-pill.branch-b { background: #c2410c; }
+    .bk-arrow-h {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+    }
+    .bk-fork-svg {
+      width: 68px;
+      height: 220px;
+      display: block;
+      overflow: visible;
+    }
+    .bk-branches {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bk-branch-card {
+      background: #ffffff;
+      border: 1.6px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .bk-branch-card.r2-card { border-color: #ea580c; background: #fffbf7; }
+    .bk-branch-card:hover { transform: translateX(3px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09); }
+
+    /* SECURITY ZERO TRUST GATE DIAGRAM (SLIDE 8) */
+    .sec-flow-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 38px 1.25fr 68px 1.45fr;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      gap: 0;
+    }
+    .sec-gate-box {
+      background: #fffbf7;
+      border: 2px solid #ea580c;
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.10);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    .sec-gate-box:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(234, 88, 12, 0.16); }
+    .sec-fork-4 {
+      width: 68px;
+      height: 224px;
+      display: block;
+      overflow: visible;
+    }
+    .sec-targets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sec-target-pill {
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sec-target-pill:hover { transform: translateX(3px); border-color: #000000; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .sec-target-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: #262626;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* STATIC NON-CLICKABLE CARDS (SLIDES 4-9) */
+    .feature-box:not([onclick]),
+    .min-box:not([onclick]),
+    .milestone-banner:not([onclick]),
+    .bk-stage:not([onclick]),
+    .bk-branch-card:not([onclick]),
+    .sec-gate-box:not([onclick]),
+    .sec-target-pill:not([onclick]) {
+      cursor: default;
+    }
+    .feature-box:not([onclick]):hover,
+    .min-box:not([onclick]):hover,
+    .milestone-banner:not([onclick]):hover,
+    .bk-stage:not([onclick]):hover,
+    .bk-branch-card:not([onclick]):hover,
+    .sec-gate-box:not([onclick]):hover,
+    .sec-target-pill:not([onclick]):hover {
+      transform: none;
+      box-shadow: none;
+      background: #ffffff;
+    }
+    .bk-branch-card.r2-card:not([onclick]):hover,
+    .sec-gate-box:not([onclick]):hover {
+      background: #fffbf7;
+    }
+    .milestone-banner:not([onclick]):hover {
+      background: var(--bg-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="slides-container">
+
+    <!-- =================================================================
+         SLIDE 01: TRANG BÌA & CHỈ SỐ TỔNG KẾT
+         ================================================================= -->
+    <section class="slide active" data-index="0">
+      <div class="cover-center">
+        <div class="cover-top-bar">
+          <span class="cover-tag">BÁO CÁO TỔNG KẾT DỰ ÁN · 16/12/2026</span>
+          <span class="cover-meta">Thời gian triển khai: 03/11 → 16/12/2026 (khảo sát API từ 24/10/2026)</span>
+        </div>
+
+        <h1 class="cover-main-title">
+          Báo Cáo Tổng Kết Dự Án Data &amp; MCP GoChek
+        </h1>
+
+        <p class="cover-sub">
+          Hệ thống dữ liệu tập trung, cổng MCP và hạ tầng vận hành tự động cho toàn công ty.
+        </p>
+
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_sources')">
+            <div class="cover-kpi-label">NGUỒN DỮ LIỆU</div>
+            <div class="cover-kpi-num">15</div>
+            <div class="cover-kpi-unit">Nguồn đồng bộ tự động 24/7</div>
+          </div>
+
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_warehouse')">
+            <div class="cover-kpi-label">KHO DỮ LIỆU</div>
+            <div class="cover-kpi-num">771</div>
+            <div class="cover-kpi-unit">Bảng · 22 schema · ~24,8M dòng</div>
+          </div>
+
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_workflows')">
+            <div class="cover-kpi-label">WORKFLOW TỰ ĐỘNG</div>
+            <div class="cover-kpi-num">248</div>
+            <div class="cover-kpi-unit">231 đang bật · 69 thư mục</div>
+          </div>
+
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_mcp')">
+            <div class="cover-kpi-label">CỔNG MCP &amp; TOOL</div>
+            <div class="cover-kpi-num">57 / 686</div>
+            <div class="cover-kpi-unit">Cổng Gateway &amp; công cụ AI</div>
+          </div>
+
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_portal')">
+            <div class="cover-kpi-label">LƯỢT GỌI MCP</div>
+            <div class="cover-kpi-num">24.354</div>
+            <div class="cover-kpi-unit">Thực tế qua Portal (01/12 → 16/12)</div>
+          </div>
+
+          <div class="cover-kpi-tile" onclick="openInfoPopup('cov_ops_backup')">
+            <div class="cover-kpi-label">ĐỘ TIN CẬY &amp; SAO LƯU</div>
+            <div class="cover-kpi-num">100%</div>
+            <div class="cover-kpi-unit">Đối soát API · Backup R2 03:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 02: SƠ ĐỒ KIẾN TRÚC 4 LỚP TƯƠNG TÁC
+         ================================================================= -->
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 02 / 09 — SƠ ĐỒ KIẾN TRÚC TỔNG THỂ HỆ THỐNG</div>
+          <h2 class="slide-title">Sơ Đồ Hệ Thống — Kéo, Zoom &amp; Ấn Vào Từng Khối Để Bung Chi Tiết</h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="popup-close" onclick="expandAllTreeNodes()">+ Bung toàn bộ</button>
+          <button class="popup-close" onclick="collapseAllTreeNodes()">− Thu gọn</button>
+          <button class="popup-close" onclick="resetZoomAndPan()">Đặt lại khung nhìn</button>
+        </div>
+      </div>
+
+      <div class="slide-body" style="padding: 6px 0;">
+        <div class="mindmap-viewport" id="mmViewport">
+          <div class="mindmap-canvas" id="mmCanvas">
+            <svg id="archSvgOverlay" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <div class="arch-layer-col" id="col-l1" style="min-width: 290px;">
+              <div class="layer-col-header">LỚP 01 • ĐẦU API ĐA KÊNH</div>
+              <div class="layer-group-frame" id="l1-main-frame">
+                <div class="layer-group-label">15 NGUỒN DỮ LIỆU ĐỘC LẬP</div>
+                <div class="l1-sources-grid">
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_tts')"><span class="src-dot" style="background:#111111;"></span>TikTok Shop · GoChek</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_tts')"><span class="src-dot" style="background:#111111;"></span>TikTok Shop · Mall</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_spe_base')"><span class="src-dot" style="background:#ea580c;"></span>Shopee · Store</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_spe_base')"><span class="src-dot" style="background:#ea580c;"></span>Shopee · Chính Hãng</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_spe_ams')"><span class="src-dot" style="background:#f97316;"></span>Shopee Affiliate</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_spe_live')"><span class="src-dot" style="background:#fb923c;"></span>Shopee Livestream</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_spe_video')"><span class="src-dot" style="background:#fdba74;"></span>Shopee Video</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_ttb')"><span class="src-dot" style="background:#0f172a;"></span>TikTok Business</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_org')"><span class="src-dot" style="background:#334155;"></span>TikTok Organic (6)</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_fb')"><span class="src-dot" style="background:#2563eb;"></span>Facebook Ads</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_nhanh')"><span class="src-dot" style="background:#0284c7;"></span>Nhanh.vn POS</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_yt')"><span class="src-dot" style="background:#dc2626;"></span>YouTube API</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_ga4')"><span class="src-dot" style="background:#d97706;"></span>Google GA4</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_gsc')"><span class="src-dot" style="background:#16a34a;"></span>Search Console</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_gads')"><span class="src-dot" style="background:#1d4ed8;"></span>Google Ads</button>
+                </div>
+              </div>
+              <div class="layer-group-frame l1-hub-frame" id="l1-hub-frame">
+                <div class="layer-group-label" style="color:#64748b;">NHÁNH PHỤ TRỰC TIẾP → mcp-n8n</div>
+                <div id="mount-l1_hub"></div>
+              </div>
+            </div>
+
+            <div class="zt-zone" id="zt-zone">
+              <div class="zt-badge">CLOUDFLARE ZERO TRUST ACCESS · HẠ TẦNG NỘI BỘ MAC MINI</div>
+              <div class="zt-main-row" id="zt-main-row">
+                <div class="arch-layer-col" id="col-l2">
+                  <div class="layer-col-header">LỚP 02 • TRUNG GIAN ĐIỀU PHỐI</div>
+                  <div class="zt-col-stack">
+                    <div id="mount-l2_data"></div>
+                  </div>
+                </div>
+
+                <div class="arch-layer-col" id="col-l3-pg">
+                  <div class="layer-col-header">LỚP 03A • KHO DỮ LIỆU</div>
+                  <div class="zt-col-stack">
+                    <div id="mount-l3_backup"></div>
+                    <div id="mount-l3_pg"></div>
+                  </div>
+                </div>
+
+                <div class="arch-layer-col" id="col-l3-mcp">
+                  <div class="layer-col-header">LỚP 03B • CỤM MCP QUA n8n</div>
+                  <div class="zt-col-stack">
+                    <div id="mount-l3_mcp"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="zt-ops-row">
+                <div id="mount-l4_ops"></div>
+                <div id="mount-l4_tg"></div>
+              </div>
+            </div>
+
+            <div class="arch-layer-col gate-divider" id="col-l34">
+              <div class="layer-col-header">CỔNG PHÂN QUYỀN TẬP TRUNG</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">GOOGLE OAUTH · LOG · RATE LIMIT</div>
+                <div id="mount-l34_portal"></div>
+              </div>
+            </div>
+
+            <div class="arch-layer-col" id="col-l4">
+              <div class="layer-col-header">LỚP 04 • USE RESOURCES</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">4 PHÒNG BAN KHAI THÁC</div>
+                <div id="mount-l4_cskh"></div>
+                <div id="mount-l4_mkt"></div>
+                <div id="mount-l4_kt"></div>
+                <div id="mount-l4_brand"></div>
+              </div>
+            </div>
+
+            <div class="arch-layer-col" id="col-l4-app">
+              <div class="layer-col-header">ỨNG DỤNG ĐẦU CUỐI</div>
+              <div class="layer-group-frame">
+                <div class="layer-group-label">CSKH REALTIME</div>
+                <div id="mount-l4_inbox"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zoom-toolbar">
+            <button class="zoom-btn" onclick="stepZoom(-0.15)" title="Thu nhỏ">−</button>
+            <span class="zoom-label" id="zoomLabel">100%</span>
+            <button class="zoom-btn" onclick="stepZoom(0.15)" title="Phóng to">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 03: TOÀN BỘ 15 NGUỒN DỮ LIỆU ĐỘC LẬP & SELFHOST HUB
+         ================================================================= -->
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 03 / 09 — TOÀN BỘ NGUỒN DỮ LIỆU &amp; RESEARCH HUB</div>
+          <h2 class="slide-title">15 Nguồn Dữ Liệu Độc Lập &amp; Selfhost Hub — Bấm Từng Nguồn Để Xem Chi Tiết</h2>
+        </div>
+        <span class="slide-hint">Ấn từng thẻ để mở popup độ phủ API, số bảng &amp; cổng MCP tương ứng</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="context-flow-bar">
+          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_sources')">15 Nguồn chạy 24/7 ↗</span>
+          <span class="context-arrow">·</span>
+          <span class="context-pill clickable" onclick="openInfoPopup('cov_warehouse')">22 Schema · 771 Bảng · ~24,8M dòng ↗</span>
+          <span class="context-arrow">·</span>
+          <span class="context-pill clickable" onclick="openInfoPopup('l2_n8n')">data-n8n: 248 WF (231 bật) ↗</span>
+          <span class="context-arrow">·</span>
+          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_mcp')">57 MCP Gateway · 686 Công cụ ↗</span>
+        </div>
+
+        <div class="sources-grid-16">
+          <div class="src-card" onclick="openInfoPopup('cov_tts')">
+            <div class="src-card-top"><span data-stack-logos="tiktok_shop"></span><span class="src-card-badge">13 MCP</span></div>
+            <div class="src-card-title">01. TikTok Shop · GOCHEK</div>
+            <div class="src-card-meta">83/147 API · 3 kho · Đơn, tài chính, hành trình giao, CSKH</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_tts')">
+            <div class="src-card-top"><span data-stack-logos="tiktok_shop"></span><span class="src-card-badge">Chung 13 MCP</span></div>
+            <div class="src-card-title">02. TikTok Shop · Mall</div>
+            <div class="src-card-meta">83/147 API · 2 kho · Fulfillment, Video 2, hậu mãi Mall</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_spe_base')">
+            <div class="src-card-top"><span data-stack-logos="shopee"></span><span class="src-card-badge">12 MCP</span></div>
+            <div class="src-card-title">03. Shopee · Store</div>
+            <div class="src-card-meta">App 2050341 · 58+2 API · Lịch sử từ 2022, 130+ phí</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_spe_base')">
+            <div class="src-card-top"><span data-stack-logos="shopee"></span><span class="src-card-badge">Chung 12 MCP</span></div>
+            <div class="src-card-title">04. Shopee · Chính Hãng</div>
+            <div class="src-card-meta">App 2050341 · 58+2 API · Quyết toán, Ads, đánh giá, chat</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_spe_ams')">
+            <div class="src-card-top"><span data-stack-logos="shopee"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">05. Shopee Affiliate (AMS)</div>
+            <div class="src-card-meta">App 2059097 · 24 API · Chiến dịch, đơn &amp; hoa hồng AMS</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_spe_live')">
+            <div class="src-card-top"><span data-stack-logos="shopee"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">06. Shopee Livestream</div>
+            <div class="src-card-meta">App 2059098 · 11 API · Phiên live, chỉ số &amp; sản phẩm gắn live</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_spe_video')">
+            <div class="src-card-top"><span data-stack-logos="shopee"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">07. Shopee Video</div>
+            <div class="src-card-meta">App 2059099 · 12 API · Lượt xem &amp; chuyển đổi Shopee Video</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_ttb')">
+            <div class="src-card-top"><span data-stack-logos="tiktok_biz"></span><span class="src-card-badge">10 MCP</span></div>
+            <div class="src-card-title">08. TikTok Business Ads</div>
+            <div class="src-card-meta">72/277 API · 132 bảng · QC, GMV Max, hoá đơn PDF, Assets, BC</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_org')">
+            <div class="src-card-top"><span data-stack-logos="tiktok_biz"></span><span class="src-card-badge">4 MCP</span></div>
+            <div class="src-card-title">09. TikTok Organic</div>
+            <div class="src-card-meta">6/6 kênh nội bộ · 15 bảng · Video, bình luận, mention, xu hướng</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_fb')">
+            <div class="src-card-top"><span data-stack-logos="facebook"></span><span class="src-card-badge">4 MCP</span></div>
+            <div class="src-card-title">10. Facebook Ads</div>
+            <div class="src-card-meta">37 bảng · Cấu trúc 4 cấp, Insights ngày/giờ, thanh toán</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_nhanh')">
+            <div class="src-card-top"><span data-stack-logos="nhanh"></span><span class="src-card-badge">5 MCP</span></div>
+            <div class="src-card-title">11. Nhanh.vn POS</div>
+            <div class="src-card-meta">v3.0 Whitelist · 50 bảng · 1,49M dòng đơn, tồn, XNK, công nợ</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_yt')">
+            <div class="src-card-top"><span data-stack-logos="youtube"></span><span class="src-card-badge">2 MCP</span></div>
+            <div class="src-card-title">12. YouTube API</div>
+            <div class="src-card-meta">17 bảng · Kênh nhà (retention từng giây) &amp; kênh đối thủ</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_ga4')">
+            <div class="src-card-top"><span data-stack-logos="ga4"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">13. Google Analytics 4</div>
+            <div class="src-card-meta">Property 484017532 · 10 bảng · Phiên, traffic, chuyển đổi</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_gsc')">
+            <div class="src-card-top"><span data-stack-logos="gsc"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">14. Google Search Console</div>
+            <div class="src-card-meta">9 bảng · 1,80M dòng · Đủ 16 tháng từ khoá &amp; trang đích</div>
+          </div>
+
+          <div class="src-card" onclick="openInfoPopup('cov_gads')">
+            <div class="src-card-top"><span data-stack-logos="gads"></span><span class="src-card-badge">1 MCP</span></div>
+            <div class="src-card-title">15. Google Ads</div>
+            <div class="src-card-meta">15 bảng · 9/9 luồng GAQL · 114.616 search terms &amp; hiệu suất</div>
+          </div>
+
+          <div class="src-card hub-card" onclick="openInfoPopup('app_hub')">
+            <div class="src-card-top"><span data-stack-logos="hub"></span><span class="src-card-badge">1 MCP · 0đ</span></div>
+            <div class="src-card-title">16. selfhost-tool-hub</div>
+            <div class="src-card-meta">6 công cụ Research 0đ: SearXNG, Trends, yt-dlp, Crawl4AI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 04: DASHBOARD — OPS-DASHBOARD (GIÁM SÁT, CẢNH BÁO & TỰ SỬA)
+         ================================================================= -->
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 04 / 09 — HỆ THỐNG GIÁM SÁT, CẢNH BÁO &amp; TỰ SỬA LỖI (OPS-DASHBOARD)</div>
+          <h2 class="slide-title">Tự Kiểm Tra Sức Khoẻ Hệ Thống, Chất Lượng Dữ Liệu, Tự Khôi Phục &amp; Cảnh Báo</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem chi tiết kỹ thuật</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="milestone-banner">
+          <div class="title-with-logo">
+            <span data-stack-logos="ops,n8n,postgres,telegram"></span>
+            <div>
+              <div class="min-box-code">MỤC ĐÍCH CỐT LÕI · HTTPS://OPS.GOCHEK.COM.VN</div>
+              <div style="font-size:15.5px; font-weight:800;">
+                Thay thế việc kiểm tra thủ công 248 workflow, 15 nguồn dữ liệu &amp; 57 cổng MCP mỗi ngày — tự phát hiện sự cố, tự khôi phục lỗi tạm thời và chỉ báo Telegram khi cần người xử lý (100/101 đối soát · 26 bảng độ tươi · 75 tiêu chí · 30 ngày).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-2">
+          <div class="feature-box dark-accent" onclick="openInfoPopup('ops_overview')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading">Tự Kiểm Tra Sức Khoẻ Hệ Thống</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="ops,orbstack">data-n8n · mcp-n8n · PostgreSQL · Docker · Hạn Token</div>
+            <div class="feature-why"><strong>Để làm gì:</strong> Nhìn 1 màn hình biết ngay toàn bộ hạ tầng đang khoẻ hay sắp lỗi, không phải mở rời từng công cụ.</div>
+          </div>
+
+          <div class="feature-box dark-accent" onclick="openInfoPopup('ops_pg')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading">Độ Tươi &amp; Chất Lượng Dữ Liệu</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="postgres,nhanh">26 Bảng Độ Tươi · 75 Tiêu Chí Đối Soát · Soi Lỗi CSV</div>
+            <div class="feature-why"><strong>Để làm gì:</strong> Đảm bảo dữ liệu trong kho luôn mới, đủ và khớp số khi CSKH, Marketing, Kế toán, Brand khai thác.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('ops_autofix')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading">Phát Hiện Lỗi &amp; Tự Khôi Phục</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="n8n,ops">Auto-Retry Tự Động · Chạy Lại / Kéo Bù An Toàn</div>
+            <div class="feature-why"><strong>Để làm gì:</strong> Tự xử lý các lỗi mạng/timeout nhất thời từ API sàn lúc nửa đêm, giảm thao tác vận hành thủ công.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('ops_tg')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">04</span><div class="card-heading">Cảnh Báo Nghiêm Trọng Telegram</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="telegram,shield">Báo Sự Cố Đúng Lúc · Chống Spam · Bản Tin 07:30</div>
+            <div class="feature-why"><strong>Để làm gì:</strong> Đưa sự cố thật sự nghiêm trọng tới đúng người ngay lập tức mà không gây nhiễu hay "nhờn cảnh báo".</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 05: CỔNG PHÂN QUYỀN TẬP TRUNG MCP-PORTAL v2.0.0
+         ================================================================= -->
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 05 / 09 — CỔNG PHÂN QUYỀN TẬP TRUNG MCP-PORTAL v2.0.0</div>
+          <h2 class="slide-title">1 Đường Dẫn Duy Nhất Cho Toàn Công Ty — Phân Quyền, Truy Vết &amp; 24.354 Lượt Gọi</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem chi tiết kỹ thuật</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="milestone-banner">
+          <div class="title-with-logo">
+            <span data-stack-logos="mcp,shield,claude,postgres"></span>
+            <div>
+              <div class="min-box-code">MỤC ĐÍCH CỐT LÕI · HTTPS://MCP-PORTAL.GOCHEK.COM.VN</div>
+              <div style="font-size:15.5px; font-weight:800;">
+                Gom 57 cổng dữ liệu rời rạc về 1 đường dẫn duy nhất (/gateway/mcp) cho toàn công ty — nhân sự đăng nhập Google tự xin quyền, AI tự tìm đúng công cụ theo phòng ban, quản trị viên kiểm soát toàn bộ 24.354 lượt gọi thực tế (01/12 → 16/12/2026).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-2">
+          <div class="feature-box dark-accent" onclick="openInfoPopup('pt_gateway')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading">1 Đường Dẫn Duy Nhất Cho Mọi AI</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="mcp,n8n">/gateway/mcp &amp; /gateway/sse · 57/57 Template JSON</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Nhân sự chỉ cần dán 1 link duy nhất vào Claude, Cursor hoặc Bot nội bộ thay vì cài tay 57 đường dẫn rời rạc.</div>
+          </div>
+
+          <div class="feature-box dark-accent" onclick="openInfoPopup('pt_auth')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading">Phân Quyền Nhân Sự &amp; Bot Nội Bộ</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="shield,claude">Google OAuth · Duyệt Quyền Web · Gateway Clients</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Duyệt hoặc thu hồi quyền ngay trên web admin theo từng nhân sự, phòng ban hay Bot mà không cần đụng server.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('pt_logs')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading">Giám Sát &amp; Truy Vết Mọi Lượt Gọi</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="postgres">Bảng gateway_logs · 24.354 Lượt Gọi (01/12 → 16/12)</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Biết rõ ai đang hỏi gì, AI gọi tool nào, thành công hay bị từ chối và mất bao lâu để kiểm soát sử dụng &amp; tối ưu.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('pt_depts')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">04</span><div class="card-heading">Phục Vụ Trực Tiếp 4 Phòng Ban</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="inbox,tiktok_biz,nhanh,youtube">CSKH · Marketing · Kế Toán · Brand</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Mỗi phòng ban chỉ nhìn thấy đúng nguồn dữ liệu &amp; công cụ của mình để hỏi đáp phân tích bằng tiếng Việt tự nhiên.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 06: GOCHEK INBOX — HỆ THỐNG CSKH ĐA KÊNH
+         ================================================================= -->
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 06 / 09 — HỆ THỐNG CSKH ĐA KÊNH GOCHEK INBOX</div>
+          <h2 class="slide-title">Hợp Nhất Hộp Thư 4 Shop, Tương Tác Hai Chiều &amp; Agent Gợi Ý Trả Lời</h2>
+        </div>
+        <span class="slide-hint">Ấn vào từng khối để xem chi tiết kỹ thuật</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="milestone-banner">
+          <div class="title-with-logo">
+            <span data-stack-logos="inbox,tiktok_shop,shopee,claude"></span>
+            <div>
+              <div class="min-box-code">MỤC ĐÍCH CỐT LÕI · HỢP NHẤT CSKH 4 GIAN HÀNG (APP ĐÃ BÀN GIAO)</div>
+              <div style="font-size:15.5px; font-weight:800;">
+                Gom toàn bộ hội thoại &amp; xử lý hậu mãi của 4 gian hàng (TikTok Shop GOCHEK, TikTok Shop Mall, Shopee Store, Shopee Chính Hãng) về 1 hộp thư chung kèm Agent AI gợi ý trả lời từ 59.584 tin nhắn thực tế — team Data duy trì ổn định tầng kết nối n8n &amp; MCP phía sau.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-2">
+          <div class="feature-box dark-accent" onclick="openInfoPopup('inbox_arch')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading">Hộp Thư 4 Shop &amp; Agent AI</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="inbox,claude">App GoChek Inbox · Học Từ 59.584 Tin Nhắn Thật</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Nhân viên CSKH xử lý tin nhắn cả 4 shop trên 1 màn hình duy nhất, không phải chuyển tab giữa các sàn và phản hồi nhanh hơn.</div>
+          </div>
+
+          <div class="feature-box dark-accent" onclick="openInfoPopup('inbox_cskh_gates')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading">Tương Tác Hai Chiều Lên Sàn</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="tiktok_shop,shopee">12 Cổng CSKH &amp; Hậu Mãi · boost_item · Affiliate Chat</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Không chỉ nhận và đọc tin — CSKH có thể gửi tin, xử lý khiếu nại và thao tác ngược lên thẳng 4 sàn từ cùng hệ thống.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('inbox_mcp_user')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading">Tra Cứu Đơn Trong Phiên Chat</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="mcp,postgres">82 Workflow [MCP USER] + 4 Cổng MCP Hậu Mãi</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Khi khách hỏi trạng thái đơn hoặc khiếu nại, CSKH/Agent xem ngay đủ lịch sử đơn và vận đơn mà không cần mở trang quản trị sàn.</div>
+          </div>
+
+          <div class="feature-box" onclick="openInfoPopup('inbox_realtime')">
+            <div class="card-header-row">
+              <div class="card-heading-wrap"><span class="card-num">04</span><div class="card-heading">Đồng Bộ Tức Thì &amp; Ổn Định 24/7</div></div>
+              <span class="min-box-open">Chi tiết ↗</span>
+            </div>
+            <div class="card-sub-meta" data-stack-logos="n8n,ops">Webhook Realtime · Tách Luồng Thống Kê Gateway</div>
+            <div class="feature-why"><strong>Khả năng:</strong> Tin nhắn mới và biến động hoàn trả đổ về ngay lập tức mà không làm gián đoạn hay sai lệch thống kê các hệ thống khác.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 07: SAO LƯU TỰ ĐỘNG & KHÔI PHỤC DỮ LIỆU
+         ================================================================= -->
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 07 / 09 — QUY TRÌNH SAO LƯU TỰ ĐỘNG &amp; KHÔI PHỤC DỮ LIỆU</div>
+          <h2 class="slide-title">Quy Trình 03:00 Sáng: Xuất Bản Nén Trên Mac mini → Tách 2 Nhánh Cục Bộ &amp; Cloudflare R2</h2>
+        </div>
+        <span class="slide-hint">03:00 Sáng · Mac mini &amp; Cloudflare R2</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="bk-flow-wrap">
+          <div class="bk-stage">
+            <span class="bk-step-pill">BƯỚC 01 • 03:00 SÁNG</span>
+            <div class="min-box-title" data-stack-logos="apple">Kích Hoạt Tự Động (launchd)</div>
+            <div class="min-box-sub">Chạy hằng ngày lúc <strong>03:00 sáng</strong> ở cấp hệ điều hành macOS (độc lập ngoài Docker/n8n, tránh giờ đồng bộ nặng cuối ngày).</div>
+          </div>
+
+          <div class="bk-arrow-h">
+            <svg width="32" height="18" viewBox="0 0 32 18" fill="none">
+              <path d="M2 9H28M28 9L21 3M28 9L21 15" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="bk-stage">
+            <span class="bk-step-pill">BƯỚC 02 • XUẤT &amp; NÉN</span>
+            <div class="min-box-title" data-stack-logos="postgres">Đóng Gói Kho PostgreSQL</div>
+            <div class="min-box-sub">Chạy <code>pg_dump -Fc</code> toàn bộ <strong>22 schema / 771 bảng</strong>; nén từ 47 GB xuống còn <strong>2.83 GiB/bản</strong> (-94%) lưu lên Mac mini.</div>
+          </div>
+
+          <svg class="bk-fork-svg" viewBox="0 0 68 220" fill="none">
+            <defs>
+              <marker id="bk-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#1e293b"/></marker>
+              <marker id="bk-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#c2410c"/></marker>
+            </defs>
+            <path d="M 0 110 C 34 110, 34 52, 64 52" stroke="#1e293b" stroke-width="2" marker-end="url(#bk-arr-a)"/>
+            <path d="M 0 110 C 34 110, 34 168, 64 168" stroke="#c2410c" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#bk-arr-b)"/>
+          </svg>
+
+          <div class="bk-branches">
+            <div class="bk-branch-card">
+              <span class="bk-step-pill branch-a">NHÁNH 1 • LƯU TRÊN MÁY TÍNH MAC MINI</span>
+              <div class="min-box-title" data-stack-logos="disk">Giữ Bản Sao Tại Chỗ (SSD Nội Bộ)</div>
+              <div class="min-box-sub">Lưu trực tiếp file <code>.dump</code> (2.83 GiB) trên SSD Mac mini, tự xoay vòng giữ <strong>3 ngày gần nhất</strong> để khôi phục tức thì không cần tải mạng.</div>
+            </div>
+
+            <div class="bk-branch-card r2-card">
+              <span class="bk-step-pill branch-b">NHÁNH 2 • MÃ HOÁ &amp; ĐỒNG BỘ CLOUDFLARE R2</span>
+              <div class="min-box-title" data-stack-logos="r2,shield">Mã Hoá AES-256 → Đẩy Lên Cloud Offsite</div>
+              <div class="min-box-sub">1. Mã hoá <code>AES-256-CBC</code> (PBKDF2) ngay trên máy.<br/>2. Đồng bộ bản <code>.enc</code> lên bucket riêng <strong>Cloudflare R2</strong> (giữ 3 ngày ~8.5 GiB / gói Free 10 GB → <strong>0đ/tháng</strong>).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="feature-box">
+            <div class="card-heading sm">Tại Sao Nén 47 GB Còn 2.83 GiB?</div>
+            <ul class="feature-list">
+              <li><strong>47 GB</strong> trên ổ đĩa gồm cả index, WAL và bảng JSONB thô.</li>
+              <li><code>pg_dump -Fc</code> chỉ lưu dữ liệu nén chuẩn (index tự dựng lại khi restore), giảm 94% dung lượng nên chạy miễn phí 0đ trên R2.</li>
+            </ul>
+          </div>
+
+          <div class="feature-box">
+            <div class="card-heading sm">An Toàn Khi Lên Cloud (Tách Khoá)</div>
+            <ul class="feature-list">
+              <li>File trên R2 luôn ở dạng đã mã hoá <code>AES-256</code> trước khi rời Mac mini.</li>
+              <li>Passphrase giải mã lưu tách biệt hoàn toàn khỏi tài khoản Cloudflare nên lộ bucket vẫn không đọc được dữ liệu.</li>
+            </ul>
+          </div>
+
+          <div class="feature-box dark-accent">
+            <div class="card-heading sm">Quy Trình Khôi Phục Khi Có Sự Cố</div>
+            <ul class="feature-list">
+              <li><strong>Lỗi dữ liệu nhẹ:</strong> chạy <code>pg_restore</code> thẳng từ bản <code>.dump</code> trên SSD Mac mini trong vài phút.</li>
+              <li><strong>Hỏng máy vật lý:</strong> tải file <code>.enc</code> từ R2, giải mã bằng passphrase và dựng lại đủ 771 bảng trên máy mới.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 08: CÁC THIẾT LẬP BẢO MẬT ĐANG VẬN HÀNH THỰC TẾ
+         ================================================================= -->
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 08 / 09 — THIẾT LẬP BẢO MẬT ĐANG VẬN HÀNH</div>
+          <h2 class="slide-title">Mọi Truy Cập Quản Trị Đều Phải Qua Cổng Cloudflare Zero Trust</h2>
+        </div>
+        <span class="slide-hint">Cloudflare Zero Trust Access</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="sec-flow-wrap">
+          <div class="bk-stage">
+            <span class="bk-step-pill">TRUY CẬP TỪ BÊN NGOÀI</span>
+            <div class="min-box-title" data-stack-logos="shield">Người Quản Trị / Thiết Bị Ngoài</div>
+            <div class="min-box-sub">Muốn mở giao diện quản lý từ xa nhưng <strong>không thể đi thẳng vào máy chủ</strong> (máy chủ không mở cổng trực tiếp ra Internet).</div>
+          </div>
+
+          <div class="bk-arrow-h">
+            <svg width="30" height="18" viewBox="0 0 30 18" fill="none">
+              <path d="M2 9H26M26 9L19 3M26 9L19 15" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="sec-gate-box">
+            <span class="bk-step-pill branch-b">CỔNG GÁC BẮT BUỘC</span>
+            <div class="min-box-title" data-stack-logos="cloudflare,shield">Cloudflare Zero Trust</div>
+            <div class="min-box-sub">Kiểm tra Email có nằm trong danh sách được duyệt hay không, bắt buộc nhập <strong>mã xác thực OTP</strong> gửi về email mới cho đi tiếp vào trong.</div>
+          </div>
+
+          <svg class="sec-fork-4" viewBox="0 0 68 224" fill="none">
+            <defs>
+              <marker id="sec-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L10 5L0 9z" fill="#c2410c"/></marker>
+            </defs>
+            <path d="M 0 112 C 34 112, 34 26, 64 26" stroke="#c2410c" stroke-width="1.8" marker-end="url(#sec-arr)"/>
+            <path d="M 0 112 C 34 112, 34 83, 64 83" stroke="#c2410c" stroke-width="1.8" marker-end="url(#sec-arr)"/>
+            <path d="M 0 112 C 34 112, 34 141, 64 141" stroke="#c2410c" stroke-width="1.8" marker-end="url(#sec-arr)"/>
+            <path d="M 0 112 C 34 112, 34 198, 64 198" stroke="#c2410c" stroke-width="1.8" marker-end="url(#sec-arr)"/>
+          </svg>
+
+          <div class="sec-targets">
+            <div class="sec-target-pill">
+              <span class="min-box-title" style="font-size:15.5px;" data-stack-logos="n8n">n8n-data</span>
+              <span class="sec-target-tag">Bật thêm 2FA</span>
+            </div>
+
+            <div class="sec-target-pill">
+              <span class="min-box-title" style="font-size:15.5px;" data-stack-logos="mcp">n8n-mcp</span>
+              <span class="sec-target-tag">Bật thêm 2FA</span>
+            </div>
+
+            <div class="sec-target-pill">
+              <span class="min-box-title" style="font-size:15.5px;" data-stack-logos="ops">ops-dashboard</span>
+              <span class="sec-target-tag">Giám sát &amp; tự sửa an toàn</span>
+            </div>
+
+            <div class="sec-target-pill">
+              <span class="min-box-title" style="font-size:15.5px;" data-stack-logos="postgres">Kho PostgreSQL</span>
+              <span class="sec-target-tag">Chỉ mở nội bộ / không public</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="feature-box dark-accent">
+            <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading sm">Người Ngoài Không Vào Được Quản Trị</div></div>
+            <ul class="feature-list">
+              <li>Dù biết đường dẫn web, người không có email được duyệt vẫn bị chặn ngay từ cổng <strong>Cloudflare Zero Trust</strong>.</li>
+              <li>Các luồng nhận dữ liệu tự động từ sàn (webhook) được mở riêng để chạy 24/7 không gián đoạn.</li>
+            </ul>
+          </div>
+
+          <div class="feature-box">
+            <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading sm">AI Chỉ Đọc &amp; Không Thấy Mật Khẩu Sàn</div></div>
+            <ul class="feature-list">
+              <li>Toàn bộ công cụ AI truy vấn dữ liệu chỉ dùng quyền <strong>chỉ đọc</strong> (không sửa, không xoá được dữ liệu gốc).</li>
+              <li>AI bị <strong>khoá riêng hoàn toàn</strong> khỏi các bảng chứa mã đăng nhập/token của sàn trong kho dữ liệu.</li>
+            </ul>
+          </div>
+
+          <div class="feature-box">
+            <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading sm">Nhân Sự Qua MCP Portal Có Duyệt &amp; Lưu Vết</div></div>
+            <ul class="feature-list">
+              <li>Nhân viên các phòng ban không cần đụng vào hệ thống lõi — chỉ đăng nhập Google trên <strong>MCP Portal</strong>.</li>
+              <li>Mỗi người thấy đúng dữ liệu phòng ban mình và mọi lượt hỏi đều được lưu nhật ký kiểm soát.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 09: TỔNG KẾT & 3 HẠNG MỤC CHƯA TRIỂN KHAI / PHỤ THUỘC NGOÀI
+         ================================================================= -->
+    <section class="slide" data-index="8">
+      <div class="slide-header">
+        <div>
+          <div class="slide-step">SLIDE 09 / 09 — HẠNG MỤC CHƯA TRIỂN KHAI &amp; PHỤ THUỘC NGOÀI</div>
+          <h2 class="slide-title">Hoàn Tất Gần Trọn Vẹn — Chỉ Còn Đúng 3 Hạng Mục Ghi Nhận</h2>
+        </div>
+        <span class="slide-hint">3 Hạng Mục Ghi Nhận</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="milestone-banner">
+          <div class="title-with-logo">
+            <span data-stack-logos="n8n,postgres,mcp,ops"></span>
+            <div>
+              <div class="min-box-code">ĐÃ ĐÓNG TRỌN VẸN SO VỚI BẢN SƠ KẾT GIAI ĐOẠN 1</div>
+              <div style="font-size:15.5px; font-weight:800;">
+                Đã hoàn tất TikTok Organic, Shopee Mở Rộng 3 app, 4 nguồn Brand Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP, CSKH hậu mãi, ops-dashboard + Telegram Relay, mcp-portal v2.0.0 &amp; backup Cloudflare R2.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boxes-grid-3">
+          <div class="feature-box">
+            <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading sm">Công Cụ Ghi (Ads / Sửa SP Lên Sàn)</div></div>
+            <div class="min-box-sub" data-stack-logos="shield">Chưa triển khai vì hiện <strong>chưa có nhu cầu sử dụng</strong>. Giữ toàn bộ cổng MCP dữ liệu ở chế độ chỉ đọc để an toàn tuyệt đối (trừ 12 cổng CSKH đã bàn giao).</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading sm">Nguồn Dữ Liệu Pancake</div></div>
+            <div class="min-box-sub" data-stack-logos="inbox">Chưa triển khai do <strong>đang đợi tài khoản từ team Marketing</strong> (đã khảo sát cấu trúc API sẵn trong thư mục <code>pancake/</code>).</div>
+          </div>
+
+          <div class="feature-box dark-accent">
+            <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading sm">Phụ Thuộc Bên Thứ 3 Duyệt / Bật</div></div>
+            <div class="min-box-sub" data-stack-logos="facebook,gads,ga4">1. <strong>Facebook Messenger/Fanpage/Lead/Catalog:</strong> chờ xác minh BM doanh nghiệp &amp; Meta App Review.<br/>2. <strong>Google Ads Keyword Planner live:</strong> chờ Basic Access.<br/>3. <strong>GA4 Site Search:</strong> chờ Brand Team bật trong GA4.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <div class="nav-cluster">
+      <button class="nav-btn" data-nav="0" onclick="goToSlide(0)">Tổng Quan</button>
+      <button class="nav-btn" data-nav="1" onclick="goToSlide(1)">Sơ Đồ</button>
+      <button class="nav-btn" data-nav="2" onclick="goToSlide(2)">Các Nguồn</button>
+      <button class="nav-btn" data-nav="3" onclick="goToSlide(3)">Dashboard</button>
+      <button class="nav-btn" data-nav="4" onclick="goToSlide(4)">MCP Portal</button>
+      <button class="nav-btn" data-nav="5" onclick="goToSlide(5)">GoChek Inbox</button>
+      <button class="nav-btn" data-nav="6" onclick="goToSlide(6)">Sao Lưu</button>
+      <button class="nav-btn" data-nav="7" onclick="goToSlide(7)">Bảo Mật</button>
+      <button class="nav-btn" data-nav="8" onclick="goToSlide(8)">Chưa Làm</button>
+      <button class="nav-btn" onclick="toggleFullScreen()">Toàn màn hình</button>
+    </div>
+
+    <div class="nav-cluster"><div class="progress-dots" id="progressDots"></div></div>
+
+    <div class="nav-cluster">
+      <button class="nav-btn" onclick="prevSlide()">← Trước</button>
+      <span class="nav-indicator" id="slideCounter">01 / 09</span>
+      <button class="nav-btn" onclick="nextSlide()">Tiếp →</button>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL POPUP MODAL -->
+  <div class="popup-overlay" id="popupOverlay" onclick="if(event.target===this) closePopup()">
+    <div class="popup-card">
+      <div class="popup-top">
+        <div>
+          <div class="popup-tag" id="popupTag">CHI TIẾT BÁO CÁO</div>
+          <h3 class="popup-title" id="popupTitle">Tiêu đề</h3>
+        </div>
+        <button class="popup-close" onclick="closePopup()">Đóng (Esc)</button>
+      </div>
+      <div id="popupBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STACK_LOGOS = {
+      apple: { name: "Mac mini", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="10" rx="3" stroke="#FFF" stroke-width="1.7"/><circle cx="17" cy="12" r="1.1" fill="#25F4EE"/><path d="M8 17h8" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>` },
+      orbstack: { name: "Docker / OrbStack", bg: "#2563EB", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5L19.5 7.8v8.4L12 20.5 4.5 16.2V7.8L12 3.5z" stroke="#FFF" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="#FFF"/></svg>` },
+      n8n: { name: "n8n", bg: "#EA4B71", svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="5.5" cy="12" r="2.3" fill="#FFF"/><circle cx="11.8" cy="12" r="2.3" fill="#FFF"/><circle cx="18.2" cy="7.5" r="2.3" fill="#FFF"/><circle cx="18.2" cy="16.5" r="2.3" fill="#FFF"/><path d="M7.5 12h2.3M13.6 10.8l2.9-2.1M13.6 13.2l2.9 2.1" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>` },
+      cloudflare: { name: "Cloudflare", bg: "#F38020", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M6.5 17.5h11a3.5 3.5 0 0 0 .4-6.97A5.5 5.5 0 0 0 7.3 9.2 4 4 0 0 0 6.5 17.5z" fill="#FFF"/></svg>` },
+      r2: { name: "Cloudflare R2", bg: "#EA580C", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M6.5 16.5h11a3.3 3.3 0 0 0 .4-6.5A5.2 5.2 0 0 0 7.5 8.8a3.8 3.8 0 0 0-1 7.7z" stroke="#FFF" stroke-width="1.7"/><path d="M12 12v7m0 0l-2.5-2.3M12 19l2.5-2.3" stroke="#FFF" stroke-width="1.7" stroke-linecap="round"/></svg>` },
+      postgres: { name: "PostgreSQL", bg: "#336791", svg: `<svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.8" stroke="#FFF" stroke-width="1.7"/><path d="M5.5 6.5v5.5c0 1.55 2.9 2.8 6.5 2.8s6.5-1.25 6.5-2.8V6.5" stroke="#FFF" stroke-width="1.7"/><path d="M5.5 12v5.5c0 1.55 2.9 2.8 6.5 2.8s6.5-1.25 6.5-2.8V12" stroke="#FFF" stroke-width="1.7"/></svg>` },
+      disk: { name: "Backup AES-256", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke="#FFF" stroke-width="1.7"/><path d="M4 14h16" stroke="#FFF" stroke-width="1.5"/><circle cx="16.5" cy="16.5" r="1.2" fill="#4ADE80"/></svg>` },
+      mcp: { name: "MCP Gateway", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="8.5" y="8.5" width="7" height="7" rx="1.5" stroke="#FFF" stroke-width="1.7"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/></svg>` },
+      claude: { name: "AI Agent", bg: "#D97757", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2v17.6M3.2 12h17.6M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2" stroke="#FFF" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="2.3" fill="#D97757" stroke="#FFF" stroke-width="1.5"/></svg>` },
+      python: { name: "Python", bg: "#1E293B", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M11.8 4c-3.2 0-3 1.4-3 1.4v1.8h3.1v.6H7.2S5 7.6 5 10.9c0 3.3 1.9 3.2 1.9 3.2h1.1v-1.6s-.1-1.9 1.9-1.9h3.2s1.8 0 1.8-1.7V5.8S15.2 4 11.8 4z" fill="#38BDF8"/><path d="M12.2 20c3.2 0 3-1.4 3-1.4v-1.8h-3.1v-.6h4.7s2.2.2 2.2-3.1c0-3.3-1.9-3.2-1.9-3.2h-1.1v1.6s.1 1.9-1.9 1.9H10.9s-1.8 0-1.8 1.7v3.1S8.8 20 12.2 20z" fill="#FACC15"/></svg>` },
+      tiktok_biz: { name: "TikTok Business", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FFF"/></svg>` },
+      tiktok_shop: { name: "TikTok Shop", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M5.5 7.5h13l-1.1 12.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 7.5z" stroke="#FFF" stroke-width="1.7" fill="#18181B"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5" stroke="#25F4EE" stroke-width="1.7" stroke-linecap="round"/><path d="M14.2 10.5c.3 1 1.1 1.6 2.1 1.7v1.5c-.8 0-1.5-.3-2.1-.7v3.3c0 1.7-1.4 3.1-3.1 3.1s-3.1-1.4-3.1-3.1 1.4-3.1 3.1-3.1c.2 0 .4 0 .6.1v1.6c-.2-.1-.4-.1-.6-.1-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5 1.5-.7 1.5-1.5v-5.8h1.6z" fill="#FE2C55"/></svg>` },
+      shopee: { name: "Shopee", bg: "#EE4D2D", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5h14l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H7.9a1.8 1.8 0 0 1-1.8-1.6L5 7.5z" stroke="#FFF" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 7.5V6a3.2 3.2 0 0 1 6.4 0v1.5" stroke="#FFF" stroke-width="1.7" stroke-linecap="round"/><path d="M14.3 11.6c-.4-.5-1.2-.8-2.2-.8-1.3 0-2.2.6-2.2 1.5 0 .9.8 1.3 2.3 1.7 1.5.4 2.4.9 2.4 2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.4-2.8-1.1" stroke="#FFF" stroke-width="1.75" stroke-linecap="round"/></svg>` },
+      facebook: { name: "Facebook", bg: "#1877F2", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z" fill="#FFF"/></svg>` },
+      nhanh: { name: "Nhanh.vn POS", bg: "#0284C7", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="5" width="15" height="14" rx="2.5" stroke="#FFF" stroke-width="1.7"/><path d="M8 15V9l8 6V9" stroke="#FFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      youtube: { name: "YouTube", bg: "#DC2626", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="3.5" fill="#FFF"/><path d="M10.2 9.4l5.2 2.6-5.2 2.6V9.4z" fill="#DC2626"/></svg>` },
+      ga4: { name: "Google Analytics 4", bg: "#E37400", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="15" y="4.5" width="3.5" height="15" rx="1.7" fill="#FFF"/><rect x="10.2" y="10" width="3.5" height="9.5" rx="1.7" fill="#FFF"/><circle cx="7" cy="17.5" r="2" fill="#FFF"/></svg>` },
+      gsc: { name: "Google Search Console", bg: "#0F9D58", svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.2" stroke="#FFF" stroke-width="2"/><path d="M14.5 14.5l4.8 4.8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      gads: { name: "Google Ads", bg: "#2563EB", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M7.2 18.5L13 6.2a1.8 1.8 0 0 1 3.3 1.5l-5.8 12.3a1.8 1.8 0 0 1-3.3-1.5z" fill="#FFF"/><path d="M14.2 11.2l3.6 7.6a1.7 1.7 0 0 1-3.1 1.4l-2.2-4.7" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/></svg>` },
+      hub: { name: "Research Hub 0đ", bg: "#0F172A", svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#38BDF8" stroke-width="1.7"/><path d="M4.5 12h15M12 4.5a11 11 0 0 1 0 15M12 4.5a11 11 0 0 0 0 15" stroke="#FFF" stroke-width="1.4"/></svg>` },
+      ops: { name: "Ops Dashboard", bg: "#059669", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 13h3.5l2.2-5 3.5 9 2.5-4H20" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      telegram: { name: "Telegram Relay", bg: "#0EA5E9", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 4.5L3.8 10.9c-.8.3-.8 1.4 0 1.7l4.1 1.4 1.6 4.8c.2.7 1.1.8 1.6.3l2.4-2.3 4.3 3.1c.6.4 1.4.1 1.6-.6L21.5 5.8c.2-.9-.6-1.6-1.5-1.3z" fill="#FFF"/></svg>` },
+      shield: { name: "Bảo mật cơ bản", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l7 3v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5l7-3z" stroke="#4ADE80" stroke-width="1.8"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      inbox: { name: "GoChek Inbox", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V6.5z" stroke="#FFF" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/></svg>` }
+    };
+
+    function renderStackLogos(keys, sizeClass = "") {
+      const list = Array.isArray(keys) ? keys : String(keys || "").split(",").map(s => s.trim()).filter(Boolean);
+      if (!list.length) return "";
+      const items = list.map(k => {
+        const item = STACK_LOGOS[k];
+        if (!item) return "";
+        return `<span class="stack-logo ${sizeClass}" style="background:${item.bg};" title="${item.name}">${item.svg}</span>`;
+      }).join("");
+      return `<span class="stack-logo-group">${items}</span>`;
+    }
+
+    function hydrateStaticLogos() {
+      document.querySelectorAll("[data-stack-logos]").forEach(el => {
+        if (el.dataset.logoHydrated === "1") return;
+        const keys = el.getAttribute("data-stack-logos");
+        const size = el.getAttribute("data-logo-size") || "";
+        const text = el.innerHTML;
+        el.classList.add("title-with-logo");
+        el.innerHTML = `${renderStackLogos(keys, size)}<span>${text}</span>`;
+        el.dataset.logoHydrated = "1";
+      });
+    }
+
+    const INFO_POPUPS = {
+      cov_sources: {
+        tag: "CHỈ SỐ 01 • 15 NGUỒN DỮ LIỆU ĐỘC LẬP",
+        title: "15 Nguồn Dữ Liệu Hoạt Động 24/7",
+        summary: "Mỗi nguồn có schema/bảng tách biệt, lịch kéo tự động và cơ chế tự làm mới token riêng.",
+        bullets: [
+          "<strong>Sàn TMĐT (7 nguồn):</strong> TikTok Shop GOCHEK, TikTok Shop Mall, Shopee Store (<code>755214053</code>), Shopee Chính Hãng (<code>804244587</code>), Shopee Affiliate AMS (<code>2059097</code>), Shopee Livestream (<code>2059098</code>), Shopee Video (<code>2059099</code>).",
+          "<strong>Quảng cáo, Organic &amp; POS (4 nguồn):</strong> TikTok Business (Ads &amp; BC), TikTok Organic (6 kênh), Facebook Ads, Nhanh.vn POS (<code>210796</code>).",
+          "<strong>Brand Google (4 nguồn):</strong> YouTube (<code>@gochekvietnam</code> &amp; đối thủ), Google Analytics 4 (<code>484017532</code>), Google Search Console (<code>gochek.vn</code>), Google Ads (<code>5050304219</code>)."
+        ]
+      },
+      cov_warehouse: {
+        tag: "CHỈ SỐ 02 • KHO DỮ LIỆU TẬP TRUNG",
+        title: "PostgreSQL gochek_warehouse: 22 Schema · 771 Bảng · ~24,8 Triệu Dòng (47 GB)",
+        summary: "Thay thế hoàn toàn Google Sheets để chịu tải lịch sử nhiều năm và truy vấn phân tích tốc độ cao.",
+        bullets: [
+          "<strong>Quy chuẩn lưu trữ:</strong> Đầy đủ cột có kiểu dữ liệu + <code>raw_data</code> JSONB gốc + cột thời gian chuẩn <code>Asia/Ho_Chi_Minh</code>.",
+          "<strong>Tự hiểu cấu trúc:</strong> Mỗi schema chính đều đi kèm 3 bảng từ điển <code>data_tables</code>, <code>data_dictionary</code>, <code>data_relations</code> cho AI đọc trực tiếp.",
+          "<strong>Tách quyền DB:</strong> <code>gc_mcp_ro</code> cho cụm MCP (chặn đọc bảng token/config) và <code>gc_monitor_ro</code> cho <code>ops-dashboard</code>."
+        ]
+      },
+      cov_workflows: {
+        tag: "CHỈ SỐ 03 • ĐIỀU PHỐI DATA-N8N",
+        title: "248 Workflow Trong 69 Thư Mục (231 Bật · 0 Workflow Ngoài Gốc)",
+        summary: "100% workflow sinh từ bộ sinh Python, không dùng Code node, đảm bảo SQL, workflow và tài liệu khớp nhau.",
+        bullets: [
+          "<strong>231 workflow đang bật:</strong> Chạy theo webhook tức thì và lịch cron phân bổ đều theo phút để tránh quá tải RAM worker.",
+          "<strong>17 workflow đang tắt có chủ đích:</strong> Gồm workflow tạo bảng khởi tạo kho (chạy 1 lần) và vài luồng cũ/chờ duyệt bên thứ 3.",
+          "<strong>Độ tin cậy:</strong> 100/101 mục đối soát đạt chuẩn (99%); 1 đơn lệch Shopee-Nhanh đã kiểm chứng trực tiếp API Nhanh.vn xác nhận chính xác 100%."
+        ]
+      },
+      cov_mcp: {
+        tag: "CHỈ SỐ 04 • CỤM MCP-N8N",
+        title: "57 Cổng [MCP GATEWAY] (686 Tool) + 82 [MCP USER] + 12 Cổng CSKH",
+        summary: "Toàn bộ cổng truy vấn dữ liệu chạy ở chế độ chỉ đọc tuyệt đối qua role gc_mcp_ro.",
+        bullets: [
+          "<strong>57 [MCP GATEWAY]:</strong> TikTok Shop (13), Shopee cơ bản (12), Shopee Mở Rộng (3), TikTok Business (10), TikTok Organic (4), Facebook Ads (4), Nhanh.vn (5), YouTube (2), GA4 (1), GSC (1), Google Ads (1), Research Hub 0đ (1).",
+          "<strong>Chuyên biệt CSKH (GoChek Inbox):</strong> 82 <code>[MCP USER]</code> cấp riêng + 4 MCP Hậu mãi + 12 cổng webhook gửi tin/ảnh/video/hậu mãi/<code>boost_item</code>."
+        ]
+      },
+      cov_portal: {
+        tag: "CHỈ SỐ 05 • MCP-PORTAL v2.0.0",
+        title: "24.354 Lượt Gọi MCP Thực Tế (01/12 → 16/12/2026)",
+        summary: "Đo trực tiếp từ bảng gateway_logs trên mcp-portal.gochek.com.vn qua 1 link /gateway/mcp duy nhất.",
+        bullets: [
+          "<strong>Hợp nhất 1 điểm kết nối:</strong> Nhân sự và Bot nội bộ chỉ cần khai báo 1 URL <code>/gateway/mcp</code> (hoặc <code>/gateway/sse</code>).",
+          "<strong>Kiểm soát chặt chẽ:</strong> Hỗ trợ định danh đa kênh (<code>user_identities</code>), khoá chỉ đọc theo client và ghi lại toàn bộ lịch sử gọi.",
+          "<strong>Đồng bộ 57/57 mẫu JSON:</strong> Kho <code>mcp-portal/templates/</code> khớp 100% với 57 cổng trên <code>mcp-n8n</code>."
+        ]
+      },
+      cov_ops_backup: {
+        tag: "CHỈ SỐ 06 • OPS, BẢO MẬT & SAO LƯU",
+        title: "17 Container Mac mini · Ops Dashboard Tự Sửa Lỗi · Backup AES-256 → R2",
+        summary: "Hệ thống chạy 24/7 trên OrbStack Docker Mac mini, khoá truy cập web quản trị qua Cloudflare Zero Trust Access.",
+        bullets: [
+          "<strong>Giám sát &amp; Tự sửa lỗi (<code>ops-dashboard</code>):</strong> Tự chạy lại lỗi tạm thời 1 lần, kéo bù an toàn (&le;14 ngày), lưu riêng lịch sử MCP 35 ngày (<code>mcp_executions</code>), soi lỗi xuất CSV và bắn Telegram Relay 07:30.",
+          "<strong>Backup 2 tầng 03:00 sáng:</strong> Nén 47 GB &rarr; <code>2.83 GiB</code>, mã hoá AES-256-CBC, lưu local và đẩy offsite lên Cloudflare R2 (giữ 3 ngày)."
+        ]
+      },
+
+      cov_tts: {
+        tag: "LỚP 1 • TIKTOK SHOP (GOCHEK & MALL)",
+        title: "TikTok Shop: 83 / 147 API Đọc · 78/79 Workflow",
+        summary: "Dữ liệu đủ từ 31/12/2025 (CSKH từ 22/08/2026), kết hợp webhook tức thì và quét bù định kỳ 5–20 phút.",
+        table: {
+          headers: ["Nhóm dữ liệu", "Trạng thái", "Chi tiết thực tế"],
+          rows: [
+            ["Đơn hàng · Hoàn/huỷ · Khuyến mãi", "Đã phủ", "Đơn (3/5), Hoàn/huỷ (5/10), Khuyến mãi (4/4)."],
+            ["Fulfillment &amp; Kho vận", "Đã phủ", "Hành trình giao hàng (<code>order_tracking_events</code>) &amp; danh sách kho cả 2 shop (GOCHEK 3 kho, Mall 2 kho) từ 07/12."],
+            ["Tài chính &amp; Giao dịch theo đơn", "Đã phủ", "Sao kê, tiền treo, rút tiền &amp; bóc phí tới từng đơn/SKU đã quyết toán (5/8)."],
+            ["Analytics &amp; Affiliate &amp; CSKH", "Đã phủ", "Shop/Live/Video 1 &amp; Video 2 (26/32), Affiliate (17/23), CSKH webhook + quét (6/6)."],
+            ["Nhóm CHƯA LÀM &amp; Lý do", "Loại trừ", "11 API đóng gói/in tem (không dùng); 22 API thuộc tính đăng SP; 6 API phụ chưa cần; đánh giá SP, SPS VN, phòng live bị sàn khoá."]
+          ]
+        }
+      },
+      cov_spe_base: {
+        tag: "LỚP 1 • SHOPEE CƠ BẢN (APP 2050341)",
+        title: "Shopee Store & Chính Hãng: 58 API Đọc + 2 Seller Chat / 464 API v2",
+        summary: "Phủ gần như trọn vẹn toàn bộ API đọc mà Shopee mở cho app cũ 2050341, lịch sử sâu nhất hệ thống từ 04–06/2022.",
+        table: {
+          headers: ["Phân loại trong 464 API v2", "Số lượng", "Chi tiết &amp; Lý do"],
+          rows: [
+            ["Đã phủ hoàn chỉnh + một phần", "58 + 2 chat", "Shop (5), Order (3), Logistics (4), Payment (9, 130+ cột phí + PDF Drive), Product (6), Returns (2), AccountHealth (6), Ads (8), Khuyến mãi (15), Seller Chat (2)."],
+            ["Đã tách sang 3 App Mở Rộng", "55 bị chặn cũ", "Shopee chặn AMS/Live/Video trên app cũ &rarr; đã tạo 3 app mới (2059097, 2059098, 2059099) để lấy riêng."],
+            ["Không dùng / Không áp dụng", "342 API", "187 API ghi (cấm), 101 ngoài VN (Brazil/xuyên biên giới/SBS), 54 API tra cứu phụ không cần lưu."],
+            ["Chưa làm (có thể bổ sung)", "9 API phụ", "Hành trình hàng hoàn, vi phạm SP, chẩn đoán nội dung... chưa có nhu cầu."]
+          ]
+        }
+      },
+      cov_spe_ams: {
+        tag: "LỚP 1 • SHOPEE MỞ RỘNG (APP 2059097)",
+        title: "GoChek Affiliate (AMS): 24 API Đọc · Schema spe_ams_*",
+        summary: "Triển khai từ 14/12/2026 trên app độc lập với app cũ 2050341, phục vụ 2 shop Store & Chính Hãng.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Toàn bộ API đọc chiến dịch tiếp thị liên kết AMS, đơn hàng chuyển đổi, hoa hồng chi tiết.",
+          "<strong>Chưa làm &amp; Lý do:</strong> Các API ghi/tạo/sửa chiến dịch AMS bị loại trừ để giữ nguyên tắc chỉ đọc 100%."
+        ]
+      },
+      cov_spe_live: {
+        tag: "LỚP 1 • SHOPEE MỞ RỘNG (APP 2059098)",
+        title: "GoChek Livestream: 11 API Đọc · Schema spe_live_*",
+        summary: "Triển khai từ 14/12/2026, đồng bộ dữ liệu các phiên livestream của 2 shop Shopee.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Danh sách phiên livestream, chỉ số tương tác/doanh thu theo phiên, sản phẩm gắn live.",
+          "<strong>Chưa làm &amp; Lý do:</strong> API ghi/điều khiển phiên live (tạo/đóng/ghim SP) không sử dụng."
+        ]
+      },
+      cov_spe_video: {
+        tag: "LỚP 1 • SHOPEE MỞ RỘNG (APP 2059099)",
+        title: "GoChek Video: 12 API Đọc · Schema spe_video_*",
+        summary: "Triển khai từ 14/12/2026, thu thập hiệu suất nội dung trên Shopee Video cho 2 shop.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Danh sách video, lượt xem, tương tác và chuyển đổi từ Shopee Video.",
+          "<strong>Chưa làm &amp; Lý do:</strong> API đăng tải/chỉnh sửa video không sử dụng."
+        ]
+      },
+      cov_ttb: {
+        tag: "LỚP 1 • TIKTOK BUSINESS (MARKETING API v1.3)",
+        title: "TikTok Business: 72 / 277 API Đọc · 11 Nhóm (01–11) · 132 Bảng",
+        summary: "Báo cáo từ 01/01 → nay (~480 chỉ số), Tài chính từ 12/2023, Bình luận đủ 365 ngày.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Cấu trúc QC, Smart+, GMV Max &amp; cửa hàng, 45 bảng báo cáo 4 cấp/giờ/đối tượng/sáng tạo, Tài chính &amp; PDF hoá đơn (Google Drive), Tài sản/Pixel/Tệp đối tượng (09–11), Bài đăng &amp; Bình luận quảng cáo.",
+          "<strong>Chưa làm (205 API) &amp; Lý do:</strong> API đã/sắp ngừng (<code>dynamic_scene</code>, <code>spc</code>); nhóm Organic (đã tách sang nguồn TikTok Organic); API đòi tham số ID đơn lẻ / task POST bị từ chối; nhóm tạm hoãn (lịch sử đổi ngân sách, quy tắc tự động, GMV Max live theo giờ ~100k dòng/ngày)."
+        ]
+      },
+      cov_org: {
+        tag: "LỚP 1 • TIKTOK ORGANIC",
+        title: "TikTok Organic: 6 / 6 Kênh Nội Bộ · 15/15 Workflow",
+        summary: "Dùng chung app TikTok Business với cơ chế OAuth2 đa kênh riêng biệt (token 1 ngày / refresh 1 năm).",
+        bullets: [
+          "<strong>Đã phủ (6 kênh nội bộ):</strong> <code>gochekhcm</code>, <code>gochekvn</code>, <code>gochekstore</code>, <code>gochekofficial</code>, <code>gochek.behindthesuccess</code>, <code>gochek.thuthach</code> — hồ sơ, bài đăng, bình luận, mention (đã vá <code>40002</code>), tin nhắn, discovery/xu hướng.",
+          "<strong>Chưa làm &amp; Lý do:</strong> API đăng/xoá bài viết (cấm ghi); các kênh KOC/đối tác ngoài chưa gửi uỷ quyền."
+        ]
+      },
+      cov_fb: {
+        tag: "LỚP 1 • FACEBOOK ADS",
+        title: "Facebook Ads: Phủ Đủ Cụm Ads Đọc (37 Bảng · 10/10 Workflow)",
+        summary: "Lịch sử từ 11/09/2026; làm tươi 12–20 phút cho hiệu suất ngày/cấu trúc/phân tách và theo giờ.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Cấu trúc 4 cấp (Account &rarr; Campaign &rarr; AdSet &rarr; Ad), Insights theo ngày/giờ/phân tách, nhật ký thanh toán; đã dựng sẵn 2 trang chính sách &amp; webhook.",
+          "<strong>Chưa làm &amp; Lý do:</strong> Messenger, Bình luận, Bài đăng Fanpage, Lead, Catalog đang chờ xác minh Business Manager doanh nghiệp &amp; nộp Meta App Review cho app <code>n8n API</code>."
+        ]
+      },
+      cov_nhanh: {
+        tag: "LỚP 1 • NHANH.VN POS (210796)",
+        title: "Nhanh.vn POS v3.0: Whitelist Trong 71 API Đọc · 50 Bảng · ~1,49M Dòng",
+        summary: "Vì mọi API v3.0 đều dùng POST JSON, hệ thống áp dụng whitelist chỉ gọi các endpoint đọc dữ liệu.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Đơn hàng đa kênh (5'), sản phẩm &amp; tồn theo kho/ngày, phiếu XNK/bán lẻ, khách hàng, khuyến mãi, chứng từ kế toán, công nợ, trả hàng sàn (từ 01/01/2026).",
+          "<strong>Chưa làm &amp; Lý do:</strong> 44 API ghi/sửa/xoá/đẩy vận đơn (cấm tuyệt đối); chưa kết nối thêm doanh nghiệp/chi nhánh ngoài 210796."
+        ]
+      },
+      cov_yt: {
+        tag: "LỚP 1 • BRAND GOOGLE — YOUTUBE",
+        title: "YouTube (Data API v3 + Analytics API v2): 17 Bảng · 2 Luồng",
+        summary: "Chạy mỗi 2 giờ cho 50 video mới nhất và 05:15 sáng cho toàn bộ kho video.",
+        bullets: [
+          "<strong>Đã phủ:</strong> OAuth2 kênh nhà <code>@gochekvietnam</code> (514+ video, <strong>tỷ lệ giữ chân người xem từng giây</strong>, nhân khẩu, địa lý) + API Key cho kênh đối thủ/KOC (<code>@vtvgiaitriofficial</code>, bình luận).",
+          "<strong>Chưa làm &amp; Lý do:</strong> Chưa kết nối thêm kênh YouTube khác (chỉ cần gửi link OAuth2 <code>00A</code> để cấp quyền)."
+        ]
+      },
+      cov_ga4: {
+        tag: "LỚP 1 • BRAND GOOGLE — GA4",
+        title: "Google Analytics 4: 10 Bảng (Property 484017532)",
+        summary: "Đồng bộ dữ liệu website https://gochek.vn từ 01/01/2025 qua OAuth2 In production.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Phiên truy cập, nguồn traffic, trang xem, thiết bị, sự kiện chuyển đổi.",
+          "<strong>Chưa làm &amp; Lý do:</strong> Bảng <code>ga4_daily_site_search</code> đã dựng sẵn luồng nhưng 0 dòng vì website chưa bật <em>Site search</em> trong cấu hình Data Streams trên GA4."
+        ]
+      },
+      cov_gsc: {
+        tag: "LỚP 1 • BRAND GOOGLE — SEARCH CONSOLE",
+        title: "Google Search Console: 9 Bảng · 1,80 Triệu Dòng (Đủ 16 Tháng)",
+        summary: "Backfill trọn vẹn 16 tháng (08/2025 → nay) cho tài sản https://gochek.vn/.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Toàn bộ dữ liệu <code>web/image/video</code>, <code>discover</code>, <code>searchAppearance</code> (tách gọi từng ngày để tránh lỗi gộp API 400) và <code>sitemaps</code>.",
+          "<strong>Chưa làm:</strong> Không còn thiếu nhóm dữ liệu đọc nào trong phạm vi API GSC v3."
+        ]
+      },
+      cov_gads: {
+        tag: "LỚP 1 • BRAND GOOGLE — GOOGLE ADS",
+        title: "Google Ads (API v26): 15 Bảng · 9/9 Luồng GAQL (5050304219)",
+        summary: "Đồng bộ lịch sử từ 01/01/2025 với đầy đủ từ khoá và truy vấn tìm kiếm thực tế.",
+        bullets: [
+          "<strong>Đã phủ:</strong> Chiến dịch (5), nhóm QC (7), từ khoá (1.841), search terms (114.616), quảng cáo, thiết bị, địa lý, chuyển đổi.",
+          "<strong>Chưa làm &amp; Lý do:</strong> <code>gads_asset_group_daily</code> (0 dòng do chưa chạy PMax); <strong>Keyword Planner live</strong> trả <code>403</code> vì Explorer Access cần Google duyệt nâng lên Basic Access."
+        ]
+      },
+
+      l2_n8n: {
+        tag: "LỚP 2 • TRUNG GIAN ĐIỀU PHỐI",
+        title: "Cụm data-n8n: 248 Workflow · 69 Thư Mục · 0 Code Node",
+        summary: "Toàn bộ luồng kéo dữ liệu được chuẩn hoá bằng bộ sinh Python và xếp gọn trong 69 thư mục.",
+        bullets: [
+          "<strong>Không còn workflow nằm ngoài gốc:</strong> Toàn bộ 248 workflow (231 bật, 17 tạo bảng/cũ tắt) đã được phân loại vào đúng thư mục nguồn.",
+          "<strong>Tự làm mới token:</strong> Token không lưu trên Google Sheets nữa mà nằm trong các bảng <code>*_auth</code> / <code>*_config</code> của PostgreSQL."
+        ]
+      },
+      l2_infra: {
+        tag: "LỚP 2 • HẠ TẦNG MAC MINI",
+        title: "Mac mini 24/7: 17 Container Cốt Lõi & 265/265 Endpoint Thông Suốt",
+        summary: "Chạy trên OrbStack Docker, định tuyến HTTPS qua Cloudflare Tunnel macmini-n8n-tunnel.",
+        bullets: [
+          "<strong>17 container cốt lõi:</strong> Postgres warehouse, cụm <code>data-n8n</code> (7 container), cụm <code>mcp-n8n</code> (6 container), <code>mcp-portal</code>, <code>ops-dashboard</code>, <code>ops-docker-proxy</code> (+ <code>portainer</code> tuỳ chọn).",
+          "<strong>Đã tắt 3 container thừa:</strong> <code>gochek-pgweb-ui</code>, <code>n8n-sandbox-runner-1</code>, <code>n8n-sandbox-api</code>.",
+          "<strong>4 tên miền HTTPS:</strong> <code>data-n8n</code>, <code>mcp-n8n</code>, <code>mcp-portal</code>, <code>ops.gochek.com.vn</code> — kiểm chứng 265/265 webhook &amp; MCP thông suốt."
+        ]
+      },
+      l2_security: {
+        tag: "LỚP 2 & 3 • THIẾT LẬP BẢO MẬT CƠ BẢN",
+        title: "Các Bước Chặn Rò Rỉ & Giới Hạn Quyền Truy Cập Đã Áp Dụng",
+        summary: "Khoá các bề mặt quản trị và giới hạn quyền ở cả tầng mạng, ứng dụng và database.",
+        bullets: [
+          "<strong>Tầng mạng &amp; Web:</strong> Bật Cloudflare Zero Trust Access + 2FA khoá giao diện web <code>data-n8n</code>, <code>mcp-n8n</code>, <code>ops</code> (chừa mở <code>/webhook</code>, <code>/mcp</code>, <code>/api/v1</code>, <code>/healthz</code>).",
+          "<strong>Tầng Database:</strong> Khoá cổng Postgres chỉ nghe <code>127.0.0.1:5434</code>; tách 2 role chỉ đọc <code>gc_mcp_ro</code> (chặn bảng <code>*_auth</code>/<code>*_config</code>) và <code>gc_monitor_ro</code>.",
+          "<strong>Tầng API &amp; Docker:</strong> Xoay vòng API key <code>mcp-n8n</code>; API key của <code>ops-dashboard</code> chỉ cấp 4 quyền đọc; <code>ops-docker-proxy</code> khoá <code>EXEC/VOLUMES/IMAGES/SECRETS</code>."
+        ]
+      },
+      l2_backup: {
+        tag: "LỚP 2 & 3 • CƠ CHẾ SAO LƯU MÃ HOÁ",
+        title: "Backup Tự Động 03:00 Sáng: Nén 47 GB → 2.83 GiB, Mã Hoá AES-256 → R2",
+        summary: "Chạy tự động qua launchd (com.gochek.pgbackup) hằng ngày không cần thao tác tay.",
+        bullets: [
+          "<strong>Bước 1 — Dump &amp; Nén:</strong> <code>pg_dump</code> toàn bộ <code>gochek_warehouse</code> nén <code>gzip</code> giảm dung lượng từ 47 GB xuống <code>2.83 GiB</code>/bản.",
+          "<strong>Bước 2 — Mã hoá tại nguồn:</strong> Mã hoá <code>AES-256-CBC</code> (<code>-pbkdf2</code>) bằng khoá riêng <code>.pg_backup_key</code> (<code>chmod 600</code> lưu riêng trên Mac mini).",
+          "<strong>Bước 3 — Lưu 2 nơi:</strong> Giữ bản local và đẩy offsite qua <code>rclone</code> lên <strong>Cloudflare R2</strong> (<code>r2:gochek-pg-backups/</code>, tự dọn sau 3 ngày, gọn trong gói 10 GB miễn phí)."
+        ]
+      },
+      l2_reconcile: {
+        tag: "KIỂM CHỨNG ĐỐI SOÁT DỮ LIỆU",
+        title: "100/101 Mục Đạt Chuẩn · Đã Kiểm Chứng Trực Tiếp API Nhanh.vn",
+        summary: "Toàn bộ hệ thống đối soát cộng trừ/chéo đạt 99%–100%; trường hợp lệch duy nhất đã chứng minh lỗi không nằm ở đồng bộ.",
+        bullets: [
+          "<strong>Trường hợp <code>261202TVWR105V</code>:</strong> Đơn Shopee Store báo thiếu bên Nhanh.vn.",
+          "<strong>Kết quả kiểm tra API trực tiếp:</strong> Đã quét 1.327 đơn trực tiếp trên endpoint <code>/v3.0/order/list</code> của Nhanh.vn trong 48h quanh ngày 02/12 và xác nhận đơn này không tồn tại trên API Nhanh.vn."
+        ]
+      },
+
+      mcp_tts: { tag: "LỚP 3 • MCP TIKTOK SHOP (13 CỔNG)", title: "TikTok Shop: 9 Cổng Đọc + 4 Cổng Gửi Tin & Hậu Mãi", summary: "Phục vụ tra cứu dữ liệu 2 shop và thao tác CSKH cho GoChek Inbox.", bullets: ["<strong>9 cổng đọc:</strong> Orders, Returns, Finance, Products, Affiliate, Promotions, Analytics Shop, Analytics Live, Customer Service.", "<strong>4 cổng CSKH:</strong> Send Messages &amp; Aftersale riêng cho GOCHEK và Mall."] },
+      mcp_spe: { tag: "LỚP 3 • MCP SHOPEE CƠ BẢN (12 CỔNG)", title: "Shopee Store & Chính Hãng: 8 Cổng Đọc + 4 Cổng Gửi Tin & Hậu Mãi", summary: "Hỗ trợ đầy đủ phân tích đơn, phí sàn, tồn kho, quảng cáo và xử lý chat/hoàn trả.", bullets: ["<strong>8 cổng đọc:</strong> Orders, Returns, Finance, Products, Promotions, Ads, Customer Service, Shop.", "<strong>4 cổng CSKH:</strong> Send Messages &amp; Aftersale riêng cho Store và Chính Hãng (hỗ trợ cả chat Affiliate &amp; <code>boost_item</code>)."] },
+      mcp_spe_ext: { tag: "LỚP 3 • MCP SHOPEE MỞ RỘNG (3 CỔNG)", title: "Shopee Mở Rộng: 3 Cổng Gateway (49 Tool)", summary: "Mở khoá dữ liệu Affiliate AMS, Livestream và Shopee Video cho AI phân tích.", bullets: ["<code>shopee-ext-affiliate-postgres</code> (AMS)", "<code>shopee-ext-livestream-postgres</code> (Livestream)", "<code>shopee-ext-video-postgres</code> (Shopee Video)"] },
+      mcp_ttb: { tag: "LỚP 3 • MCP TIKTOK BUSINESS (10 CỔNG)", title: "TikTok Business: Đủ Cả 10 Cổng Gateway", summary: "Bao gồm cả 2 cổng nhóm 06–11 mới nhất là Assets/Pixel và Ad Comments.", bullets: ["<strong>8 cổng cốt lõi:</strong> Structure, GMV Max Config, GMV Max Report, Ads Report (kèm C-ads), Audience, Creative, Summary, Finance &amp; Invoices.", "<strong>2 cổng bổ sung hoàn tất:</strong> Assets &amp; Lookups (<code>tiktok-business-assets-postgres</code>) và Ad Comments (<code>tiktok-business-comments-postgres</code>)."] },
+      mcp_org: { tag: "LỚP 3 • MCP TIKTOK ORGANIC (4 CỔNG)", title: "TikTok Organic: 4 Cổng Gateway (42 Tool)", summary: "Phân tích hiệu suất tự nhiên của 6 kênh GoChek.", bullets: ["Channels, Videos, Engagement (bình luận &amp; mentions), Trends &amp; Discovery."] },
+      mcp_fb: { tag: "LỚP 3 • MCP FACEBOOK ADS (4 CỔNG)", title: "Facebook Ads: 4 Cổng Gateway (71 Tool)", summary: "Truy vấn nhanh cấu trúc, hiệu suất ngày/giờ, phân tách và tài khoản/thanh toán.", bullets: ["Structure, Report, Breakdown, Account."] },
+      mcp_nhanh: { tag: "LỚP 3 • MCP NHANH.VN POS (5 CỔNG)", title: "Nhanh.vn POS: 5 Cổng Gateway (57 Tool)", summary: "Tra cứu bán hàng đa kênh và đối soát kho vận/kế toán.", bullets: ["Orders, Inventory, Bills &amp; Stock Movements, Customers &amp; Promotions, Accounting &amp; Returns."] },
+      mcp_google: { tag: "LỚP 3 • MCP BRAND GOOGLE & RESEARCH HUB (6 CỔNG)", title: "YouTube (2) · GA4 (1) · GSC (1) · Google Ads (1) · Research Hub 0đ (1)", summary: "Tách riêng từng cổng theo nguồn dữ liệu Google và công cụ research công khai.", bullets: ["<strong>YouTube:</strong> Kênh GoChek (<code>brand-youtube-kenh-gochek</code>) + KOC &amp; Đối thủ (<code>brand-youtube-koc-doi-thu</code>).", "<strong>Website &amp; Search:</strong> GA4 (<code>brand-ga4-website</code>), GSC (<code>brand-gsc-search-console</code>), Google Ads &amp; Keyword (<code>brand-google-ads-keyword</code>).", "<strong>Research 0đ:</strong> <code>brand-selfhost-research-hub</code>."] },
+
+      pt_gateway: { tag: "MCP-PORTAL v2.0.0", title: "1 Đường Dẫn Duy Nhất /gateway/mcp Cho Toàn Công Ty", summary: "Thay thế hoàn toàn việc nhân sự phải cài tay 57 đường dẫn MCP rời rạc.", bullets: ["<strong>AI tự tìm &amp; gọi đúng tool:</strong> tự khám phá danh sách tool trong phạm vi được cấp qua <code>xem_danh_sach_tool</code> và thực thi qua <code>goi_tool_mcp</code> trên <code>/gateway/mcp</code> &amp; <code>/gateway/sse</code>.", "<strong>Mở rộng tức thì:</strong> khi thêm nguồn mới (đồng bộ đủ 57/57 mẫu JSON + <code>catalog.json</code>), toàn bộ người dùng tự nhận tool mới không cần cài lại.", "<strong>Chỉ đọc an toàn:</strong> toàn bộ truy vấn đều đi qua role PostgreSQL <code>gc_mcp_ro</code>, tuyệt đối không làm sai lệch dữ liệu gốc."] },
+      pt_auth: { tag: "MCP-PORTAL v2.0.0", title: "Phân Quyền Tự Phục Vụ Cho Nhân Sự & Bot Nội Bộ", summary: "Quản trị viên duyệt hoặc thu hồi quyền trực tiếp trên web admin mà không cần đụng lệnh server.", bullets: ["<strong>Nhân sự tự xin quyền:</strong> đăng nhập Google nội bộ để xem danh mục nguồn và gửi yêu cầu quyền theo đúng phòng ban.", "<strong>Định danh Bot nội bộ:</strong> hỗ trợ nhóm <code>gateway_clients</code> gắn <code>user_identities</code> cho các Bot chat vận hành nội bộ.", "<strong>Khoá cứng theo nhu cầu:</strong> ép chế độ chỉ đọc hoặc chặn riêng từng tool nhạy cảm đối với từng Bot cụ thể."] },
+      pt_logs: { tag: "MCP-PORTAL v2.0.0", title: "Giám Sát & Truy Vết 24.354 Lượt Gọi (01/12 → 16/12/2026)", summary: "Lưu đầy đủ mọi lượt truy vấn trong bảng gateway_logs của mcp-portal (488 trang nhật ký).", bullets: ["<strong>Nhật ký chi tiết:</strong> ghi nhận thời điểm, email/bot, tên tool, tham số JSON, số dòng trả về &amp; thời gian chạy (ms).", "<strong>Phân loại trạng thái rõ:</strong> lọc nhanh lượt thành công (<code>ok</code>), bị từ chối do thiếu quyền (<code>denied</code>) và lỗi thực thi (<code>error</code>).", "<strong>Dữ liệu vận hành thật:</strong> đã phục vụ liên tục 24.354 lượt gọi trong 16 ngày đầu tháng 12/2026 trên toàn công ty."] },
+      pt_depts: { tag: "MCP-PORTAL v2.0.0 • 4 KHỐI PHÒNG BAN", title: "Phục Vụ Trực Tiếp Nghiệp Vụ CSKH, Marketing, Kế Toán & Brand", summary: "Mỗi phòng ban chỉ nhìn thấy đúng nguồn dữ liệu & công cụ của mình để hỏi đáp phân tích bằng tiếng Việt.", bullets: ["<strong>CSKH:</strong> tra đơn, hành trình vận đơn (<code>order_tracking_events</code>), đánh giá Shopee, 12 cổng gửi/hậu mãi + <code>boost_item</code>.", "<strong>Marketing:</strong> phân tích Ads đa kênh (TTB 10 MCP, FB 4 MCP, Shopee Ads/AMS/Live/Video, Google Ads) &amp; tồn kho Nhanh.vn.", "<strong>Kế toán:</strong> doanh thu, phí từng đơn/quyết toán ví, PDF sao kê Shopee &amp; hoá đơn TikTok Ads (Drive), chứng từ Nhanh.vn.", "<strong>Brand:</strong> theo dõi 6 kênh TikTok Organic, YouTube retention từng giây &amp; đối thủ, GA4, GSC 16 tháng &amp; Hub research 0đ."] },
+      pt_templates: { tag: "MCP-PORTAL v2.0.0", title: "Đã Đồng Bộ Đủ 57 / 57 Mẫu JSON Template", summary: "58 file trong mcp-portal/templates/ gồm catalog.json + 57 mẫu n8n__*.json.", bullets: ["Khớp 100% với 57 cổng <code>[MCP GATEWAY]</code> đang bật trên cụm <code>mcp-n8n</code>."] },
+
+      ops_overview: { tag: "OPS-DASHBOARD • SỨC KHOẺ HỆ THỐNG", title: "Tự Kiểm Tra Sức Khoẻ data-n8n, mcp-n8n, PostgreSQL & Docker", summary: "Truy cập qua Cloudflare Zero Trust Access tại https://ops.gochek.com.vn — nhìn 1 màn hình biết ngay toàn bộ hạ tầng.", bullets: ["<strong>Theo dõi 3 cụm lõi:</strong> quét liên tục trạng thái <code>data-n8n</code> (248 WF), <code>mcp-n8n</code> (57 Gateway) và kết nối <code>PostgreSQL</code>.", "<strong>Tài nguyên &amp; hạn token:</strong> theo dõi RAM/CPU/Logs từng container qua <code>docker-socket-proxy</code> và đếm ngược ngày hết hạn token/API key.", "<strong>Biểu đồ &amp; điều hướng thông minh:</strong> lịch sử tối đa 30 ngày với tooltip nổi; bấm vào nguồn lỗi tự nhảy đúng tới bảng đang lệch."] },
+      ops_autofix: { tag: "OPS-DASHBOARD • TỰ KHÔI PHỤC", title: "Phát Hiện Workflow Lỗi, Auto-Retry & Kéo Bù An Toàn", summary: "Tự xử lý các lỗi mạng/timeout nhất thời từ API sàn lúc nửa đêm, giảm thao tác vận hành thủ công.", bullets: ["<strong>Auto-retry tự động:</strong> tự kích hoạt chạy lại tối đa 1 lần cho lỗi tạm thời (chặn retry với lỗi 401/token).", "<strong>Kéo bù chủ động:</strong> hỗ trợ bấm chạy lại hoặc kéo bù dữ liệu tối đa 14 ngày ngay trên giao diện web tiếng Việt.", "<strong>Chốt an toàn hạ tầng:</strong> chặn chạy trùng, chặn khi RAM worker &gt;85% và khoá cứng toàn bộ cổng ghi/auth."] },
+      ops_mcp: { tag: "OPS-DASHBOARD • MCP-N8N", title: "Lưu Riêng Lịch Sử MCP Vào Bảng mcp_executions (35 Ngày)", summary: "Giải quyết triệt để tình trạng [MCP USER] gọi nhiều làm trôi mất execution của [MCP GATEWAY].", bullets: ["Kéo riêng theo từng <code>workflowId</code> của 57 <code>[MCP GATEWAY]</code> dựa trên watermark <code>exec_id</code>.", "Lưu <code>duration_ms</code> chính xác từng ms (sửa triệt để lỗi P95 0ms) và vẽ biểu đồ chính xác theo từng giờ/ngày."] },
+      ops_pg: { tag: "OPS-DASHBOARD • CHẤT LƯỢNG DỮ LIỆU", title: "26 Mốc Độ Tươi · 75 Tiêu Chí Đối Soát · Soi Chi Tiết Lỗi & CSV", summary: "Đảm bảo dữ liệu trong kho luôn mới, đủ và khớp số khi CSKH, Marketing, Kế toán, Brand khai thác.", bullets: ["<strong>Kiểm tra độ tươi (26 mốc):</strong> phát hiện ngay nguồn nào bị trễ hoặc ngừng đồng bộ quá ngưỡng thời gian.", "<strong>Đối soát theo tiêu chí (75 phép):</strong> kiểm tra cộng trừ/chéo đơn, tiền, tồn kho giữa sàn và Nhanh.vn (<strong>100/101</strong> đạt chuẩn).", "<strong>Soi chi tiết tận dòng:</strong> bấm mở tối đa 50 bản ghi lệch/thiếu qua role <code>gc_monitor_ro</code> (che cột bí mật) và bấm <strong>Sao chép CSV</strong> 1 chạm."] },
+      ops_tg: { tag: "OPS-DASHBOARD • TELEGRAM RELAY", title: "Cảnh Báo Sự Cố Nghiêm Trọng, Chống Spam & Bản Tin 07:30", summary: "Đẩy tin qua workflow mỏng [OPS DASHBOARD] TELEGRAM RELAY trên data-n8n tới đúng người ngay lập tức.", bullets: ["<strong>Báo sự cố nghiêm trọng:</strong> nhắn ngay khi sập container, đứt nguồn kéo dài, sắp hết hạn token hoặc auto-retry thất bại.", "<strong>Bộ lọc chống báo giả:</strong> kiểm tra luồng đang chạy (<code>running/waiting</code>), hỏi lại <code>workflowId</code>, xác nhận 2 nhịp &amp; nghỉ 30 phút/sự cố.", "<strong>Bản tin sáng 07:30:</strong> tự động tổng hợp điểm tin cậy, tình trạng 15 nguồn và danh sách lỗi cần chú ý mỗi ngày."] },
+
+      app_inbox: { tag: "LỚP 4 • ỨNG DỤNG CSKH", title: "GoChek Inbox — Hộp Thư Đa Kênh 4 Shop (Đã Bàn Giao)", summary: "Team Data đã bàn giao mã nguồn ứng dụng cho đội phát triển khác, tiếp tục duy trì tầng kết nối n8n & MCP.", bullets: ["Hộp thư chung 4 shop TikTok Shop &amp; Shopee tích hợp Agent gợi ý trả lời từ 59.584 tin nhắn thật.", "Duy trì 12 cổng webhook gửi tin/hậu mãi/tải ảnh/<code>boost_item</code>, 4 MCP Hậu mãi và 82 <code>[MCP USER]</code>."] },
+      app_hub: { tag: "LỚP 4 • CÔNG CỤ 0-TOKEN", title: "selfhost-tool-hub: 6 Công Cụ Research & Transcript 0đ", summary: "Giúp Brand & Marketing thu thập thông tin công khai không tốn chi phí API.", bullets: ["SearXNG, Google Trends, đọc web, yt-dlp/lấy lời thoại video, TikWM, Crawl4AI — đóng gói sẵn cổng MCP <code>brand-selfhost-research-hub</code>."] },
+
+      dept_cskh: { tag: "4 KHỐI PHÒNG BAN • CSKH", title: "Khối CSKH: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Phục vụ trực tiếp vận hành hộp thư đa kênh, hậu mãi và phân tích chất lượng CSKH.", bullets: ["Webhook chat/hoàn tức thì, lịch sử hội thoại 4 shop, hành trình vận đơn (<code>order_tracking_events</code>), đánh giá Shopee.", "12 cổng gửi tin/hậu mãi/tải ảnh + lệnh đẩy sản phẩm <code>boost_item</code> + 4 MCP Hậu mãi + app GoChek Inbox."] },
+      dept_mkt: { tag: "4 KHỐI PHÒNG BAN • MARKETING", title: "Khối Marketing: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Bao phủ toàn bộ chi phí Ads đa kênh, livestream, affiliate và bán hàng đa sàn.", bullets: ["Ads đa kênh: TikTok Business (10 MCP), Facebook Ads (4 MCP), Shopee Ads, Google Ads.", "Live/Video/Affiliate TikTok Shop &amp; Shopee Mở Rộng, TikTok Organic (4 MCP), tồn kho &amp; đơn đa kênh Nhanh.vn POS (5 MCP)."] },
+      dept_kt: { tag: "4 KHỐI PHÒNG BAN • KẾ TOÁN", title: "Khối Kế Toán: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Đủ dữ liệu đối soát doanh thu, chi phí sàn tới từng đơn và chứng từ.", bullets: ["Đơn hàng, doanh thu, phí từng đơn/sao kê, tiền ví, quyết toán.", "PDF sao kê tháng Shopee &amp; hoá đơn TikTok Ads (Google Drive), chứng từ kế toán &amp; đối chiếu tiền Nhanh.vn."] },
+      dept_brand: { tag: "4 KHỐI PHÒNG BAN • BRAND", title: "Khối Brand: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Đủ dữ liệu nội dung organic, video, website và tìm kiếm.", bullets: ["TikTok Organic (6 kênh), TikTok Shop Analytics Video 1/2, TikTok Business sáng tạo &amp; bình luận.", "YouTube (retention từng giây &amp; đối thủ), GA4, GSC (16 tháng), Google Ads &amp; bộ lấy lời thoại video 0đ <code>selfhost-tool-hub</code>."] },
+
+      gap_closed: { tag: "ĐỐI CHIẾU SƠ KẾT GIAI ĐOẠN 1", title: "Những Khoảng Trống Sơ Kết Đã Được Đóng Trọn Vẹn", summary: "Toàn bộ các đầu mục nợ kỹ thuật chính từ kỳ sơ kết 27/11 đã hoàn thành trước ngày 16/12/2026.", bullets: ["Bổ sung đủ TikTok Organic (6 kênh), Shopee Mở Rộng 3 app, Brand Team 4 nguồn Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP.", "Hoàn thiện CSKH hậu mãi, <code>ops-dashboard</code> + Telegram Relay, <code>mcp-portal v2.0.0</code>, thiết lập bảo mật cơ bản &amp; backup offsite Cloudflare R2."] },
+      gap_write: { tag: "HẠNG MỤC CHƯA TRIỂN KHAI 01", title: "Công Cụ Ghi (Ads / Sửa SP Lên Sàn)", summary: "Chủ động không dựng vì hiện chưa phát sinh nhu cầu sử dụng.", bullets: ["Giữ toàn bộ cổng MCP dữ liệu ở chế độ chỉ đọc (<code>gc_mcp_ro</code>) để đảm bảo an toàn tuyệt đối cho tài khoản quảng cáo và gian hàng."] },
+      gap_pancake: { tag: "HẠNG MỤC CHƯA TRIỂN KHAI 02", title: "Nguồn Dữ Liệu Pancake", summary: "Đang đợi tài khoản kết nối từ team Marketing.", bullets: ["Đã khảo sát sẵn tài liệu API trong thư mục <code>pancake/</code> để sẵn sàng triển khai ngay khi nhận được tài khoản."] },
+      gap_thirdparty: { tag: "PHỤ THUỘC BÊN THỨ 3 (03)", title: "3 Hạng Mục Chờ Bên Ngoài Duyệt / Bật", summary: "Phần hạ tầng và luồng xử lý bên trong đã dựng sẵn, chỉ chờ phê duyệt/bật từ nền tảng.", bullets: ["<strong>1. Facebook Messenger / Fanpage / Lead / Catalog:</strong> chờ xác minh Business Manager (BM) doanh nghiệp và nộp Meta App Review cho app <code>n8n API</code>.", "<strong>2. Google Ads Keyword Planner live:</strong> chờ Google duyệt nâng từ Explorer Access lên Basic Access.", "<strong>3. GA4 Site Search:</strong> chờ Brand Team bật tính năng <em>Site search</em> trong Data Streams trên GA4."] },
+
+      inbox_arch: { tag: "GOCHEK INBOX • ỨNG DỤNG", title: "Hộp Thư Tập Trung 4 Shop & Agent AI Gợi Ý Trả Lời", summary: "Hợp nhất hộp thư CSKH 4 gian hàng TikTok Shop & Shopee kèm Agent AI học từ dữ liệu thật.", bullets: ["<strong>Hợp nhất 4 gian hàng:</strong> gom toàn bộ hội thoại từ TikTok Shop (GOCHEK, Mall) và Shopee (Store, Chính Hãng) về một màn hình chung.", "<strong>Agent gợi ý câu trả lời:</strong> AI tham chiếu <strong>59.584 tin nhắn</strong> thật của GoChek để đề xuất phương án trả lời sát ngữ cảnh.", "<strong>Phạm vi bàn giao rõ ràng:</strong> mã nguồn app đã bàn giao cho đội phát triển khác vận hành; team Data tiếp tục duy trì ổn định tầng API/n8n/MCP."] },
+      inbox_cskh_gates: { tag: "GOCHEK INBOX • TƯƠNG TÁC HAI CHIỀU", title: "12 Cổng CSKH & Hậu Mãi Trên mcp-n8n", summary: "Không chỉ nhận và đọc tin — CSKH có thể gửi tin, xử lý khiếu nại và thao tác ngược lên thẳng 4 sàn.", bullets: ["<strong>Gửi tin &amp; media đa sàn:</strong> hỗ trợ gửi tin nhắn văn bản, tải &amp; gửi ảnh/video qua 12 cổng chuyên biệt trên <code>mcp-n8n</code>.", "<strong>Hậu mãi &amp; Affiliate Shopee:</strong> xử lý yêu cầu hoàn trả/hậu mãi cho 4 shop và hỗ trợ luồng chat Affiliate trên Shopee.", "<strong>Đẩy sản phẩm tức thì:</strong> tích hợp sẵn lệnh đẩy sản phẩm (<code>boost_item</code>) cho các gian hàng Shopee."] },
+      inbox_mcp_user: { tag: "GOCHEK INBOX • TRA CỨU TRONG PHIÊN CHAT", title: "82 Workflow [MCP USER] + 4 Cổng MCP Hậu Mãi", summary: "Phục vụ tra cứu tức thì thông tin đơn hàng và vận đơn ngay trong lúc nhân sự/Agent trả lời khách.", bullets: ["<strong>82 luồng tra cứu nhanh:</strong> cụm <code>[MCP USER]</code> tách riêng phục vụ tìm kiếm thông tin đơn hàng theo từng gian hàng.", "<strong>Hành trình giao &amp; hoàn huỷ:</strong> xem tức thì lịch sử vận đơn chi tiết (<code>order_tracking_events</code>) và tình trạng hoàn trả.", "<strong>Đánh giá &amp; lịch sử khách:</strong> tra cứu nhanh đánh giá Shopee và các phiên trao đổi cũ để xử lý khéo léo, chính xác."] },
+      inbox_realtime: { tag: "GOCHEK INBOX • ĐỒNG BỘ TỨC THÌ", title: "Webhook Realtime & Vận Hành Ổn Định 24/7", summary: "Tin nhắn mới và biến động hoàn trả đổ về ngay lập tức mà không làm sai lệch thống kê hệ thống khác.", bullets: ["<strong>Nhận webhook 24/7:</strong> toàn bộ sự kiện chat &amp; hoàn trả đi qua <code>macmini-n8n-tunnel</code> về hệ thống theo thời gian thực.", "<strong>Không làm trôi số liệu Gateway:</strong> <code>ops-dashboard</code> tách riêng lịch sử 57 <code>[MCP GATEWAY]</code> vào <code>mcp_executions</code> khỏi lưu lượng lớn của <code>[MCP USER]</code>.", "<strong>Token tự làm mới:</strong> token kết nối 4 shop được quản lý và auto-refresh tập trung trong PostgreSQL."] },
+
+      bk_schedule: { tag: "SAO LƯU • LỊCH LAUNCHD 03:00", title: "Chạy Tự Động Cấp Hệ Điều Hành (03:00 Sáng Hằng Ngày)", summary: "Không phụ thuộc vào Docker hay n8n để đảm bảo vẫn chạy ngay cả khi container đang bảo trì.", bullets: ["Dùng <code>launchd</code> trên macOS Mac mini, gọi <code>pg_dump</code> định dạng custom nén toàn bộ 22 schema / 771 bảng.", "Dung lượng thực tế giảm từ <strong>47 GB</strong> (kèm index/raw) xuống chỉ còn <strong>2.83 GiB/bản</strong> (~94%)."] },
+      bk_local: { tag: "SAO LƯU • TẠI CHỖ MAC MINI", title: "Bản Sao Cục Bộ SSD Nội Bộ (Xoay Vòng 3 Ngày)", summary: "Giữ bản sao gần nhất ngay trên máy chủ Mac mini để khôi phục nhanh không cần tải qua mạng.", bullets: ["Tự động xoay vòng giữ 3 ngày gần nhất, xoá các bản cũ hơn để không đầy ổ đĩa Mac mini."] },
+      bk_r2: { tag: "SAO LƯU • OFFSITE CLOUDFLARE R2", title: "Mã Hoá AES-256-CBC & Đẩy Lên Cloudflare R2 (0đ/Tháng)", summary: "Bảo vệ dữ liệu khi có sự cố phần cứng/vật lý tại văn phòng.", bullets: ["File backup được mã hoá bằng <code>openssl enc -aes-256-cbc -pbkdf2</code> trước khi rời Mac mini.", "Lưu song song 3 ngày gần nhất trên bucket riêng tư Cloudflare R2 (~8.5 GiB, nằm trong hạn mức miễn phí 10 GB → <strong>0đ</strong>)."] },
+      bk_restore: { tag: "SAO LƯU • KHÔI PHỤC", title: "Tách Khoá Giải Mã & Quy Trình Phục Hồi Sẵn Sàng", summary: "Đảm bảo bản backup trên Cloud vô dụng nếu lộ quyền đọc bucket R2.", bullets: ["Passphrase giải mã lưu tách biệt hoàn toàn với tài khoản Cloudflare R2.", "Đã ghi chép đầy đủ lệnh tải, giải mã và <code>pg_restore</code> trong tài liệu kỹ thuật bàn giao."] },
+
+      sec_zerotrust: { tag: "BẢO MẬT • ZERO TRUST & TUNNEL", title: "Cloudflare Zero Trust Access & Tunnel (265/265 Webhook)", summary: "Đóng toàn bộ cổng quản trị trước Internet công cộng mà không làm gián đoạn webhook sàn.", bullets: ["Bật Cloudflare Access (OTP/Email nội bộ) cho <code>data-n8n</code>, <code>mcp-n8n</code>, <code>ops-dashboard</code> và <code>pgweb</code>.", "Không mở port trực tiếp trên router; toàn bộ traffic đi qua <code>macmini-n8n-tunnel</code> và cấu hình bypass chuẩn cho 265/265 webhook."] },
+      sec_db_roles: { tag: "BẢO MẬT • TÁCH QUYỀN POSTGRESQL", title: "Phân Quyền Chỉ Đọc Nghiêm Ngặt (gc_mcp_ro & gc_monitor_ro)", summary: "Ngăn chặn tuyệt đối rủi ro AI hoặc query phân tích làm thay đổi dữ liệu hoặc lộ token sàn.", bullets: ["<code>mcp-n8n</code> sử dụng riêng role <code>gc_mcp_ro</code>: chỉ <code>SELECT</code> trên các schema dữ liệu, <strong>cấm ghi/xoá</strong> và <strong>cấm đọc bảng chứa token/credential</strong>.", "<code>ops-dashboard</code> dùng role <code>gc_monitor_ro</code>; cổng PostgreSQL khoá nội bộ <code>127.0.0.1:5434</code>."] },
+      sec_creds: { tag: "BẢO MẬT • CREDENTIALS & DOCKER", title: "2FA n8n, API Key Tối Thiểu & Docker Proxy Chỉ Đọc", summary: "Giảm thiểu bề mặt tấn công cho hạ tầng container trên Mac mini.", bullets: ["Bật 2FA cho tài khoản quản trị n8n; cấp API key n8n theo quyền tối thiểu.", "Token sàn lưu và tự refresh trong PostgreSQL; <code>ops-dashboard</code> đọc container qua <code>docker-socket-proxy</code> chế độ chỉ đọc."] },
+      sec_portal_audit: { tag: "BẢO MẬT • KIỂM SOÁT ĐẦU RA", title: "Google OAuth Trên MCP Portal & Nhật Ký gateway_logs", summary: "Mọi lượt truy vấn dữ liệu từ nhân sự và Bot đều được định danh và lưu vết.", bullets: ["Nhân sự đăng nhập Google và được duyệt quyền theo phòng ban; Bot nội bộ gắn <code>user_identities</code> &amp; khoá chế độ read-only.", "Toàn bộ <strong>24.354 lượt gọi</strong> (01/12 → 16/12/2026) đều lưu vết tham số và kết quả trong <code>gateway_logs</code>."] }
+    };
+
+    const ARCH_TREE_NODES = {
+      l1_hub: {
+        title: "selfhost-tool-hub", sub: "6 công cụ Research 0đ", logos: "hub",
+        children: [
+          { label: "SearXNG · Trends · yt-dlp · Crawl4AI", infoId: "app_hub" }
+        ]
+      },
+      l2_data: {
+        title: "Cụm data-n8n (:5678)", sub: "248 WF (231 bật) · 0 Code", logos: "n8n,python", hero: true,
+        children: [
+          { label: "69 thư mục gọn · 0 WF ngoài gốc", infoId: "l2_n8n" },
+          { label: "Cloudflare Tunnel (265/265 webhook)", infoId: "l2_infra" },
+          { label: "Đối soát 100/101 (Chuẩn 100% API)", infoId: "l2_reconcile" }
+        ]
+      },
+      l3_pg: {
+        title: "PostgreSQL Warehouse", sub: "22 Schema · 771 Bảng · 47GB", logos: "postgres", hero: true,
+        children: [
+          { label: "~24,8M dòng + raw_data + Từ điển", infoId: "cov_warehouse" },
+          { label: "Role gc_mcp_ro & gc_monitor_ro", infoId: "l2_security" }
+        ]
+      },
+      l3_backup: {
+        title: "Sao lưu Tự động (03:00)", sub: "2.83 GiB/bản · Lưu 2 nơi (3 ngày)", logos: "r2,disk",
+        children: [
+          { label: "Sao lưu cục bộ trên Mac mini (SSD nội bộ)", infoId: "l2_backup" },
+          { label: "Mã hoá AES-256 → Đưa lên Cloud (R2)", infoId: "l2_backup" }
+        ]
+      },
+      l3_mcp: {
+        title: "Cụm mcp-n8n (:5679)", sub: "57 Gateway (686 tool) · 12 cổng CSKH", logos: "mcp,n8n", hero: true,
+        children: [
+          { label: "TikTok Shop (13) & Shopee/Mở Rộng (15)", infoId: "mcp_tts" },
+          { label: "TTB (10) · Organic (4) · FB (4) · Nhanh (5)", infoId: "mcp_ttb" },
+          { label: "YouTube (2) · GA4 · GSC · GAds · Hub", infoId: "mcp_google" },
+          { label: "12 Cổng CSKH & Hậu mãi + 82 [MCP USER] Inbox", infoId: "app_inbox" }
+        ]
+      },
+      l34_portal: {
+        title: "mcp-portal v2.0.0", sub: "24.354 lượt · 57/57 mẫu", logos: "mcp,shield",
+        directPopup: "pt_gateway",
+        children: []
+      },
+      l4_cskh: { title: "Khối CSKH", sub: "Chat · Vận đơn · Hậu mãi", logos: "inbox", children: [{ label: "12 cổng + 4 MCP Hậu mãi + boost_item", infoId: "dept_cskh" }] },
+      l4_mkt: { title: "Khối Marketing", sub: "Ads · Live · Affiliate · POS", logos: "tiktok_biz,facebook", children: [{ label: "TTB · FB · Shopee · GAds · Nhanh.vn", infoId: "dept_mkt" }] },
+      l4_kt: { title: "Khối Kế toán", sub: "Đơn · Phí · Ví · Hoá đơn", logos: "postgres,nhanh", children: [{ label: "Quyết toán · PDF Drive · Chứng từ Nhanh", infoId: "dept_kt" }] },
+      l4_brand: { title: "Khối Brand", sub: "Organic · YT · GA4 · GSC", logos: "youtube,ga4,gsc", children: [{ label: "6 kênh Organic · YT retention · Hub 0đ", infoId: "dept_brand" }] },
+      l4_ops: {
+        title: "ops-dashboard", sub: "Kiểm tra sức khoẻ · Độ tươi · Tự khôi phục", logos: "ops,telegram",
+        children: [
+          { label: "Tự kiểm tra sức khoẻ data-n8n, mcp-n8n & PostgreSQL", infoId: "ops_overview" },
+          { label: "Kiểm tra độ tươi & chất lượng dữ liệu theo tiêu chí", infoId: "ops_pg" },
+          { label: "Phát hiện workflow lỗi & tự động khôi phục (Auto-retry)", infoId: "ops_autofix" },
+          { label: "Gửi cảnh báo Telegram ngay khi có lỗi nghiêm trọng", infoId: "ops_tg" }
+        ]
+      },
+      l4_tg: {
+        title: "Telegram Relay", sub: "Cảnh báo sự cố & 07:30", logos: "telegram",
+        children: [
+          { label: "Nhóm cảnh báo (Chống spam)", infoId: "ops_tg" }
+        ]
+      },
+      l4_inbox: {
+        title: "App GoChek Inbox", sub: "4 Shop (Đã bàn giao)", logos: "inbox",
+        children: [
+          { label: "Hộp thư chung + Agent 59.584 tin nhắn", infoId: "app_inbox" }
+        ]
+      }
+    };
+
+    let zoomScale = 1, panX = 24, panY = 24, isPanning = false, startMouseX = 0, startMouseY = 0, didDragCanvas = false;
+
+    function updateCanvasTransform() {
+      const canvas = document.getElementById("mmCanvas");
+      const label = document.getElementById("zoomLabel");
+      const rx = Math.round(panX), ry = Math.round(panY);
+      if (canvas) {
+        canvas.style.transform = Math.abs(zoomScale - 1) < 0.005 ? `translate(${rx}px, ${ry}px)` : `translate(${rx}px, ${ry}px) scale(${zoomScale})`;
+      }
+      if (label) label.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    function stepZoom(delta) {
+      const viewport = document.getElementById("mmViewport");
+      if (!viewport) return;
+      const rect = viewport.getBoundingClientRect();
+      applyZoomAtPoint(zoomScale + delta, rect.width / 2, rect.height / 2);
+    }
+
+    function applyZoomAtPoint(targetScale, mx, my) {
+      const clamped = Math.min(Math.max(targetScale, 0.35), 2.2);
+      const ratio = clamped / zoomScale;
+      panX = mx - (mx - panX) * ratio;
+      panY = my - (my - panY) * ratio;
+      zoomScale = clamped;
+      updateCanvasTransform();
+    }
+
+    function resetZoomAndPan() {
+      const viewport = document.getElementById("mmViewport");
+      const canvas = document.getElementById("mmCanvas");
+      zoomScale = 1;
+      if (viewport && canvas) {
+        const vw = viewport.clientWidth, vh = viewport.clientHeight;
+        const cw = canvas.scrollWidth, ch = canvas.scrollHeight;
+        const fit = Math.min((vw - 40) / cw, (vh - 28) / ch, 1);
+        zoomScale = fit >= 0.96 ? 1 : Math.max(Math.floor(fit * 20) / 20, 0.65);
+        panX = Math.round(Math.max((vw - cw * zoomScale) / 2, 16));
+        panY = Math.round(Math.max((vh - ch * zoomScale) / 2, 12));
+      } else { panX = 24; panY = 24; }
+      updateCanvasTransform();
+      requestAnimationFrame(drawAllConnections);
+    }
+
+    function initZoomAndPanEvents() {
+      const viewport = document.getElementById("mmViewport");
+      if (!viewport) return;
+      viewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        applyZoomAtPoint(zoomScale * (e.deltaY < 0 ? 1.09 : 0.91), e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+      viewport.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || e.target.closest(".zoom-toolbar")) return;
+        isPanning = true; didDragCanvas = false;
+        startMouseX = e.clientX - panX; startMouseY = e.clientY - panY;
+        viewport.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isPanning) return;
+        const nx = e.clientX - startMouseX, ny = e.clientY - startMouseY;
+        if (Math.hypot(nx - panX, ny - panY) > 5) didDragCanvas = true;
+        panX = nx; panY = ny;
+        updateCanvasTransform();
+      });
+      window.addEventListener("mouseup", () => {
+        if (isPanning) { isPanning = false; viewport.classList.remove("dragging"); }
+      });
+    }
+
+    function buildMasterArchitectureTree() {
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        const mount = document.getElementById(`mount-${key}`);
+        if (!mount) return;
+        const node = ARCH_TREE_NODES[key];
+        const isDirect = Boolean(node.directPopup);
+        const childrenHtml = isDirect ? "" : node.children.map((ch, cIdx) => `
+          <div class="mm-child-row">
+            <div class="mm-child-box" id="cbox-child-${key}-${cIdx}" onclick="event.stopPropagation(); if(!didDragCanvas) openInfoPopup('${ch.infoId}')">
+              <span class="mm-child-text">${ch.label}</span>
+              <span class="mm-child-action">Chi tiết ↗</span>
+            </div>
+          </div>`).join("");
+        const clickAction = isDirect
+          ? `if(!didDragCanvas) openInfoPopup('${node.directPopup}')`
+          : `if(!didDragCanvas) toggleNodeChildren('${key}')`;
+        mount.innerHTML = `
+          <div class="mm-node-row" id="row-${key}">
+            <div class="arch-node${node.hero ? ' hero-node' : ''}" id="box-${key}" onclick="${clickAction}">
+              <div class="node-left-wrap">
+                ${renderStackLogos(node.logos)}
+                <div>
+                  <div class="arch-node-title">${node.title}</div>
+                  <div class="arch-node-sub">${node.sub}</div>
+                </div>
+              </div>
+              <div class="arch-node-badge" id="badge-${key}">${isDirect ? "↗" : "+"}</div>
+            </div>
+            ${isDirect ? "" : `<div class="mm-children-col" id="children-${key}">${childrenHtml}</div>`}
+          </div>`;
+      });
+    }
+
+    let connAnimRaf = null;
+    function animateConnections(duration = 440) {
+      if (connAnimRaf) cancelAnimationFrame(connAnimRaf);
+      const start = performance.now();
+      function tick(now) {
+        drawAllConnections();
+        if (now - start < duration) {
+          connAnimRaf = requestAnimationFrame(tick);
+        } else {
+          connAnimRaf = null;
+          drawAllConnections();
+        }
+      }
+      connAnimRaf = requestAnimationFrame(tick);
+    }
+
+    function measureChildrenSize(col) {
+      const rows = Array.from(col.children);
+      const totalH = rows.reduce((acc, el) => acc + el.offsetHeight, 0) + Math.max(0, rows.length - 1) * 6 + 12;
+      const totalW = rows.reduce((max, el) => Math.max(max, el.offsetWidth), 321) + 8;
+      return { w: totalW, h: totalH };
+    }
+
+    function setNodeExpanded(key, open) {
+      const box = document.getElementById(`box-${key}`), col = document.getElementById(`children-${key}`), badge = document.getElementById(`badge-${key}`);
+      if (!col || !box || !badge) return;
+      if (open) {
+        col.classList.add("open");
+        box.classList.add("expanded");
+        badge.textContent = "−";
+        const { w, h } = measureChildrenSize(col);
+        col.style.maxWidth = w + "px";
+        col.style.maxHeight = h + "px";
+      } else {
+        if (col.classList.contains("open")) {
+          const { w, h } = measureChildrenSize(col);
+          col.style.maxWidth = w + "px";
+          col.style.maxHeight = h + "px";
+          void col.offsetHeight;
+        }
+        col.classList.remove("open");
+        box.classList.remove("expanded");
+        badge.textContent = "+";
+        col.style.maxWidth = "0px";
+        col.style.maxHeight = "0px";
+      }
+    }
+
+    function toggleNodeChildren(key) {
+      const col = document.getElementById(`children-${key}`);
+      if (!col) return;
+      setNodeExpanded(key, !col.classList.contains("open"));
+      animateConnections(440);
+    }
+
+    function expandAllTreeNodes() {
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        if (ARCH_TREE_NODES[key].directPopup) return;
+        setNodeExpanded(key, true);
+      });
+      animateConnections(440);
+    }
+
+    function collapseAllTreeNodes() {
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        if (ARCH_TREE_NODES[key].directPopup) return;
+        setNodeExpanded(key, false);
+      });
+      animateConnections(440);
+    }
+
+    function getRelativeRect(el, container) {
+      const r1 = el.getBoundingClientRect(), r2 = container.getBoundingClientRect(), s = zoomScale || 1;
+      const left = (r1.left - r2.left) / s, top = (r1.top - r2.top) / s, width = r1.width / s, height = r1.height / s;
+      return { left, right: left + width, top, bottom: top + height, width, height, midY: top + height / 2 };
+    }
+
+    function makeBezierPath(x1, y1, x2, y2, stroke = "#111111", width = 1.5, dashed = false, marker = false) {
+      const dx = Math.max(Math.abs(x2 - x1) * 0.48, 18);
+      return `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dashed ? 'stroke-dasharray="4,4"' : ''} ${marker ? 'marker-end="url(#mm-arrow)"' : ''} />`;
+    }
+
+    function drawAllConnections() {
+      const canvas = document.getElementById("mmCanvas"), svg = document.getElementById("archSvgOverlay");
+      if (!canvas || !svg) return;
+      svg.setAttribute("width", canvas.scrollWidth);
+      svg.setAttribute("height", canvas.scrollHeight);
+
+      let paths = `<defs><marker id="mm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" /></marker></defs>`;
+      const g = (id) => document.getElementById(id);
+      const rect = (id) => g(id) ? getRelativeRect(g(id), canvas) : null;
+
+      const l1Main = rect("l1-main-frame");
+      const bData = rect("box-l2_data"), rData = rect("row-l2_data");
+      const bPg = rect("box-l3_pg"), rPg = rect("row-l3_pg");
+      const bBk = rect("box-l3_backup");
+      const bMcp = rect("box-l3_mcp"), rMcp = rect("row-l3_mcp");
+      const bPort = rect("box-l34_portal"), rPort = rect("row-l34_portal");
+      const bHub = rect("box-l1_hub"), rHub = rect("row-l1_hub");
+      const bOps = rect("box-l4_ops"), rOps = rect("row-l4_ops");
+      const bTg = rect("box-l4_tg"), bInb = rect("box-l4_inbox");
+      const depts = ["box-l4_cskh", "box-l4_mkt", "box-l4_kt", "box-l4_brand"].map(rect).filter(Boolean);
+
+      if (l1Main && bData && rData && bPg && rPg && bMcp && rMcp && bPort && rPort) {
+        paths += makeBezierPath(l1Main.right, l1Main.midY, bData.left, bData.midY, "#111", 2.0, false, true);
+        paths += makeBezierPath(rData.right, bData.midY, bPg.left, bPg.midY, "#111", 2.2, false, true);
+        if (bBk) {
+          paths += `<path d="M ${bPg.left + bPg.width / 2} ${bPg.top} L ${bBk.left + bBk.width / 2} ${bBk.bottom}" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#mm-arrow)" />`;
+        }
+        paths += makeBezierPath(rPg.right, bPg.midY, bMcp.left, bMcp.midY, "#111", 2.2, false, true);
+        if (bHub) {
+          const sx = (rHub ? rHub.right : bHub.right), sy = bHub.midY;
+          const ex = bMcp.left, ey = bMcp.bottom - 10;
+          const xNear = l1Main.right + 16;
+          const corridorY = Math.max(bData.bottom, bPg.bottom, bMcp.bottom) + 18;
+          paths += `<path d="M ${sx} ${sy} C ${xNear} ${sy}, ${xNear} ${corridorY}, ${xNear + 24} ${corridorY} L ${ex - 26} ${corridorY} C ${ex - 8} ${corridorY}, ${ex - 10} ${ey}, ${ex} ${ey}" fill="none" stroke="#888888" stroke-width="1.25" stroke-dasharray="4,4" marker-end="url(#mm-arrow)" />`;
+        }
+        paths += makeBezierPath(rMcp.right, bMcp.midY, bPort.left, bPort.midY, "#111", 2.0, false, true);
+        depts.forEach(d => { paths += makeBezierPath(rPort.right, bPort.midY, d.left, d.midY, "#111", 1.5, false, true); });
+        if (bOps) {
+          const drawDownToOps = (src, targetX) => {
+            const sx = src.left + src.width / 2, sy = src.bottom;
+            const ty = bOps.top;
+            const my = sy + (ty - sy) * 0.55;
+            return `<path d="M ${sx} ${sy} C ${sx} ${my}, ${targetX} ${my}, ${targetX} ${ty}" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,4" marker-end="url(#mm-arrow)" />`;
+          };
+          paths += drawDownToOps(bData, bOps.left + bOps.width * 0.25);
+          paths += drawDownToOps(bPg, bOps.left + bOps.width * 0.5);
+          paths += drawDownToOps(bMcp, bOps.left + bOps.width * 0.75);
+          if (bTg && rOps) paths += makeBezierPath(rOps.right, bOps.midY, bTg.left, bTg.midY, "#2563eb", 1.5, false, true);
+        }
+        if (bInb && depts[0]) paths += makeBezierPath(depts[0].right, depts[0].midY, bInb.left, bInb.midY, "#111", 1.9, false, true);
+      }
+
+      Object.keys(ARCH_TREE_NODES).forEach(key => {
+        const col = g(`children-${key}`), pBox = g(`box-${key}`);
+        if (!col || !col.classList.contains("open") || !pBox) return;
+        const rP = getRelativeRect(pBox, canvas);
+        col.querySelectorAll(":scope > .mm-child-row > .mm-child-box").forEach(cb => {
+          const rC = getRelativeRect(cb, canvas);
+          paths += makeBezierPath(rP.right, rP.midY, rC.left, rC.midY, "#111", 1.35, false, false);
+        });
+      });
+      svg.innerHTML = paths;
+    }
+
+    window.addEventListener("resize", () => requestAnimationFrame(drawAllConnections));
+
+    function openInfoPopup(infoKey) {
+      const item = INFO_POPUPS[infoKey];
+      if (!item) return;
+      document.getElementById("popupTag").textContent = item.tag;
+      document.getElementById("popupTitle").textContent = item.title;
+      let html = `<div class="popup-summary">${item.summary}</div>`;
+      if (item.bullets?.length) {
+        html += `<div class="popup-bullets">${item.bullets.map(b => `<div class="popup-bullet-item">• ${b}</div>`).join("")}</div>`;
+      }
+      if (item.table?.headers && item.table?.rows) {
+        const ths = item.table.headers.map(h => `<th>${h}</th>`).join("");
+        const trs = item.table.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        html += `<table class="popup-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      }
+      document.getElementById("popupBody").innerHTML = html;
+      document.getElementById("popupOverlay").classList.add("open");
+    }
+
+    function closePopup() { document.getElementById("popupOverlay").classList.remove("open"); }
+
+    let currentSlide = 0;
+    const totalSlides = document.querySelectorAll(".slide").length || 9;
+
+    function renderDots() {
+      document.getElementById("progressDots").innerHTML = Array.from({ length: totalSlides }).map((_, idx) =>
+        `<div class="dot ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})" title="Slide ${idx + 1}"></div>`).join("");
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      document.querySelectorAll(".slide").forEach((s, idx) => s.classList.toggle("active", idx === currentSlide));
+      document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => btn.classList.toggle("current-tab", Number(btn.dataset.nav) === currentSlide));
+      document.getElementById("slideCounter").textContent = `${currentSlide + 1 < 10 ? "0" : ""}${currentSlide + 1} / ${totalSlides < 10 ? "0" : ""}${totalSlides}`;
+      renderDots();
+      if (currentSlide === 1) setTimeout(resetZoomAndPan, 60);
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closePopup(); return; }
+      if (document.getElementById("popupOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateStaticLogos();
+      buildMasterArchitectureTree();
+      initZoomAndPanEvents();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
