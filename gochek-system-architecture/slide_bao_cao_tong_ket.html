@@ -632,6 +632,20 @@
       border-style: dashed;
       background: #fafafa;
     }
+    .src-card.hub-strip {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      gap: 14px;
+    }
+    .src-card.hub-strip .hub-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
     .src-card-top {
       display: flex;
       align-items: center;
@@ -1092,8 +1106,8 @@
     <section class="slide active" data-index="0">
       <div class="cover-center">
         <div class="cover-top-bar">
-          <span class="cover-tag">BÁO CÁO TỔNG KẾT DỰ ÁN · 16/12/2026</span>
-          <span class="cover-meta">Thời gian triển khai: 03/11 → 16/12/2026 (khảo sát API từ 24/10/2026)</span>
+          <span class="cover-tag">BÁO CÁO TỔNG KẾT DỰ ÁN · 18/12/2026</span>
+          <span class="cover-meta">Thời gian triển khai: 03/11 → 18/12/2026 (khảo sát API từ 24/10/2026)</span>
         </div>
 
         <h1 class="cover-main-title">
@@ -1107,26 +1121,26 @@
         <div class="cover-kpi-grid">
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_sources')">
             <div class="cover-kpi-label">NGUỒN DỮ LIỆU</div>
-            <div class="cover-kpi-num">15</div>
-            <div class="cover-kpi-unit">Nguồn đồng bộ tự động 24/7</div>
+            <div class="cover-kpi-num">16</div>
+            <div class="cover-kpi-unit">Nguồn đồng bộ tự động 24/7 (+ Pancake Chat)</div>
           </div>
 
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_warehouse')">
             <div class="cover-kpi-label">KHO DỮ LIỆU</div>
-            <div class="cover-kpi-num">771</div>
-            <div class="cover-kpi-unit">Bảng · 22 schema · ~24,8M dòng</div>
+            <div class="cover-kpi-num">794</div>
+            <div class="cover-kpi-unit">Bảng &amp; view · 23 schema · ~25,0M dòng</div>
           </div>
 
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_workflows')">
             <div class="cover-kpi-label">WORKFLOW TỰ ĐỘNG</div>
-            <div class="cover-kpi-num">248</div>
-            <div class="cover-kpi-unit">231 đang bật · 69 thư mục</div>
+            <div class="cover-kpi-num">257</div>
+            <div class="cover-kpi-unit">238 đang bật · 70 thư mục · 0 Code node</div>
           </div>
 
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_mcp')">
             <div class="cover-kpi-label">CỔNG MCP &amp; TOOL</div>
-            <div class="cover-kpi-num">57 / 686</div>
-            <div class="cover-kpi-unit">Cổng Gateway &amp; công cụ AI</div>
+            <div class="cover-kpi-num">59 / 709</div>
+            <div class="cover-kpi-unit">57 Portal + 2 Pancake Chat (TEST MCP)</div>
           </div>
 
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_portal')">
@@ -1136,9 +1150,9 @@
           </div>
 
           <div class="cover-kpi-tile" onclick="openInfoPopup('cov_ops_backup')">
-            <div class="cover-kpi-label">ĐỘ TIN CẬY &amp; SAO LƯU</div>
-            <div class="cover-kpi-num">100%</div>
-            <div class="cover-kpi-unit">Đối soát API · Backup R2 03:00</div>
+            <div class="cover-kpi-label">GIÁM SÁT &amp; SAO LƯU</div>
+            <div class="cover-kpi-num">110</div>
+            <div class="cover-kpi-unit">29 độ tươi · 81 đối soát · Backup R2 03:00</div>
           </div>
         </div>
       </div>
@@ -1168,7 +1182,7 @@
             <div class="arch-layer-col" id="col-l1" style="min-width: 290px;">
               <div class="layer-col-header">LỚP 01 • ĐẦU API ĐA KÊNH</div>
               <div class="layer-group-frame" id="l1-main-frame">
-                <div class="layer-group-label">15 NGUỒN DỮ LIỆU ĐỘC LẬP</div>
+                <div class="layer-group-label">16 NGUỒN DỮ LIỆU ĐỘC LẬP</div>
                 <div class="l1-sources-grid">
                   <button type="button" class="src-pill" onclick="openInfoPopup('cov_tts')"><span class="src-dot" style="background:#111111;"></span>TikTok Shop · GoChek</button>
                   <button type="button" class="src-pill" onclick="openInfoPopup('cov_tts')"><span class="src-dot" style="background:#111111;"></span>TikTok Shop · Mall</button>
@@ -1185,6 +1199,7 @@
                   <button type="button" class="src-pill" onclick="openInfoPopup('cov_ga4')"><span class="src-dot" style="background:#d97706;"></span>Google GA4</button>
                   <button type="button" class="src-pill" onclick="openInfoPopup('cov_gsc')"><span class="src-dot" style="background:#16a34a;"></span>Search Console</button>
                   <button type="button" class="src-pill" onclick="openInfoPopup('cov_gads')"><span class="src-dot" style="background:#1d4ed8;"></span>Google Ads</button>
+                  <button type="button" class="src-pill" onclick="openInfoPopup('cov_pancake')"><span class="src-dot" style="background:#0d9488;"></span>Pancake Chat (4)</button>
                 </div>
               </div>
               <div class="layer-group-frame l1-hub-frame" id="l1-hub-frame">
@@ -1263,26 +1278,26 @@
     </section>
 
     <!-- =================================================================
-         SLIDE 03: TOÀN BỘ 15 NGUỒN DỮ LIỆU ĐỘC LẬP & SELFHOST HUB
+         SLIDE 03: TOÀN BỘ 16 NGUỒN DỮ LIỆU ĐỘC LẬP & SELFHOST HUB
          ================================================================= -->
     <section class="slide" data-index="2">
       <div class="slide-header">
         <div>
           <div class="slide-step">SLIDE 03 / 09 — TOÀN BỘ NGUỒN DỮ LIỆU &amp; RESEARCH HUB</div>
-          <h2 class="slide-title">15 Nguồn Dữ Liệu Độc Lập &amp; Selfhost Hub — Bấm Từng Nguồn Để Xem Chi Tiết</h2>
+          <h2 class="slide-title">16 Nguồn Dữ Liệu Độc Lập &amp; Selfhost Hub — Bấm Từng Nguồn Để Xem Chi Tiết</h2>
         </div>
         <span class="slide-hint">Ấn từng thẻ để mở popup độ phủ API, số bảng &amp; cổng MCP tương ứng</span>
       </div>
 
       <div class="slide-body">
         <div class="context-flow-bar">
-          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_sources')">15 Nguồn chạy 24/7 ↗</span>
+          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_sources')">16 Nguồn chạy 24/7 ↗</span>
           <span class="context-arrow">·</span>
-          <span class="context-pill clickable" onclick="openInfoPopup('cov_warehouse')">22 Schema · 771 Bảng · ~24,8M dòng ↗</span>
+          <span class="context-pill clickable" onclick="openInfoPopup('cov_warehouse')">23 Schema · 794 Bảng/View · ~25,0M dòng ↗</span>
           <span class="context-arrow">·</span>
-          <span class="context-pill clickable" onclick="openInfoPopup('l2_n8n')">data-n8n: 248 WF (231 bật) ↗</span>
+          <span class="context-pill clickable" onclick="openInfoPopup('l2_n8n')">data-n8n: 257 WF (238 bật) ↗</span>
           <span class="context-arrow">·</span>
-          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_mcp')">57 MCP Gateway · 686 Công cụ ↗</span>
+          <span class="context-pill highlight clickable" onclick="openInfoPopup('cov_mcp')">59 Cổng MCP · 709 Công cụ ↗</span>
         </div>
 
         <div class="sources-grid-16">
@@ -1376,10 +1391,21 @@
             <div class="src-card-meta">15 bảng · 9/9 luồng GAQL · 114.616 search terms &amp; hiệu suất</div>
           </div>
 
-          <div class="src-card hub-card" onclick="openInfoPopup('app_hub')">
-            <div class="src-card-top"><span data-stack-logos="hub"></span><span class="src-card-badge">1 MCP · 0đ</span></div>
-            <div class="src-card-title">16. selfhost-tool-hub</div>
-            <div class="src-card-meta">6 công cụ Research 0đ: SearXNG, Trends, yt-dlp, Crawl4AI</div>
+          <div class="src-card" onclick="openInfoPopup('cov_pancake')">
+            <div class="src-card-top"><span data-stack-logos="pancake"></span><span class="src-card-badge">2 MCP</span></div>
+            <div class="src-card-title">16. Pancake Chat (4 Page VN)</div>
+            <div class="src-card-meta">14/14 API · 19 bảng · 8'/30'/1h · Hội thoại, tin nhắn, thống kê</div>
+          </div>
+
+          <div class="src-card hub-card hub-strip" onclick="openInfoPopup('app_hub')">
+            <div class="hub-strip-left">
+              <span data-stack-logos="hub"></span>
+              <div>
+                <div class="src-card-title">Nhánh phụ 0-token · selfhost-tool-hub (nối thẳng mcp-n8n)</div>
+                <div class="src-card-meta">6 công cụ Research &amp; Social công khai 0đ: SearXNG, Google Trends, đọc web, yt-dlp/transcript, TikWM, Crawl4AI</div>
+              </div>
+            </div>
+            <span class="src-card-badge">1 MCP · 0đ</span>
           </div>
         </div>
       </div>
@@ -1404,7 +1430,7 @@
             <div>
               <div class="min-box-code">MỤC ĐÍCH CỐT LÕI · HTTPS://OPS.GOCHEK.COM.VN</div>
               <div style="font-size:15.5px; font-weight:800;">
-                Thay thế việc kiểm tra thủ công 248 workflow, 15 nguồn dữ liệu &amp; 57 cổng MCP mỗi ngày — tự phát hiện sự cố, tự khôi phục lỗi tạm thời và chỉ báo Telegram khi cần người xử lý (100/101 đối soát · 26 bảng độ tươi · 75 tiêu chí · 30 ngày).
+                Thay thế việc kiểm tra thủ công 257 workflow, 16 nguồn dữ liệu &amp; 59 cổng MCP mỗi ngày — tự phát hiện sự cố, tự khôi phục lỗi tạm thời trước khi báo Telegram &amp; cảnh báo Data Quality &lt; 95% (29 bảng độ tươi · 81 tiêu chí · 35 ngày lịch sử).
               </div>
             </div>
           </div>
@@ -1425,7 +1451,7 @@
               <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading">Độ Tươi &amp; Chất Lượng Dữ Liệu</div></div>
               <span class="min-box-open">Chi tiết ↗</span>
             </div>
-            <div class="card-sub-meta" data-stack-logos="postgres,nhanh">26 Bảng Độ Tươi · 75 Tiêu Chí Đối Soát · Soi Lỗi CSV</div>
+            <div class="card-sub-meta" data-stack-logos="postgres,nhanh">29 Bảng Độ Tươi · 81 Tiêu Chí Đối Soát · Soi Lỗi CSV</div>
             <div class="feature-why"><strong>Để làm gì:</strong> Đảm bảo dữ liệu trong kho luôn mới, đủ và khớp số khi CSKH, Marketing, Kế toán, Brand khai thác.</div>
           </div>
 
@@ -1469,7 +1495,7 @@
             <div>
               <div class="min-box-code">MỤC ĐÍCH CỐT LÕI · HTTPS://MCP-PORTAL.GOCHEK.COM.VN</div>
               <div style="font-size:15.5px; font-weight:800;">
-                Gom 57 cổng dữ liệu rời rạc về 1 đường dẫn duy nhất (/gateway/mcp) cho toàn công ty — nhân sự đăng nhập Google tự xin quyền, AI tự tìm đúng công cụ theo phòng ban, quản trị viên kiểm soát toàn bộ 24.354 lượt gọi thực tế (01/12 → 16/12/2026).
+                Gom toàn bộ cổng dữ liệu về 1 đường dẫn duy nhất (/gateway/mcp) cho toàn công ty — 57 cổng đang bật trên Portal + 2 cổng Pancake Chat (23 tool, sẵn sàng từ TEST MCP), kiểm soát toàn bộ 24.354 lượt gọi thực tế (01/12 → 16/12/2026).
               </div>
             </div>
           </div>
@@ -1481,7 +1507,7 @@
               <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading">1 Đường Dẫn Duy Nhất Cho Mọi AI</div></div>
               <span class="min-box-open">Chi tiết ↗</span>
             </div>
-            <div class="card-sub-meta" data-stack-logos="mcp,n8n">/gateway/mcp &amp; /gateway/sse · 57/57 Template JSON</div>
+            <div class="card-sub-meta" data-stack-logos="mcp,n8n">/gateway/mcp &amp; /gateway/sse · 57 Portal + 2 Pancake Chat</div>
             <div class="feature-why"><strong>Khả năng:</strong> Nhân sự chỉ cần dán 1 link duy nhất vào Claude, Cursor hoặc Bot nội bộ thay vì cài tay 57 đường dẫn rời rạc.</div>
           </div>
 
@@ -1508,7 +1534,7 @@
               <div class="card-heading-wrap"><span class="card-num">04</span><div class="card-heading">Phục Vụ Trực Tiếp 4 Phòng Ban</div></div>
               <span class="min-box-open">Chi tiết ↗</span>
             </div>
-            <div class="card-sub-meta" data-stack-logos="inbox,tiktok_biz,nhanh,youtube">CSKH · Marketing · Kế Toán · Brand</div>
+            <div class="card-sub-meta" data-stack-logos="inbox,pancake,tiktok_biz,nhanh">CSKH · Marketing · Kế Toán · Brand (+ Pancake Chat)</div>
             <div class="feature-why"><strong>Khả năng:</strong> Mỗi phòng ban chỉ nhìn thấy đúng nguồn dữ liệu &amp; công cụ của mình để hỏi đáp phân tích bằng tiếng Việt tự nhiên.</div>
           </div>
         </div>
@@ -1607,9 +1633,9 @@
           </div>
 
           <div class="bk-stage">
-            <span class="bk-step-pill">BƯỚC 02 • XUẤT &amp; NÉN</span>
-            <div class="min-box-title" data-stack-logos="postgres">Đóng Gói Kho PostgreSQL</div>
-            <div class="min-box-sub">Chạy <code>pg_dump -Fc</code> toàn bộ <strong>22 schema / 771 bảng</strong>; nén từ 47 GB xuống còn <strong>2.83 GiB/bản</strong> (-94%) lưu lên Mac mini.</div>
+            <span class="bk-step-pill">BƯỚC 02 • XUẤT, NÉN &amp; MÃ HOÁ</span>
+            <div class="min-box-title" data-stack-logos="postgres,shield">Đóng Gói Kho PostgreSQL</div>
+            <div class="min-box-sub">Chạy <code>pg_dump | gzip</code> toàn bộ <strong>23 schema / 794 bảng &amp; view</strong>, mã hoá <code>AES-256-CBC</code> thu gọn ~47 GB xuống <strong>2.83 GiB/bản</strong> (<code>.sql.gz.enc</code>).</div>
           </div>
 
           <svg class="bk-fork-svg" viewBox="0 0 68 220" fill="none">
@@ -1625,13 +1651,13 @@
             <div class="bk-branch-card">
               <span class="bk-step-pill branch-a">NHÁNH 1 • LƯU TRÊN MÁY TÍNH MAC MINI</span>
               <div class="min-box-title" data-stack-logos="disk">Giữ Bản Sao Tại Chỗ (SSD Nội Bộ)</div>
-              <div class="min-box-sub">Lưu trực tiếp file <code>.dump</code> (2.83 GiB) trên SSD Mac mini, tự xoay vòng giữ <strong>3 ngày gần nhất</strong> để khôi phục tức thì không cần tải mạng.</div>
+              <div class="min-box-sub">Lưu trực tiếp file <code>.sql.gz.enc</code> (2.83 GiB) trên SSD Mac mini, giữ <strong>3 ngày gần nhất</strong> để khôi phục tức thì không cần tải mạng.</div>
             </div>
 
             <div class="bk-branch-card r2-card">
-              <span class="bk-step-pill branch-b">NHÁNH 2 • MÃ HOÁ &amp; ĐỒNG BỘ CLOUDFLARE R2</span>
-              <div class="min-box-title" data-stack-logos="r2,shield">Mã Hoá AES-256 → Đẩy Lên Cloud Offsite</div>
-              <div class="min-box-sub">1. Mã hoá <code>AES-256-CBC</code> (PBKDF2) ngay trên máy.<br/>2. Đồng bộ bản <code>.enc</code> lên bucket riêng <strong>Cloudflare R2</strong> (giữ 3 ngày ~8.5 GiB / gói Free 10 GB → <strong>0đ/tháng</strong>).</div>
+              <span class="bk-step-pill branch-b">NHÁNH 2 • ĐỒNG BỘ LÊN CLOUDFLARE R2</span>
+              <div class="min-box-title" data-stack-logos="r2,shield">Đẩy Bản Đã Mã Hoá Lên Cloud Offsite</div>
+              <div class="min-box-sub">Dùng <code>rclone copy</code> đồng bộ file <code>.sql.gz.enc</code> lên bucket riêng <strong>Cloudflare R2</strong> (tự xoá sau 3 ngày · ~8.5 GiB / gói Free 10 GB → <strong>0đ/tháng</strong>).</div>
             </div>
           </div>
         </div>
@@ -1641,23 +1667,23 @@
             <div class="card-heading sm">Tại Sao Nén 47 GB Còn 2.83 GiB?</div>
             <ul class="feature-list">
               <li><strong>47 GB</strong> trên ổ đĩa gồm cả index, WAL và bảng JSONB thô.</li>
-              <li><code>pg_dump -Fc</code> chỉ lưu dữ liệu nén chuẩn (index tự dựng lại khi restore), giảm 94% dung lượng nên chạy miễn phí 0đ trên R2.</li>
+              <li><code>pg_dump | gzip</code> xuất dữ liệu chuẩn (index tự dựng lại khi nạp), giảm 94% dung lượng nên chạy miễn phí 0đ trên R2.</li>
             </ul>
           </div>
 
           <div class="feature-box">
             <div class="card-heading sm">An Toàn Khi Lên Cloud (Tách Khoá)</div>
             <ul class="feature-list">
-              <li>File trên R2 luôn ở dạng đã mã hoá <code>AES-256</code> trước khi rời Mac mini.</li>
-              <li>Passphrase giải mã lưu tách biệt hoàn toàn khỏi tài khoản Cloudflare nên lộ bucket vẫn không đọc được dữ liệu.</li>
+              <li>File trên R2 luôn ở dạng đã mã hoá <code>AES-256-CBC</code> trước khi rời Mac mini.</li>
+              <li>Khoá <code>.pg_backup_key</code> lưu tách biệt khỏi tài khoản Cloudflare nên lộ bucket vẫn không đọc được dữ liệu.</li>
             </ul>
           </div>
 
           <div class="feature-box dark-accent">
             <div class="card-heading sm">Quy Trình Khôi Phục Khi Có Sự Cố</div>
             <ul class="feature-list">
-              <li><strong>Lỗi dữ liệu nhẹ:</strong> chạy <code>pg_restore</code> thẳng từ bản <code>.dump</code> trên SSD Mac mini trong vài phút.</li>
-              <li><strong>Hỏng máy vật lý:</strong> tải file <code>.enc</code> từ R2, giải mã bằng passphrase và dựng lại đủ 771 bảng trên máy mới.</li>
+              <li><strong>Lỗi dữ liệu nhẹ:</strong> giải mã <code>openssl</code> + <code>gunzip</code> từ bản trên SSD Mac mini và nạp lại qua <code>psql</code>.</li>
+              <li><strong>Hỏng máy vật lý:</strong> tải file <code>.sql.gz.enc</code> từ R2 (<code>rclone copy</code>), giải mã và dựng lại đủ 794 bảng &amp; view trên máy mới.</li>
             </ul>
           </div>
         </div>
@@ -1758,43 +1784,38 @@
     </section>
 
     <!-- =================================================================
-         SLIDE 09: TỔNG KẾT & 3 HẠNG MỤC CHƯA TRIỂN KHAI / PHỤ THUỘC NGOÀI
+         SLIDE 09: TỔNG KẾT & 2 HẠNG MỤC CHƯA TRIỂN KHAI / PHỤ THUỘC NGOÀI
          ================================================================= -->
     <section class="slide" data-index="8">
       <div class="slide-header">
         <div>
           <div class="slide-step">SLIDE 09 / 09 — HẠNG MỤC CHƯA TRIỂN KHAI &amp; PHỤ THUỘC NGOÀI</div>
-          <h2 class="slide-title">Hoàn Tất Gần Trọn Vẹn — Chỉ Còn Đúng 3 Hạng Mục Ghi Nhận</h2>
+          <h2 class="slide-title">Hoàn Tất Gần Trọn Vẹn — Chỉ Còn Đúng 2 Hạng Mục Ghi Nhận</h2>
         </div>
-        <span class="slide-hint">3 Hạng Mục Ghi Nhận</span>
+        <span class="slide-hint">2 Hạng Mục Ghi Nhận</span>
       </div>
 
       <div class="slide-body">
         <div class="milestone-banner">
           <div class="title-with-logo">
-            <span data-stack-logos="n8n,postgres,mcp,ops"></span>
+            <span data-stack-logos="n8n,postgres,mcp,pancake,ops"></span>
             <div>
               <div class="min-box-code">ĐÃ ĐÓNG TRỌN VẸN SO VỚI BẢN SƠ KẾT GIAI ĐOẠN 1</div>
               <div style="font-size:15.5px; font-weight:800;">
-                Đã hoàn tất TikTok Organic, Shopee Mở Rộng 3 app, 4 nguồn Brand Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP, CSKH hậu mãi, ops-dashboard + Telegram Relay, mcp-portal v2.0.0 &amp; backup Cloudflare R2.
+                Đã hoàn tất TikTok Organic, Shopee Mở Rộng 3 app, 4 nguồn Brand Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP, Pancake Chat (4 Fanpage VN + 2 MCP), CSKH hậu mãi, ops-dashboard + Telegram Relay, mcp-portal v2.0.0 &amp; backup Cloudflare R2.
               </div>
             </div>
           </div>
         </div>
 
-        <div class="boxes-grid-3">
+        <div class="boxes-grid-2">
           <div class="feature-box">
             <div class="card-heading-wrap"><span class="card-num">01</span><div class="card-heading sm">Công Cụ Ghi (Ads / Sửa SP Lên Sàn)</div></div>
             <div class="min-box-sub" data-stack-logos="shield">Chưa triển khai vì hiện <strong>chưa có nhu cầu sử dụng</strong>. Giữ toàn bộ cổng MCP dữ liệu ở chế độ chỉ đọc để an toàn tuyệt đối (trừ 12 cổng CSKH đã bàn giao).</div>
           </div>
 
-          <div class="feature-box">
-            <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading sm">Nguồn Dữ Liệu Pancake</div></div>
-            <div class="min-box-sub" data-stack-logos="inbox">Chưa triển khai do <strong>đang đợi tài khoản từ team Marketing</strong> (đã khảo sát cấu trúc API sẵn trong thư mục <code>pancake/</code>).</div>
-          </div>
-
           <div class="feature-box dark-accent">
-            <div class="card-heading-wrap"><span class="card-num">03</span><div class="card-heading sm">Phụ Thuộc Bên Thứ 3 Duyệt / Bật</div></div>
+            <div class="card-heading-wrap"><span class="card-num">02</span><div class="card-heading sm">Phụ Thuộc Bên Thứ 3 Duyệt / Bật</div></div>
             <div class="min-box-sub" data-stack-logos="facebook,gads,ga4">1. <strong>Facebook Messenger/Fanpage/Lead/Catalog:</strong> chờ xác minh BM doanh nghiệp &amp; Meta App Review.<br/>2. <strong>Google Ads Keyword Planner live:</strong> chờ Basic Access.<br/>3. <strong>GA4 Site Search:</strong> chờ Brand Team bật trong GA4.</div>
           </div>
         </div>
@@ -1866,7 +1887,8 @@
       ops: { name: "Ops Dashboard", bg: "#059669", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 13h3.5l2.2-5 3.5 9 2.5-4H20" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
       telegram: { name: "Telegram Relay", bg: "#0EA5E9", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 4.5L3.8 10.9c-.8.3-.8 1.4 0 1.7l4.1 1.4 1.6 4.8c.2.7 1.1.8 1.6.3l2.4-2.3 4.3 3.1c.6.4 1.4.1 1.6-.6L21.5 5.8c.2-.9-.6-1.6-1.5-1.3z" fill="#FFF"/></svg>` },
       shield: { name: "Bảo mật cơ bản", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l7 3v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6.5l7-3z" stroke="#4ADE80" stroke-width="1.8"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
-      inbox: { name: "GoChek Inbox", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V6.5z" stroke="#FFF" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/></svg>` }
+      inbox: { name: "GoChek Inbox", bg: "#111111", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 17 17H9l-4.5 3.5V6.5z" stroke="#FFF" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9.5h7M8.5 12.8h4.5" stroke="#25F4EE" stroke-width="1.8" stroke-linecap="round"/></svg>` },
+      pancake: { name: "Pancake Chat", bg: "#0D9488", svg: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5.5L7 19.5V16A2.5 2.5 0 0 1 4.5 13.5v-7z" stroke="#FFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.2" cy="10" r="1.1" fill="#FFF"/><circle cx="12" cy="10" r="1.1" fill="#FFF"/><circle cx="14.8" cy="10" r="1.1" fill="#FFF"/></svg>` }
     };
 
     function renderStackLogos(keys, sizeClass = "") {
@@ -1894,41 +1916,42 @@
 
     const INFO_POPUPS = {
       cov_sources: {
-        tag: "CHỈ SỐ 01 • 15 NGUỒN DỮ LIỆU ĐỘC LẬP",
-        title: "15 Nguồn Dữ Liệu Hoạt Động 24/7",
+        tag: "CHỈ SỐ 01 • 16 NGUỒN DỮ LIỆU ĐỘC LẬP",
+        title: "16 Nguồn Dữ Liệu Hoạt Động 24/7 (+ Pancake Chat)",
         summary: "Mỗi nguồn có schema/bảng tách biệt, lịch kéo tự động và cơ chế tự làm mới token riêng.",
         bullets: [
           "<strong>Sàn TMĐT (7 nguồn):</strong> TikTok Shop GOCHEK, TikTok Shop Mall, Shopee Store (<code>755214053</code>), Shopee Chính Hãng (<code>804244587</code>), Shopee Affiliate AMS (<code>2059097</code>), Shopee Livestream (<code>2059098</code>), Shopee Video (<code>2059099</code>).",
-          "<strong>Quảng cáo, Organic &amp; POS (4 nguồn):</strong> TikTok Business (Ads &amp; BC), TikTok Organic (6 kênh), Facebook Ads, Nhanh.vn POS (<code>210796</code>).",
+          "<strong>Quảng cáo, Organic, POS &amp; Chat (5 nguồn):</strong> TikTok Business (Ads &amp; BC), TikTok Organic (6 kênh), Facebook Ads, Nhanh.vn POS (<code>210796</code>), <strong>Pancake Chat (4 Fanpage VN)</strong>.",
           "<strong>Brand Google (4 nguồn):</strong> YouTube (<code>@gochekvietnam</code> &amp; đối thủ), Google Analytics 4 (<code>484017532</code>), Google Search Console (<code>gochek.vn</code>), Google Ads (<code>5050304219</code>)."
         ]
       },
       cov_warehouse: {
         tag: "CHỈ SỐ 02 • KHO DỮ LIỆU TẬP TRUNG",
-        title: "PostgreSQL gochek_warehouse: 22 Schema · 771 Bảng · ~24,8 Triệu Dòng (47 GB)",
+        title: "PostgreSQL gochek_warehouse: 23 Schema · 794 Bảng & View · ~25,0 Triệu Dòng (~47 GB)",
         summary: "Thay thế hoàn toàn Google Sheets để chịu tải lịch sử nhiều năm và truy vấn phân tích tốc độ cao.",
         bullets: [
           "<strong>Quy chuẩn lưu trữ:</strong> Đầy đủ cột có kiểu dữ liệu + <code>raw_data</code> JSONB gốc + cột thời gian chuẩn <code>Asia/Ho_Chi_Minh</code>.",
-          "<strong>Tự hiểu cấu trúc:</strong> Mỗi schema chính đều đi kèm 3 bảng từ điển <code>data_tables</code>, <code>data_dictionary</code>, <code>data_relations</code> cho AI đọc trực tiếp.",
-          "<strong>Tách quyền DB:</strong> <code>gc_mcp_ro</code> cho cụm MCP (chặn đọc bảng token/config) và <code>gc_monitor_ro</code> cho <code>ops-dashboard</code>."
+          "<strong>Tự hiểu cấu trúc:</strong> Mỗi schema chính đều đi kèm 3 bảng từ điển (<code>data_tables</code>/<code>data_dictionary</code>/<code>data_relations</code> hoặc <code>mcp_tables</code>/<code>mcp_columns</code>/<code>mcp_relations</code>) cho AI đọc trực tiếp.",
+          "<strong>Tách quyền DB:</strong> <code>gc_mcp_ro</code> cho cụm MCP (chặn đọc bảng token/config, riêng <code>pancake_chat</code> đọc qua view <code>v_pages</code>) và <code>gc_monitor_ro</code> cho <code>ops-dashboard</code>."
         ]
       },
       cov_workflows: {
         tag: "CHỈ SỐ 03 • ĐIỀU PHỐI DATA-N8N",
-        title: "248 Workflow Trong 69 Thư Mục (231 Bật · 0 Workflow Ngoài Gốc)",
+        title: "257 Workflow Trong 70 Thư Mục (238 Bật · 0 Code Node)",
         summary: "100% workflow sinh từ bộ sinh Python, không dùng Code node, đảm bảo SQL, workflow và tài liệu khớp nhau.",
         bullets: [
-          "<strong>231 workflow đang bật:</strong> Chạy theo webhook tức thì và lịch cron phân bổ đều theo phút để tránh quá tải RAM worker.",
-          "<strong>17 workflow đang tắt có chủ đích:</strong> Gồm workflow tạo bảng khởi tạo kho (chạy 1 lần) và vài luồng cũ/chờ duyệt bên thứ 3.",
-          "<strong>Độ tin cậy:</strong> 100/101 mục đối soát đạt chuẩn (99%); 1 đơn lệch Shopee-Nhanh đã kiểm chứng trực tiếp API Nhanh.vn xác nhận chính xác 100%."
+          "<strong>238 workflow đang bật:</strong> Bao gồm <code>+7</code> workflow Pancake Chat (<code>00</code> + 3 cặp Broadcast Dispatcher/Worker <code>≤4 req/s/Page</code>), chạy theo webhook tức thì và lịch cron phân bổ đều theo phút.",
+          "<strong>19 workflow đang tắt có chủ đích:</strong> Gồm workflow tạo bảng khởi tạo kho (chạy 1 lần) và vài luồng khảo sát/nạp từ điển/chờ duyệt bên thứ 3.",
+          "<strong>Độ tin cậy:</strong> Theo dõi 110 mục (29 độ tươi + 81 đối soát) trên <code>ops-dashboard</code>; TikTok Shop Tài chính vừa chuẩn hoá mã sao kê 2026 chênh 0đ."
         ]
       },
       cov_mcp: {
         tag: "CHỈ SỐ 04 • CỤM MCP-N8N",
-        title: "57 Cổng [MCP GATEWAY] (686 Tool) + 82 [MCP USER] + 12 Cổng CSKH",
+        title: "59 Cổng MCP (709 Tool) + 82 [MCP USER] + 12 Cổng CSKH",
         summary: "Toàn bộ cổng truy vấn dữ liệu chạy ở chế độ chỉ đọc tuyệt đối qua role gc_mcp_ro.",
         bullets: [
-          "<strong>57 [MCP GATEWAY]:</strong> TikTok Shop (13), Shopee cơ bản (12), Shopee Mở Rộng (3), TikTok Business (10), TikTok Organic (4), Facebook Ads (4), Nhanh.vn (5), YouTube (2), GA4 (1), GSC (1), Google Ads (1), Research Hub 0đ (1).",
+          "<strong>57 [MCP GATEWAY] trên Portal (686 tool):</strong> TikTok Shop (13), Shopee cơ bản (12), Shopee Mở Rộng (3), TikTok Business (10), TikTok Organic (4), Facebook Ads (4), Nhanh.vn (5), YouTube (2), GA4 (1), GSC (1), Google Ads (1), Research Hub 0đ (1).",
+          "<strong>+2 cổng Pancake Chat (23 tool, TEST MCP):</strong> Hội thoại &amp; Khách hàng (<code>12</code> tool) + Thống kê &amp; Hiệu suất (<code>11</code> tool) — đã test live SSE 16/16 đạt, sẵn sàng nhập qua <code>mcp-portal</code>.",
           "<strong>Chuyên biệt CSKH (GoChek Inbox):</strong> 82 <code>[MCP USER]</code> cấp riêng + 4 MCP Hậu mãi + 12 cổng webhook gửi tin/ảnh/video/hậu mãi/<code>boost_item</code>."
         ]
       },
@@ -2080,13 +2103,23 @@
           "<strong>Chưa làm &amp; Lý do:</strong> <code>gads_asset_group_daily</code> (0 dòng do chưa chạy PMax); <strong>Keyword Planner live</strong> trả <code>403</code> vì Explorer Access cần Google duyệt nâng lên Basic Access."
         ]
       },
+      cov_pancake: {
+        tag: "LỚP 1 • PANCAKE CHAT (4 FANPAGE VN)",
+        title: "Pancake Chat: 14/14 API Đọc · 19 Bảng + v_pages · 7/7 WF Broadcast · 2 MCP (23 Tool)",
+        summary: "Hoàn tất kéo bù từ 01/01/2026 → nay cho 4 Fanpage Việt Nam (đã bỏ Pancake POS & GoChek Thailand).",
+        bullets: [
+          "<strong>4 kiểu dữ liệu chuẩn (dùng Kiểu A, B, C — không dùng D):</strong> <strong>Kiểu A</strong> (<code>conversations</code>, <code>messages</code>, <code>conversation_tags</code>, <code>conversation_ads_export</code>, <code>posts</code>); <strong>Kiểu B</strong> (<code>tags</code>, <code>users</code>, <code>page_customers</code>); <strong>Kiểu C</strong> (7 bảng thống kê <code>stat_*</code> theo giờ &amp; ngày).",
+          "<strong>Độ tươi thực tế:</strong> Hội thoại &amp; tin nhắn mỗi <strong>8 phút</strong>; Danh mục, bài viết &amp; khách hàng mỗi <strong>30 phút</strong>; Thống kê giờ/ngày mỗi <strong>1 giờ</strong>; quét bù đêm <code>02:xx/03:23</code>; kiểm sống token mỗi <strong>6 giờ</strong> + Form nội bộ thêm Page tự chạy <code>01W→03W→02W</code>.",
+          "<strong>Kiến trúc &amp; MCP:</strong> 3 cặp Broadcast Dispatcher/Worker chạy song song từng Page (<code>≤4 req/s/Page</code>); <strong>2 cổng MCP chỉ đọc</strong> (<code>12</code> tool Hội thoại/Khách + <code>11</code> tool Thống kê) đã test live SSE 16/16 đạt trên <code>TEST MCP</code>."
+        ]
+      },
 
       l2_n8n: {
         tag: "LỚP 2 • TRUNG GIAN ĐIỀU PHỐI",
-        title: "Cụm data-n8n: 248 Workflow · 69 Thư Mục · 0 Code Node",
-        summary: "Toàn bộ luồng kéo dữ liệu được chuẩn hoá bằng bộ sinh Python và xếp gọn trong 69 thư mục.",
+        title: "Cụm data-n8n: 257 Workflow · 70 Thư Mục · 0 Code Node",
+        summary: "Toàn bộ luồng kéo dữ liệu được chuẩn hoá bằng bộ sinh Python và xếp gọn trong 70 thư mục.",
         bullets: [
-          "<strong>Không còn workflow nằm ngoài gốc:</strong> Toàn bộ 248 workflow (231 bật, 17 tạo bảng/cũ tắt) đã được phân loại vào đúng thư mục nguồn.",
+          "<strong>Không còn workflow nằm ngoài gốc:</strong> 238 workflow đang bật (gồm 7 WF Pancake Chat Broadcast) và 19 workflow tạo bảng/khảo sát tắt có chủ đích.",
           "<strong>Tự làm mới token:</strong> Token không lưu trên Google Sheets nữa mà nằm trong các bảng <code>*_auth</code> / <code>*_config</code> của PostgreSQL."
         ]
       },
@@ -2138,41 +2171,41 @@
       mcp_fb: { tag: "LỚP 3 • MCP FACEBOOK ADS (4 CỔNG)", title: "Facebook Ads: 4 Cổng Gateway (71 Tool)", summary: "Truy vấn nhanh cấu trúc, hiệu suất ngày/giờ, phân tách và tài khoản/thanh toán.", bullets: ["Structure, Report, Breakdown, Account."] },
       mcp_nhanh: { tag: "LỚP 3 • MCP NHANH.VN POS (5 CỔNG)", title: "Nhanh.vn POS: 5 Cổng Gateway (57 Tool)", summary: "Tra cứu bán hàng đa kênh và đối soát kho vận/kế toán.", bullets: ["Orders, Inventory, Bills &amp; Stock Movements, Customers &amp; Promotions, Accounting &amp; Returns."] },
       mcp_google: { tag: "LỚP 3 • MCP BRAND GOOGLE & RESEARCH HUB (6 CỔNG)", title: "YouTube (2) · GA4 (1) · GSC (1) · Google Ads (1) · Research Hub 0đ (1)", summary: "Tách riêng từng cổng theo nguồn dữ liệu Google và công cụ research công khai.", bullets: ["<strong>YouTube:</strong> Kênh GoChek (<code>brand-youtube-kenh-gochek</code>) + KOC &amp; Đối thủ (<code>brand-youtube-koc-doi-thu</code>).", "<strong>Website &amp; Search:</strong> GA4 (<code>brand-ga4-website</code>), GSC (<code>brand-gsc-search-console</code>), Google Ads &amp; Keyword (<code>brand-google-ads-keyword</code>).", "<strong>Research 0đ:</strong> <code>brand-selfhost-research-hub</code>."] },
+      mcp_pancake: { tag: "LỚP 3 • MCP PANCAKE CHAT (2 CỔNG · 23 TOOL)", title: "Pancake Chat: Hội Thoại & Khách Hàng (12) · Thống Kê & Hiệu Suất (11)", summary: "Đã test live SSE 16/16 đạt trên Postgres thật, đặt sẵn trong TEST MCP để nhập qua mcp-portal.", bullets: ["<strong>Hội thoại &amp; Khách hàng (12 tool):</strong> tra cứu <code>v_pages</code>, tags, users, posts, khách hàng Page, hội thoại, tin nhắn (giữ nguyên SĐT, chặn tuyệt đối <code>pages_auth</code>/<code>raw_data</code>).", "<strong>Thống kê &amp; Hiệu suất (11 tool):</strong> lưu lượng Page, tương tác, hiệu suất nhân viên CSKH, tag, quảng cáo &amp; đánh giá hài lòng theo giờ/ngày."] },
 
-      pt_gateway: { tag: "MCP-PORTAL v2.0.0", title: "1 Đường Dẫn Duy Nhất /gateway/mcp Cho Toàn Công Ty", summary: "Thay thế hoàn toàn việc nhân sự phải cài tay 57 đường dẫn MCP rời rạc.", bullets: ["<strong>AI tự tìm &amp; gọi đúng tool:</strong> tự khám phá danh sách tool trong phạm vi được cấp qua <code>xem_danh_sach_tool</code> và thực thi qua <code>goi_tool_mcp</code> trên <code>/gateway/mcp</code> &amp; <code>/gateway/sse</code>.", "<strong>Mở rộng tức thì:</strong> khi thêm nguồn mới (đồng bộ đủ 57/57 mẫu JSON + <code>catalog.json</code>), toàn bộ người dùng tự nhận tool mới không cần cài lại.", "<strong>Chỉ đọc an toàn:</strong> toàn bộ truy vấn đều đi qua role PostgreSQL <code>gc_mcp_ro</code>, tuyệt đối không làm sai lệch dữ liệu gốc."] },
+      pt_gateway: { tag: "MCP-PORTAL v2.0.0", title: "1 Đường Dẫn Duy Nhất /gateway/mcp Cho Toàn Công Ty", summary: "Thay thế hoàn toàn việc nhân sự phải cài tay 57+ đường dẫn MCP rời rạc.", bullets: ["<strong>AI tự tìm &amp; gọi đúng tool:</strong> tự khám phá danh sách tool trong phạm vi được cấp qua <code>xem_danh_sach_tool</code> và thực thi qua <code>goi_tool_mcp</code> trên <code>/gateway/mcp</code> &amp; <code>/gateway/sse</code>.", "<strong>Mở rộng tức thì:</strong> 57 cổng đang bật trên Portal + 2 cổng Pancake Chat sẵn sàng từ <code>TEST MCP</code>, toàn bộ người dùng tự nhận tool mới không cần cài lại.", "<strong>Chỉ đọc an toàn:</strong> toàn bộ truy vấn đều đi qua role PostgreSQL <code>gc_mcp_ro</code>, tuyệt đối không làm sai lệch dữ liệu gốc."] },
       pt_auth: { tag: "MCP-PORTAL v2.0.0", title: "Phân Quyền Tự Phục Vụ Cho Nhân Sự & Bot Nội Bộ", summary: "Quản trị viên duyệt hoặc thu hồi quyền trực tiếp trên web admin mà không cần đụng lệnh server.", bullets: ["<strong>Nhân sự tự xin quyền:</strong> đăng nhập Google nội bộ để xem danh mục nguồn và gửi yêu cầu quyền theo đúng phòng ban.", "<strong>Định danh Bot nội bộ:</strong> hỗ trợ nhóm <code>gateway_clients</code> gắn <code>user_identities</code> cho các Bot chat vận hành nội bộ.", "<strong>Khoá cứng theo nhu cầu:</strong> ép chế độ chỉ đọc hoặc chặn riêng từng tool nhạy cảm đối với từng Bot cụ thể."] },
       pt_logs: { tag: "MCP-PORTAL v2.0.0", title: "Giám Sát & Truy Vết 24.354 Lượt Gọi (01/12 → 16/12/2026)", summary: "Lưu đầy đủ mọi lượt truy vấn trong bảng gateway_logs của mcp-portal (488 trang nhật ký).", bullets: ["<strong>Nhật ký chi tiết:</strong> ghi nhận thời điểm, email/bot, tên tool, tham số JSON, số dòng trả về &amp; thời gian chạy (ms).", "<strong>Phân loại trạng thái rõ:</strong> lọc nhanh lượt thành công (<code>ok</code>), bị từ chối do thiếu quyền (<code>denied</code>) và lỗi thực thi (<code>error</code>).", "<strong>Dữ liệu vận hành thật:</strong> đã phục vụ liên tục 24.354 lượt gọi trong 16 ngày đầu tháng 12/2026 trên toàn công ty."] },
       pt_depts: { tag: "MCP-PORTAL v2.0.0 • 4 KHỐI PHÒNG BAN", title: "Phục Vụ Trực Tiếp Nghiệp Vụ CSKH, Marketing, Kế Toán & Brand", summary: "Mỗi phòng ban chỉ nhìn thấy đúng nguồn dữ liệu & công cụ của mình để hỏi đáp phân tích bằng tiếng Việt.", bullets: ["<strong>CSKH:</strong> tra đơn, hành trình vận đơn (<code>order_tracking_events</code>), đánh giá Shopee, 12 cổng gửi/hậu mãi + <code>boost_item</code>.", "<strong>Marketing:</strong> phân tích Ads đa kênh (TTB 10 MCP, FB 4 MCP, Shopee Ads/AMS/Live/Video, Google Ads) &amp; tồn kho Nhanh.vn.", "<strong>Kế toán:</strong> doanh thu, phí từng đơn/quyết toán ví, PDF sao kê Shopee &amp; hoá đơn TikTok Ads (Drive), chứng từ Nhanh.vn.", "<strong>Brand:</strong> theo dõi 6 kênh TikTok Organic, YouTube retention từng giây &amp; đối thủ, GA4, GSC 16 tháng &amp; Hub research 0đ."] },
       pt_templates: { tag: "MCP-PORTAL v2.0.0", title: "Đã Đồng Bộ Đủ 57 / 57 Mẫu JSON Template", summary: "58 file trong mcp-portal/templates/ gồm catalog.json + 57 mẫu n8n__*.json.", bullets: ["Khớp 100% với 57 cổng <code>[MCP GATEWAY]</code> đang bật trên cụm <code>mcp-n8n</code>."] },
 
-      ops_overview: { tag: "OPS-DASHBOARD • SỨC KHOẺ HỆ THỐNG", title: "Tự Kiểm Tra Sức Khoẻ data-n8n, mcp-n8n, PostgreSQL & Docker", summary: "Truy cập qua Cloudflare Zero Trust Access tại https://ops.gochek.com.vn — nhìn 1 màn hình biết ngay toàn bộ hạ tầng.", bullets: ["<strong>Theo dõi 3 cụm lõi:</strong> quét liên tục trạng thái <code>data-n8n</code> (248 WF), <code>mcp-n8n</code> (57 Gateway) và kết nối <code>PostgreSQL</code>.", "<strong>Tài nguyên &amp; hạn token:</strong> theo dõi RAM/CPU/Logs từng container qua <code>docker-socket-proxy</code> và đếm ngược ngày hết hạn token/API key.", "<strong>Biểu đồ &amp; điều hướng thông minh:</strong> lịch sử tối đa 30 ngày với tooltip nổi; bấm vào nguồn lỗi tự nhảy đúng tới bảng đang lệch."] },
-      ops_autofix: { tag: "OPS-DASHBOARD • TỰ KHÔI PHỤC", title: "Phát Hiện Workflow Lỗi, Auto-Retry & Kéo Bù An Toàn", summary: "Tự xử lý các lỗi mạng/timeout nhất thời từ API sàn lúc nửa đêm, giảm thao tác vận hành thủ công.", bullets: ["<strong>Auto-retry tự động:</strong> tự kích hoạt chạy lại tối đa 1 lần cho lỗi tạm thời (chặn retry với lỗi 401/token).", "<strong>Kéo bù chủ động:</strong> hỗ trợ bấm chạy lại hoặc kéo bù dữ liệu tối đa 14 ngày ngay trên giao diện web tiếng Việt.", "<strong>Chốt an toàn hạ tầng:</strong> chặn chạy trùng, chặn khi RAM worker &gt;85% và khoá cứng toàn bộ cổng ghi/auth."] },
-      ops_mcp: { tag: "OPS-DASHBOARD • MCP-N8N", title: "Lưu Riêng Lịch Sử MCP Vào Bảng mcp_executions (35 Ngày)", summary: "Giải quyết triệt để tình trạng [MCP USER] gọi nhiều làm trôi mất execution của [MCP GATEWAY].", bullets: ["Kéo riêng theo từng <code>workflowId</code> của 57 <code>[MCP GATEWAY]</code> dựa trên watermark <code>exec_id</code>.", "Lưu <code>duration_ms</code> chính xác từng ms (sửa triệt để lỗi P95 0ms) và vẽ biểu đồ chính xác theo từng giờ/ngày."] },
-      ops_pg: { tag: "OPS-DASHBOARD • CHẤT LƯỢNG DỮ LIỆU", title: "26 Mốc Độ Tươi · 75 Tiêu Chí Đối Soát · Soi Chi Tiết Lỗi & CSV", summary: "Đảm bảo dữ liệu trong kho luôn mới, đủ và khớp số khi CSKH, Marketing, Kế toán, Brand khai thác.", bullets: ["<strong>Kiểm tra độ tươi (26 mốc):</strong> phát hiện ngay nguồn nào bị trễ hoặc ngừng đồng bộ quá ngưỡng thời gian.", "<strong>Đối soát theo tiêu chí (75 phép):</strong> kiểm tra cộng trừ/chéo đơn, tiền, tồn kho giữa sàn và Nhanh.vn (<strong>100/101</strong> đạt chuẩn).", "<strong>Soi chi tiết tận dòng:</strong> bấm mở tối đa 50 bản ghi lệch/thiếu qua role <code>gc_monitor_ro</code> (che cột bí mật) và bấm <strong>Sao chép CSV</strong> 1 chạm."] },
-      ops_tg: { tag: "OPS-DASHBOARD • TELEGRAM RELAY", title: "Cảnh Báo Sự Cố Nghiêm Trọng, Chống Spam & Bản Tin 07:30", summary: "Đẩy tin qua workflow mỏng [OPS DASHBOARD] TELEGRAM RELAY trên data-n8n tới đúng người ngay lập tức.", bullets: ["<strong>Báo sự cố nghiêm trọng:</strong> nhắn ngay khi sập container, đứt nguồn kéo dài, sắp hết hạn token hoặc auto-retry thất bại.", "<strong>Bộ lọc chống báo giả:</strong> kiểm tra luồng đang chạy (<code>running/waiting</code>), hỏi lại <code>workflowId</code>, xác nhận 2 nhịp &amp; nghỉ 30 phút/sự cố.", "<strong>Bản tin sáng 07:30:</strong> tự động tổng hợp điểm tin cậy, tình trạng 15 nguồn và danh sách lỗi cần chú ý mỗi ngày."] },
+      ops_overview: { tag: "OPS-DASHBOARD • SỨC KHOẺ HỆ THỐNG", title: "Tự Kiểm Tra Sức Khoẻ data-n8n, mcp-n8n, PostgreSQL & Docker", summary: "Truy cập qua Cloudflare Zero Trust Access tại https://ops.gochek.com.vn — nhìn 1 màn hình biết ngay toàn bộ hạ tầng.", bullets: ["<strong>Theo dõi 3 cụm lõi:</strong> quét liên tục trạng thái <code>data-n8n</code> (257 WF), <code>mcp-n8n</code> (59 cổng MCP) và kết nối <code>PostgreSQL</code>.", "<strong>Lưu bền vững lịch sử chạy:</strong> lưu riêng <code>data_executions</code> &amp; <code>mcp_executions</code> 35 ngày (khử trùng <code>±3'</code> với <code>sync_runs</code>, suy luận cron) để biểu đồ không bị tụt số.", "<strong>Tài nguyên &amp; hạn token:</strong> theo dõi RAM/CPU/Logs từng container qua <code>docker-socket-proxy</code> và đếm ngược ngày hết hạn token/API key."] },
+      ops_autofix: { tag: "OPS-DASHBOARD • TỰ KHÔI PHỤC", title: "Phát Hiện Workflow Lỗi, Auto-Retry Trước → Mới Báo Telegram", summary: "Tự xử lý các lỗi mạng/timeout nhất thời từ API sàn trước khi làm phiền người vận hành.", bullets: ["<strong>Chuẩn mới (Auto-retry trước):</strong> tự động chạy lại lỗi tạm thời (chặn retry lỗi <code>401/403/token</code>), xác minh ở nhịp kế tiếp rồi mới gửi Telegram nếu vẫn lỗi hoặc tái diễn.", "<strong>Kéo bù chủ động:</strong> hỗ trợ bấm chạy lại hoặc kéo bù dữ liệu tối đa 14 ngày ngay trên giao diện web tiếng Việt.", "<strong>Chốt an toàn hạ tầng:</strong> chặn chạy trùng, chặn khi RAM worker &gt;85% và khoá cứng toàn bộ cổng ghi/auth."] },
+      ops_mcp: { tag: "OPS-DASHBOARD • MCP-N8N", title: "Lưu Riêng Lịch Sử MCP Vào Bảng mcp_executions (35 Ngày)", summary: "Giải quyết triệt để tình trạng [MCP USER] gọi nhiều làm trôi mất execution của [MCP GATEWAY].", bullets: ["Kéo riêng theo từng <code>workflowId</code> của các cổng <code>[MCP GATEWAY]</code> dựa trên watermark <code>exec_id</code>.", "Lưu <code>duration_ms</code> chính xác từng ms (sửa triệt để lỗi P95 0ms) và vẽ biểu đồ chính xác theo từng giờ/ngày."] },
+      ops_pg: { tag: "OPS-DASHBOARD • CHẤT LƯỢNG DỮ LIỆU", title: "29 Mốc Độ Tươi · 81 Tiêu Chí Đối Soát · Soi Chi Tiết Lỗi & CSV", summary: "Đảm bảo dữ liệu trong kho luôn mới, đủ và khớp số khi CSKH, Marketing, Kế toán, Brand khai thác.", bullets: ["<strong>Kiểm tra độ tươi (29 mốc):</strong> phát hiện ngay nguồn nào bị trễ hoặc ngừng đồng bộ quá ngưỡng thời gian (đã thêm 3 mốc Pancake Chat).", "<strong>Đối soát theo tiêu chí (81 phép):</strong> kiểm tra cộng trừ/chéo đơn, tiền, tồn kho (đã thêm 4 rule Pancake Chat &amp; 2 rule Sao kê 2026+ TikTok Shop).", "<strong>Soi chi tiết tận dòng:</strong> bấm mở tối đa 50 bản ghi lệch/thiếu qua role <code>gc_monitor_ro</code> (che cột bí mật) và bấm <strong>Sao chép CSV</strong> 1 chạm."] },
+      ops_tg: { tag: "OPS-DASHBOARD • TELEGRAM RELAY", title: "Cảnh Báo Sự Cố Nghiêm Trọng, DQ < 95% & Bản Tin 07:30", summary: "Đẩy tin qua workflow mỏng [OPS DASHBOARD] TELEGRAM RELAY trên data-n8n tới đúng người ngay lập tức.", bullets: ["<strong>Báo sự cố nghiêm trọng:</strong> chỉ nhắn khi auto-retry thất bại/tái diễn, sập container, đứt nguồn kéo dài, sắp hết hạn token hoặc điểm tin cậy Data Quality <strong>&lt; 95%</strong> (2 nhịp liên tiếp).", "<strong>Bộ lọc chống báo giả:</strong> kiểm tra luồng đang chạy (<code>running/waiting</code>), hỏi lại <code>workflowId</code>, xác nhận 2 nhịp &amp; cooldown 30 phút cho cả <code>error/crashed/missed</code>.", "<strong>Bản tin sáng 07:30:</strong> tự động tổng hợp điểm tin cậy, tình trạng 16 nguồn và danh sách lỗi cần chú ý mỗi ngày."] },
 
       app_inbox: { tag: "LỚP 4 • ỨNG DỤNG CSKH", title: "GoChek Inbox — Hộp Thư Đa Kênh 4 Shop (Đã Bàn Giao)", summary: "Team Data đã bàn giao mã nguồn ứng dụng cho đội phát triển khác, tiếp tục duy trì tầng kết nối n8n & MCP.", bullets: ["Hộp thư chung 4 shop TikTok Shop &amp; Shopee tích hợp Agent gợi ý trả lời từ 59.584 tin nhắn thật.", "Duy trì 12 cổng webhook gửi tin/hậu mãi/tải ảnh/<code>boost_item</code>, 4 MCP Hậu mãi và 82 <code>[MCP USER]</code>."] },
       app_hub: { tag: "LỚP 4 • CÔNG CỤ 0-TOKEN", title: "selfhost-tool-hub: 6 Công Cụ Research & Transcript 0đ", summary: "Giúp Brand & Marketing thu thập thông tin công khai không tốn chi phí API.", bullets: ["SearXNG, Google Trends, đọc web, yt-dlp/lấy lời thoại video, TikWM, Crawl4AI — đóng gói sẵn cổng MCP <code>brand-selfhost-research-hub</code>."] },
 
-      dept_cskh: { tag: "4 KHỐI PHÒNG BAN • CSKH", title: "Khối CSKH: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Phục vụ trực tiếp vận hành hộp thư đa kênh, hậu mãi và phân tích chất lượng CSKH.", bullets: ["Webhook chat/hoàn tức thì, lịch sử hội thoại 4 shop, hành trình vận đơn (<code>order_tracking_events</code>), đánh giá Shopee.", "12 cổng gửi tin/hậu mãi/tải ảnh + lệnh đẩy sản phẩm <code>boost_item</code> + 4 MCP Hậu mãi + app GoChek Inbox."] },
-      dept_mkt: { tag: "4 KHỐI PHÒNG BAN • MARKETING", title: "Khối Marketing: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Bao phủ toàn bộ chi phí Ads đa kênh, livestream, affiliate và bán hàng đa sàn.", bullets: ["Ads đa kênh: TikTok Business (10 MCP), Facebook Ads (4 MCP), Shopee Ads, Google Ads.", "Live/Video/Affiliate TikTok Shop &amp; Shopee Mở Rộng, TikTok Organic (4 MCP), tồn kho &amp; đơn đa kênh Nhanh.vn POS (5 MCP)."] },
+      dept_cskh: { tag: "4 KHỐI PHÒNG BAN • CSKH", title: "Khối CSKH: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Phục vụ trực tiếp vận hành hộp thư đa kênh, hậu mãi và phân tích chất lượng CSKH.", bullets: ["Webhook chat/hoàn tức thì, lịch sử hội thoại 4 shop, <strong>hội thoại/tin nhắn/hiệu suất CSKH Pancake Chat (4 Fanpage VN)</strong>, hành trình vận đơn (<code>order_tracking_events</code>), đánh giá Shopee.", "12 cổng gửi tin/hậu mãi/tải ảnh + lệnh đẩy sản phẩm <code>boost_item</code> + 4 MCP Hậu mãi + app GoChek Inbox."] },
+      dept_mkt: { tag: "4 KHỐI PHÒNG BAN • MARKETING", title: "Khối Marketing: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Bao phủ toàn bộ chi phí Ads đa kênh, livestream, affiliate và bán hàng đa sàn.", bullets: ["Ads đa kênh: TikTok Business (10 MCP), Facebook Ads (4 MCP), Shopee Ads, Google Ads, <strong>hội thoại từ Ads &amp; thống kê Pancake Chat</strong>.", "Live/Video/Affiliate TikTok Shop &amp; Shopee Mở Rộng, TikTok Organic (4 MCP), tồn kho &amp; đơn đa kênh Nhanh.vn POS (5 MCP)."] },
       dept_kt: { tag: "4 KHỐI PHÒNG BAN • KẾ TOÁN", title: "Khối Kế Toán: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Đủ dữ liệu đối soát doanh thu, chi phí sàn tới từng đơn và chứng từ.", bullets: ["Đơn hàng, doanh thu, phí từng đơn/sao kê, tiền ví, quyết toán.", "PDF sao kê tháng Shopee &amp; hoá đơn TikTok Ads (Google Drive), chứng từ kế toán &amp; đối chiếu tiền Nhanh.vn."] },
       dept_brand: { tag: "4 KHỐI PHÒNG BAN • BRAND", title: "Khối Brand: Dữ Liệu & Công Cụ Sẵn Sàng", summary: "Đủ dữ liệu nội dung organic, video, website và tìm kiếm.", bullets: ["TikTok Organic (6 kênh), TikTok Shop Analytics Video 1/2, TikTok Business sáng tạo &amp; bình luận.", "YouTube (retention từng giây &amp; đối thủ), GA4, GSC (16 tháng), Google Ads &amp; bộ lấy lời thoại video 0đ <code>selfhost-tool-hub</code>."] },
 
-      gap_closed: { tag: "ĐỐI CHIẾU SƠ KẾT GIAI ĐOẠN 1", title: "Những Khoảng Trống Sơ Kết Đã Được Đóng Trọn Vẹn", summary: "Toàn bộ các đầu mục nợ kỹ thuật chính từ kỳ sơ kết 27/11 đã hoàn thành trước ngày 16/12/2026.", bullets: ["Bổ sung đủ TikTok Organic (6 kênh), Shopee Mở Rộng 3 app, Brand Team 4 nguồn Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP.", "Hoàn thiện CSKH hậu mãi, <code>ops-dashboard</code> + Telegram Relay, <code>mcp-portal v2.0.0</code>, thiết lập bảo mật cơ bản &amp; backup offsite Cloudflare R2."] },
+      gap_closed: { tag: "ĐỐI CHIẾU SƠ KẾT GIAI ĐOẠN 1", title: "Những Khoảng Trống Sơ Kết Đã Được Đóng Trọn Vẹn", summary: "Toàn bộ các đầu mục nợ kỹ thuật chính từ kỳ sơ kết 27/11 đã hoàn thành trước ngày 18/12/2026.", bullets: ["Bổ sung đủ TikTok Organic (6 kênh), Shopee Mở Rộng 3 app, Brand Team 4 nguồn Google, Nhanh.vn POS, TikTok Business nhóm 06–11 + MCP và <strong>Pancake Chat (4 Fanpage VN + 2 MCP)</strong>.", "Hoàn thiện CSKH hậu mãi, <code>ops-dashboard</code> + Telegram Relay, <code>mcp-portal v2.0.0</code>, thiết lập bảo mật cơ bản &amp; backup offsite Cloudflare R2."] },
       gap_write: { tag: "HẠNG MỤC CHƯA TRIỂN KHAI 01", title: "Công Cụ Ghi (Ads / Sửa SP Lên Sàn)", summary: "Chủ động không dựng vì hiện chưa phát sinh nhu cầu sử dụng.", bullets: ["Giữ toàn bộ cổng MCP dữ liệu ở chế độ chỉ đọc (<code>gc_mcp_ro</code>) để đảm bảo an toàn tuyệt đối cho tài khoản quảng cáo và gian hàng."] },
-      gap_pancake: { tag: "HẠNG MỤC CHƯA TRIỂN KHAI 02", title: "Nguồn Dữ Liệu Pancake", summary: "Đang đợi tài khoản kết nối từ team Marketing.", bullets: ["Đã khảo sát sẵn tài liệu API trong thư mục <code>pancake/</code> để sẵn sàng triển khai ngay khi nhận được tài khoản."] },
-      gap_thirdparty: { tag: "PHỤ THUỘC BÊN THỨ 3 (03)", title: "3 Hạng Mục Chờ Bên Ngoài Duyệt / Bật", summary: "Phần hạ tầng và luồng xử lý bên trong đã dựng sẵn, chỉ chờ phê duyệt/bật từ nền tảng.", bullets: ["<strong>1. Facebook Messenger / Fanpage / Lead / Catalog:</strong> chờ xác minh Business Manager (BM) doanh nghiệp và nộp Meta App Review cho app <code>n8n API</code>.", "<strong>2. Google Ads Keyword Planner live:</strong> chờ Google duyệt nâng từ Explorer Access lên Basic Access.", "<strong>3. GA4 Site Search:</strong> chờ Brand Team bật tính năng <em>Site search</em> trong Data Streams trên GA4."] },
+      gap_thirdparty: { tag: "PHỤ THUỘC BÊN THỨ 3 (02)", title: "3 Hạng Mục Chờ Bên Ngoài Duyệt / Bật", summary: "Phần hạ tầng và luồng xử lý bên trong đã dựng sẵn, chỉ chờ phê duyệt/bật từ nền tảng.", bullets: ["<strong>1. Facebook Messenger / Fanpage / Lead / Catalog:</strong> chờ xác minh Business Manager (BM) doanh nghiệp và nộp Meta App Review cho app <code>n8n API</code>.", "<strong>2. Google Ads Keyword Planner live:</strong> chờ Google duyệt nâng từ Explorer Access lên Basic Access.", "<strong>3. GA4 Site Search:</strong> chờ Brand Team bật tính năng <em>Site search</em> trong Data Streams trên GA4."] },
 
       inbox_arch: { tag: "GOCHEK INBOX • ỨNG DỤNG", title: "Hộp Thư Tập Trung 4 Shop & Agent AI Gợi Ý Trả Lời", summary: "Hợp nhất hộp thư CSKH 4 gian hàng TikTok Shop & Shopee kèm Agent AI học từ dữ liệu thật.", bullets: ["<strong>Hợp nhất 4 gian hàng:</strong> gom toàn bộ hội thoại từ TikTok Shop (GOCHEK, Mall) và Shopee (Store, Chính Hãng) về một màn hình chung.", "<strong>Agent gợi ý câu trả lời:</strong> AI tham chiếu <strong>59.584 tin nhắn</strong> thật của GoChek để đề xuất phương án trả lời sát ngữ cảnh.", "<strong>Phạm vi bàn giao rõ ràng:</strong> mã nguồn app đã bàn giao cho đội phát triển khác vận hành; team Data tiếp tục duy trì ổn định tầng API/n8n/MCP."] },
       inbox_cskh_gates: { tag: "GOCHEK INBOX • TƯƠNG TÁC HAI CHIỀU", title: "12 Cổng CSKH & Hậu Mãi Trên mcp-n8n", summary: "Không chỉ nhận và đọc tin — CSKH có thể gửi tin, xử lý khiếu nại và thao tác ngược lên thẳng 4 sàn.", bullets: ["<strong>Gửi tin &amp; media đa sàn:</strong> hỗ trợ gửi tin nhắn văn bản, tải &amp; gửi ảnh/video qua 12 cổng chuyên biệt trên <code>mcp-n8n</code>.", "<strong>Hậu mãi &amp; Affiliate Shopee:</strong> xử lý yêu cầu hoàn trả/hậu mãi cho 4 shop và hỗ trợ luồng chat Affiliate trên Shopee.", "<strong>Đẩy sản phẩm tức thì:</strong> tích hợp sẵn lệnh đẩy sản phẩm (<code>boost_item</code>) cho các gian hàng Shopee."] },
       inbox_mcp_user: { tag: "GOCHEK INBOX • TRA CỨU TRONG PHIÊN CHAT", title: "82 Workflow [MCP USER] + 4 Cổng MCP Hậu Mãi", summary: "Phục vụ tra cứu tức thì thông tin đơn hàng và vận đơn ngay trong lúc nhân sự/Agent trả lời khách.", bullets: ["<strong>82 luồng tra cứu nhanh:</strong> cụm <code>[MCP USER]</code> tách riêng phục vụ tìm kiếm thông tin đơn hàng theo từng gian hàng.", "<strong>Hành trình giao &amp; hoàn huỷ:</strong> xem tức thì lịch sử vận đơn chi tiết (<code>order_tracking_events</code>) và tình trạng hoàn trả.", "<strong>Đánh giá &amp; lịch sử khách:</strong> tra cứu nhanh đánh giá Shopee và các phiên trao đổi cũ để xử lý khéo léo, chính xác."] },
       inbox_realtime: { tag: "GOCHEK INBOX • ĐỒNG BỘ TỨC THÌ", title: "Webhook Realtime & Vận Hành Ổn Định 24/7", summary: "Tin nhắn mới và biến động hoàn trả đổ về ngay lập tức mà không làm sai lệch thống kê hệ thống khác.", bullets: ["<strong>Nhận webhook 24/7:</strong> toàn bộ sự kiện chat &amp; hoàn trả đi qua <code>macmini-n8n-tunnel</code> về hệ thống theo thời gian thực.", "<strong>Không làm trôi số liệu Gateway:</strong> <code>ops-dashboard</code> tách riêng lịch sử 57 <code>[MCP GATEWAY]</code> vào <code>mcp_executions</code> khỏi lưu lượng lớn của <code>[MCP USER]</code>.", "<strong>Token tự làm mới:</strong> token kết nối 4 shop được quản lý và auto-refresh tập trung trong PostgreSQL."] },
 
-      bk_schedule: { tag: "SAO LƯU • LỊCH LAUNCHD 03:00", title: "Chạy Tự Động Cấp Hệ Điều Hành (03:00 Sáng Hằng Ngày)", summary: "Không phụ thuộc vào Docker hay n8n để đảm bảo vẫn chạy ngay cả khi container đang bảo trì.", bullets: ["Dùng <code>launchd</code> trên macOS Mac mini, gọi <code>pg_dump</code> định dạng custom nén toàn bộ 22 schema / 771 bảng.", "Dung lượng thực tế giảm từ <strong>47 GB</strong> (kèm index/raw) xuống chỉ còn <strong>2.83 GiB/bản</strong> (~94%)."] },
+      bk_schedule: { tag: "SAO LƯU • LỊCH LAUNCHD 03:00", title: "Chạy Tự Động Cấp Hệ Điều Hành (03:00 Sáng Hằng Ngày)", summary: "Không phụ thuộc vào Docker hay n8n để đảm bảo vẫn chạy ngay cả khi container đang bảo trì.", bullets: ["Dùng <code>launchd</code> trên macOS Mac mini, chạy <code>pg_dump | gzip | openssl enc -aes-256-cbc -pbkdf2</code> nén &amp; mã hoá toàn bộ 23 schema / 794 bảng &amp; view thành file <code>.sql.gz.enc</code>.", "Dung lượng thực tế giảm từ <strong>~47 GB</strong> (kèm index/raw) xuống chỉ còn <strong>2.83 GiB/bản</strong> (~94%)."] },
       bk_local: { tag: "SAO LƯU • TẠI CHỖ MAC MINI", title: "Bản Sao Cục Bộ SSD Nội Bộ (Xoay Vòng 3 Ngày)", summary: "Giữ bản sao gần nhất ngay trên máy chủ Mac mini để khôi phục nhanh không cần tải qua mạng.", bullets: ["Tự động xoay vòng giữ 3 ngày gần nhất, xoá các bản cũ hơn để không đầy ổ đĩa Mac mini."] },
       bk_r2: { tag: "SAO LƯU • OFFSITE CLOUDFLARE R2", title: "Mã Hoá AES-256-CBC & Đẩy Lên Cloudflare R2 (0đ/Tháng)", summary: "Bảo vệ dữ liệu khi có sự cố phần cứng/vật lý tại văn phòng.", bullets: ["File backup được mã hoá bằng <code>openssl enc -aes-256-cbc -pbkdf2</code> trước khi rời Mac mini.", "Lưu song song 3 ngày gần nhất trên bucket riêng tư Cloudflare R2 (~8.5 GiB, nằm trong hạn mức miễn phí 10 GB → <strong>0đ</strong>)."] },
-      bk_restore: { tag: "SAO LƯU • KHÔI PHỤC", title: "Tách Khoá Giải Mã & Quy Trình Phục Hồi Sẵn Sàng", summary: "Đảm bảo bản backup trên Cloud vô dụng nếu lộ quyền đọc bucket R2.", bullets: ["Passphrase giải mã lưu tách biệt hoàn toàn với tài khoản Cloudflare R2.", "Đã ghi chép đầy đủ lệnh tải, giải mã và <code>pg_restore</code> trong tài liệu kỹ thuật bàn giao."] },
+      bk_restore: { tag: "SAO LƯU • KHÔI PHỤC", title: "Tách Khoá Giải Mã & Quy Trình Phục Hồi Sẵn Sàng", summary: "Đảm bảo bản backup trên Cloud vô dụng nếu lộ quyền đọc bucket R2.", bullets: ["Passphrase giải mã lưu tách biệt hoàn toàn với tài khoản Cloudflare R2.", "Đã ghi chép đầy đủ lệnh tải (<code>rclone copy</code>), giải mã (<code>openssl</code> + <code>gunzip</code>) và nạp lại qua <code>psql</code> trong tài liệu kỹ thuật bàn giao."] },
 
       sec_zerotrust: { tag: "BẢO MẬT • ZERO TRUST & TUNNEL", title: "Cloudflare Zero Trust Access & Tunnel (265/265 Webhook)", summary: "Đóng toàn bộ cổng quản trị trước Internet công cộng mà không làm gián đoạn webhook sàn.", bullets: ["Bật Cloudflare Access (OTP/Email nội bộ) cho <code>data-n8n</code>, <code>mcp-n8n</code>, <code>ops-dashboard</code> và <code>pgweb</code>.", "Không mở port trực tiếp trên router; toàn bộ traffic đi qua <code>macmini-n8n-tunnel</code> và cấu hình bypass chuẩn cho 265/265 webhook."] },
       sec_db_roles: { tag: "BẢO MẬT • TÁCH QUYỀN POSTGRESQL", title: "Phân Quyền Chỉ Đọc Nghiêm Ngặt (gc_mcp_ro & gc_monitor_ro)", summary: "Ngăn chặn tuyệt đối rủi ro AI hoặc query phân tích làm thay đổi dữ liệu hoặc lộ token sàn.", bullets: ["<code>mcp-n8n</code> sử dụng riêng role <code>gc_mcp_ro</code>: chỉ <code>SELECT</code> trên các schema dữ liệu, <strong>cấm ghi/xoá</strong> và <strong>cấm đọc bảng chứa token/credential</strong>.", "<code>ops-dashboard</code> dùng role <code>gc_monitor_ro</code>; cổng PostgreSQL khoá nội bộ <code>127.0.0.1:5434</code>."] },
@@ -2188,17 +2221,17 @@
         ]
       },
       l2_data: {
-        title: "Cụm data-n8n (:5678)", sub: "248 WF (231 bật) · 0 Code", logos: "n8n,python", hero: true,
+        title: "Cụm data-n8n (:5678)", sub: "257 WF (238 bật) · 0 Code", logos: "n8n,python", hero: true,
         children: [
-          { label: "69 thư mục gọn · 0 WF ngoài gốc", infoId: "l2_n8n" },
+          { label: "70 thư mục gọn · 0 WF ngoài gốc", infoId: "l2_n8n" },
           { label: "Cloudflare Tunnel (265/265 webhook)", infoId: "l2_infra" },
-          { label: "Đối soát 100/101 (Chuẩn 100% API)", infoId: "l2_reconcile" }
+          { label: "Đối soát 110 mục (29 tươi · 81 check)", infoId: "l2_reconcile" }
         ]
       },
       l3_pg: {
-        title: "PostgreSQL Warehouse", sub: "22 Schema · 771 Bảng · 47GB", logos: "postgres", hero: true,
+        title: "PostgreSQL Warehouse", sub: "23 Schema · 794 Bảng/View", logos: "postgres", hero: true,
         children: [
-          { label: "~24,8M dòng + raw_data + Từ điển", infoId: "cov_warehouse" },
+          { label: "~25,0M dòng + raw_data + Từ điển", infoId: "cov_warehouse" },
           { label: "Role gc_mcp_ro & gc_monitor_ro", infoId: "l2_security" }
         ]
       },
@@ -2210,16 +2243,16 @@
         ]
       },
       l3_mcp: {
-        title: "Cụm mcp-n8n (:5679)", sub: "57 Gateway (686 tool) · 12 cổng CSKH", logos: "mcp,n8n", hero: true,
+        title: "Cụm mcp-n8n (:5679)", sub: "59 MCP (709 tool) · 12 cổng CSKH", logos: "mcp,n8n", hero: true,
         children: [
           { label: "TikTok Shop (13) & Shopee/Mở Rộng (15)", infoId: "mcp_tts" },
           { label: "TTB (10) · Organic (4) · FB (4) · Nhanh (5)", infoId: "mcp_ttb" },
-          { label: "YouTube (2) · GA4 · GSC · GAds · Hub", infoId: "mcp_google" },
+          { label: "Pancake Chat (2 · TEST MCP) · Google/Hub (6)", infoId: "mcp_pancake" },
           { label: "12 Cổng CSKH & Hậu mãi + 82 [MCP USER] Inbox", infoId: "app_inbox" }
         ]
       },
       l34_portal: {
-        title: "mcp-portal v2.0.0", sub: "24.354 lượt · 57/57 mẫu", logos: "mcp,shield",
+        title: "mcp-portal v2.0.0", sub: "24.354 lượt · 57 Portal + 2 Pancake", logos: "mcp,shield",
         directPopup: "pt_gateway",
         children: []
       },
